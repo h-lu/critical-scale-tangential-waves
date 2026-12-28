@@ -1,0 +1,213 @@
+\section{A converse near the periodic family}\label{sec:converse}
+In the construction of Theorem~\ref{thm:curve} the initial phase
+and the flux specify an approximate solution. We now recover
+both parameters from an exact solution by projecting its value
+and tangential derivative onto the family of section data.
+The Cartesian coordinates in \eqref{eq:state} keep this projection
+regular at the lower line state. We use $\rho=1$ throughout.
+
+\subsection{Control by two coordinates}
+We measure proximity on each section in
+$\mathcal X=L^2(\R)\times L^2(\R)$. Fix $0<I_1<I_0$.
+For a uniformly bounded solution of \eqref{eq:trueW} the
+neighborhood used below is
+\begin{equation}\label{eq:sectube}
+ \sup_\tau\ \min_{|Z|^2/2\le I_1}
+       \|X(\tau)-\mathcal Z(h\tau,Z)\|_{\mathcal X}\le\epsilon .
+\end{equation}
+This use of a two-dimensional family is related to center
+manifold reductions for elliptic equations. For an elliptic problem with a
+bounded cross section and a simple zero transverse eigenvalue see
+\cite[Theorem~1.1]{CWW}. Here the transverse eigenvalue at the
+line state is negative, the cross section is unbounded and we
+compare with a full family of periodic orbits.
+
+\begin{proposition}\label{prop:capture}
+For each fixed sup bound there is $\epsilon>0$ such that, for
+small $h$, every solution in \eqref{eq:sectube} admits
+$\ell/h$-periodic coordinates $Z(\tau)$ with $|Z|^2/2<I_0$
+satisfying
+\begin{equation}\label{eq:capture}
+  \|u_1-W_h(h\tau,s,Z(\tau))\|_\infty=\fl,\qquad
+  Z'(\tau)=K_h(h\tau,|Z|^2/2)\mathsf R Z+\fl .
+\end{equation}
+The coordinates are the unique nearby ones satisfying
+\eqref{eq:orth} below. The conclusion applies to every solution
+in a sufficiently small fixed sup neighborhood of $w_{\rm ref}$.
+\end{proposition}
+\begin{proof}
+We define $Z$ by two orthogonality equations. Their derivative
+has a quadratic error. A compactness argument with
+Lemma~\ref{lem:liou} then gives control of the entire remainder.
+
+\step{1}{Projection}
+Use the state $X=(u_1,A^{-1}\dd_\tau u_1)$.
+It satisfies $X'=\mathcal V(X)+r_h$ with a flat error supported
+at the cutoff. Indeed Lemma~\ref{lem:box} and scaled interior
+estimates give exponential decay of $w$ and its derivatives in
+this region. They also give a uniform exponential bound on
+$X$ in the whole strip.
+
+The map $Z\mapsto\mathcal Z(y,Z)$ at $h=0$ is an embedding
+of the compact disk. Immersion follows from \eqref{eq:sympl}.
+If two sections agree, the two Gaussian data agree, so the
+entire profiles coincide by Proposition~\ref{prop:twodata}. Equality gives
+equal stress, hence equal flux by \eqref{eq:jH}, and the same
+angle modulo $2\pi$ for a wave of least period. The line state
+has only the representative $Z=0$. These embeddings are uniform
+in $y$ by compactness.
+
+For small $\epsilon,h$, there are thus unique nearby coordinates
+$Z(\tau)$ satisfying
+\begin{equation}\label{eq:orth}
+ R=X-\mathcal Z(h\tau,Z),\qquad \omega(E,R)=0 .
+\end{equation}
+Indeed the derivative of the orthogonality equations in $Z$ is
+$-S+O(\|R\|_{\mathcal X})$. The implicit function theorem is
+uniform by \eqref{eq:sympl}, and disjoint compact parts of the
+disk have separated images at $h=0$. The margin $I_0-I_1$
+allows projection near the outer edge of \eqref{eq:sectube}.
+The coordinates are smooth and inherit periodicity when present.
+We can make $\sup_\tau\|R\|_{\mathcal X}$, hence also
+$\eta=\sup|R_1|$ for the first component, as small as desired.
+Here one uses the uniform normal derivative bounds to pass from
+$L^2_s$ to the sup norm.
+
+A small fixed sup neighborhood of $w_{\rm ref}$ suffices for
+\eqref{eq:sectube}. Otherwise as the sup errors and $h$ tend
+to zero, local limits translated to offending sections are
+the frozen line state with zero tangential derivative by
+interior estimates. With the uniform normal tails this gives
+convergence in $\mathcal X$, a contradiction.
+
+\step{2}{The coordinate equations}
+Choose a common positive flat bound $\delta_h$ for $r_h$,
+the errors in \eqref{eq:jac} and their needed sup and $L^2_s$
+norms, uniform in the fixed small neighborhood.  Put $b=Z'-V(Z)$. Then
+\[
+ R'=\mathcal L R-Eb+(0,-A R_1^2)+O(\delta_h),\qquad
+ E'=\mathcal L E-E M+\dd_Z E[b]+O(\delta_h).
+\]
+Differentiating \eqref{eq:orth} cancels the two terms with
+$\mathcal L$. The term with $E M$ pairs to zero by
+\eqref{eq:orth}. Moving the term with $\dd_Z E[b]$ to the side
+containing $S b$, and using the uniform $L^1_s$ bounds on $E$,
+we obtain
+\begin{equation}\label{eq:drift}
+                      |b|\le C(\eta^2+\delta_h).
+\end{equation}
+
+\step{3}{Control of the remainder}
+We claim, uniformly in a fixed small neighborhood, that
+\begin{equation}\label{eq:absorb}
+                       \eta\le C(\eta^2+\delta_h).
+\end{equation}
+Otherwise along a sequence $\eta\to0$ and
+$\delta_h/\eta\to0$, with $\eta>0$. We may take $h\to0$ (include $e^{-1/h}$ in $\delta_h$).
+Pick $(s_j,\tau_j)$ with $|R_1|\ge\eta/2$.
+On each bounded interval of $\tau-\tau_j$ compare $Z$ with
+$\widetilde Z$ solving $\widetilde Z'=V(\widetilde Z)$ with
+the same initial data at $\tau_j$. By \eqref{eq:drift} the
+difference is $O_T(\eta^2+\delta_h)=o(\eta)$ on
+$|\tau-\tau_j|\le T$ for each fixed $T$. Hence
+\[
+ v_j=\frac{u_1-W_h(h\tau,s,\widetilde Z(\tau))}{\eta}
+\]
+has sup norm at most $1+o(1)$ on every such strip. It solves the
+difference equation with principal part
+$-A^{-1}\dd_s A\dd_s-A^{-1}\dd_\tau A^{-1}\dd_\tau$,
+potential $2B-u_1-W_h(h\tau,s,\widetilde Z)$, and right side
+$o(1)$, by \eqref{eq:jac} and the cutoff estimate. The use of
+$\widetilde Z$ here avoids differentiating the error in
+\eqref{eq:drift}.
+
+The points $s_j$ stay bounded. Otherwise, on the length
+$|s_j|^{-1/2}$ around $(s_j,\tau_j)$ the potential divided by
+$|s_j|$ tends locally to a positive constant by
+\eqref{eq:formsmall} and the line asymptotics. The principal
+coefficients tend to the flat ones. Local compactness would give a
+bounded nonzero solution of $-\Delta v+c v=0$ on the whole plane,
+$c>0$, impossible by comparison. For bounded $s_j$, after extraction
+and translation by $\tau_j$ we obtain a nonzero bounded solution
+of \eqref{eq:frozenlin}. At the section $\tau_j$ the state
+$(v_j,A^{-1}\dd_\tau v_j)$ is exactly $R/\eta$. We may pass
+\eqref{eq:orth} to the limit there. Indeed, local gradient estimates on
+unit balls bound $|\nabla v_j|$ by $C(1+|s|)$, and the columns
+of $E$ decay exponentially. Thus the limiting state pairs to zero
+with both limiting columns. This contradicts Lemma~\ref{lem:liou}
+and the invertibility of $S$, proving \eqref{eq:absorb}.
+
+Reduce the neighborhood so that $C\eta\le1/2$ in
+\eqref{eq:absorb}. This gives $\eta\le2C\delta_h$ and proves
+\eqref{eq:capture}.
+\end{proof}
+
+\subsection{Recovery of the winding and phase}
+The converse uses only sectional proximity on the full flux
+interval. Near the lower line state a bound on the function alone
+is enough.
+
+\begin{theorem}\label{thm:converse}
+Assume the hypotheses of Proposition~\ref{prop:capture}. Set
+$I^\circ=|Z(0)|^2/2$. For every fixed $p_*>0$ and all sufficiently
+small $h$, if
+\begin{equation}\label{eq:boxregular}
+             I^\circ\ge h^{p_*},
+\end{equation}
+the solution is $w_\delta$ in \eqref{eq:complement} at a
+critical phase for a unique root and phase modulo $2\pi$,
+with $P_*=p_*+1$. The root has $I=I^\circ+\fl$.
+
+In particular there is $\epsilon>0$ such that for each fixed
+$\mu_*>0$, the same conclusion holds with $P_*=2\mu_*+2$
+for every solution satisfying
+\begin{equation}\label{eq:boxconverse}
+           h^{\mu_*}\le\|w-w_{\rm ref}\|_\infty\le\epsilon .
+\end{equation}
+In this case the root is the one near zero and
+$d_{n,h}\asymp\|w-w_{\rm ref}\|_\infty^2$.
+\end{theorem}
+
+\begin{proof}
+Write $a^\circ=|Z(0)|$. Equation \eqref{eq:capture} gives
+$(|Z|^2)'=\fl$. Integrating over the circle and removing
+the rotation with speed $K_h(h\tau,I^\circ)$ gives, uniformly,
+\begin{equation}\label{eq:phaseclosure}
+ Z(\tau)=\exp\left(\mathsf R\int_0^\tau
+             K_h(hv,I^\circ)\dif v\right)Z(0)+\fl .
+\end{equation}
+Each integration costs at most a factor $\ell/h$.
+The omitted part of the tube costs $\fl$ by Lemma~\ref{lem:box}.
+In the small sup neighborhood the coordinates are small by
+\eqref{eq:orth}, so \eqref{eq:traceamp} and the lower speed
+bound give
+\[
+ c a^\circ-\fl\le\|w-w_{\rm ref}\|_\infty\le C a^\circ+\fl .
+\]
+Hence \eqref{eq:boxconverse} implies \eqref{eq:boxregular} with
+$p_*=2\mu_*+1$.
+
+Under \eqref{eq:boxregular} periodicity in \eqref{eq:phaseclosure}
+gives $\dist(D_h(I^\circ)/h,2\pi\Z)=\fl$ after division by
+$a^\circ$. There is a unique nearest winding $n$. By \eqref{eq:monotoneD},
+the lower bound on $I^\circ$ and the fixed upper margin in
+\eqref{eq:sectube}, the equation $D_h(I)=2\pi nh$ has a
+unique root with $I=I^\circ+\fl$. Thus $I\ge h^{p_*+1}$ and $d_{n,h}\asymp I$ by \eqref{eq:monotoneD}.
+
+Let $\delta$ be the initial angle of $Z$. Changing to the exact
+quantized flux costs $\fl$ even in $a$ and the integrated
+phase, by the lower bound on $a^\circ$. Thus
+$\|w-w_\delta^{\rm a}\|_\infty=\fl$, and the same holds in
+$H^2(\Omega)$ by \eqref{eq:physicalres}, subtraction of the
+equations and the Neumann estimate. We can adjust $\delta$ by
+$\fl$ so that $\ip{w-w_\delta^{\rm a}}{e_\delta}=0$.
+Indeed this function has derivative
+$-a\|\psi^{\rm a}_\delta\|_2+\fl$ at the initial choice and
+a polynomial bound on its second derivative. Uniqueness in
+the contraction proving \eqref{eq:complement} gives $w=w_\delta$
+and $b_\delta=0$. Theorem~\ref{thm:curve} gives uniqueness.
+\end{proof}
+
+For a solution at distance $\fl$ from $w_{\rm ref}$, the division
+by $a^\circ$ in the phase argument need not preserve a small error.
+The converse applies down to every fixed power of $h$.

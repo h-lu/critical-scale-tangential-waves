@@ -1,0 +1,286 @@
+\section{Continuation by a conserved integral}\label{sec:family}
+We return to the original cell variables. Prescribing the stress
+across a normal section leaves the period free. This gives a
+global parameter for all waves of Definition~\ref{def:onecrest}
+and connects them to the pulse. For a constant linear potential,
+Alessio and Montecchiari \cite[Theorem~1.1]{AM} construct
+positive layered solutions at prescribed energy, periodic for
+energies strictly between minus the mountain-pass level and
+zero. Their energy has the opposite sign to our stress.
+
+\subsection{The stress and the linearized problem}
+For a solution of \eqref{eq:W} with one tangential variable set
+\begin{equation}\label{eq:stress}
+ \mathcal H(W)=\int_\R
+    \left(\tfrac12 W_s^2-\tfrac12 W_z^2+V_+W^2-\tfrac13 W^3\right)
+                              \dif s,\qquad H_*=\mathcal H(w_0).
+\end{equation}
+The integral is independent of $z$ by differentiation and
+integration by parts. In particular $H_*=\int w_0^3/6>0$, and
+a pulse has stress zero by decay. A wave has positive stress.
+Indeed at its trough, $A_+ W-W^2=W_{zz}>0$, so there
+$\mathcal H(W)>\int W^3/6$.
+
+For a wave or pulse put $l=L/2$ or $l=\infty$, respectively, and
+\[
+ A(z)=-\dd_s^2+2V_+-2W(\cdot,z),\qquad
+ P=-\dd_z^2+A(z),\qquad v=-W_z .
+\]
+On the half-strip $0<z<l$, $v$ is the positive first Dirichlet
+mode at zero. Put $k_0=v_z(\cdot,0)>0$ and, if $l<\infty$,
+$k_l=-v_z(\cdot,l)>0$. The form is strictly positive on odd functions of $s$
+by Proposition~\ref{prop:tracegap} (use reflection in $z$
+in the Neumann half-strip problem). For a pulse all levels near or below zero are discrete. In fact outside a
+large rectangle the potential is bounded below by $v_0/2$,
+and Neumann cuts at the rectangle give a finite count below
+$v_0/3$.
+
+We use the convexity argument of \cite[Proposition~6.2]{WY}
+with the new estimate \eqref{eq:coercive}. Integrals in pairings
+of traces are over the full normal line.
+
+\begin{lemma}\label{lem:convex}
+Suppose $P\eta=0$ on $0<z<l$, $\eta$ is even in $s$,
+$\eta_z(0)=0$, $\ip{k_0}{\eta(0)}=0$ and $\eta$ has finite
+form norm. For $l<\infty$ suppose also
+$\eta_z(l)\in\R k_l$. Then $\eta=0$.
+\end{lemma}
+
+\begin{proof}
+The Wronskian $\ip{v_z}{\eta}-\ip{v}{\eta_z}$ is constant
+in $z$. It is zero at $z=0$, so $\ip{k_l}{\eta(l)}=0$
+when $l<\infty$. For a real solution define
+$E=\|\eta_z\|_2^2-\ip{A(z)\eta}{\eta}$ and $N=\|\eta\|_2^2$.
+The equation and Proposition~\ref{prop:coercive} give
+\begin{equation}\label{eq:convex}
+ E(0)\le0,\qquad E'=2\int W_z\eta^2\dif s\le0,\qquad
+ N''=4\|\eta_z\|_2^2-2E\ge0 .
+\end{equation}
+The identities follow also for form solutions by elliptic
+regularity and normal cutoffs. The Neumann data are smooth and
+rapidly decreasing, and on the tails the equation with confining
+potential gives exponential decay by weighted testing.
+Here $N'(0)=0$ and either $N'(l)=0$ or $N$ is integrable.
+Thus $N$ is constant, and \eqref{eq:convex} and strict positivity
+in \eqref{eq:coercive} give $\eta=0$.
+\end{proof}
+
+We now vary the wave and its period simultaneously, writing
+$F(s,\alpha)=W(s,\alpha/k)$, $k=2\pi/L$.
+Let $\mathcal R(F,L)$ denote the left side of \eqref{eq:F}.
+The full energy on a period is
+\begin{equation}\label{eq:Eperiod}
+ \mathcal E(F,L)=L\int_\R\av_\alpha
+ \left(\tfrac12 F_s^2+\tfrac12 k^2 F_\alpha^2+
+                               V_+F^2-\tfrac13 F^3\right)\dif s .
+\end{equation}
+Thus $\mathcal E_F=L\mathcal R$ in mean measure, and
+$\mathcal E_L$ at a solution equals $\mathcal H(W)$.
+Averaging avoids any trace requirement in the nonlinear map.
+
+\begin{proposition}\label{prop:stress}
+At every wave the derivative of
+$(F,L)\mapsto(\mathcal R,\mathcal E_L)$ is an isomorphism on
+the even-in-$\alpha$ space of Proposition~\ref{prop:wave}
+times $\R$, with target $L^2_{\rm even\ in\ \alpha}\times\R$.
+The full kernel at a pulse is $\R W_z$.
+\end{proposition}
+
+\begin{proof}
+The derivative at a wave is Fredholm of index zero since the
+linearization at fixed $L$ is self-adjoint with compact resolvent.
+Take a kernel pair $(b,d)$. The odd part in $s$ of $b$ vanishes
+by strict positivity. The variation at fixed physical $z$,
+\[
+              \eta=b(s,kz)-(d/L)z W_z(s,z),
+\]
+satisfies $P\eta=0$, $\eta_z(0)=0$, $\eta_z(l)=-d k_l/2$.
+Its stress variation is constant by the linearized equation,
+and equals $-\ip{k_0}{\eta(0)}$. The derivative of the average
+$\mathcal E_L$ is that same constant, since the unvaried stress
+is independent of $z$. Hence Lemma~\ref{lem:convex} gives
+$\eta=0$, and then $d=0$ and $b=0$.
+
+At a pulse the odd-in-$z$ kernel is simple by the positive
+Dirichlet mode. For an even-in-$z$ kernel vector the Wronskian
+with $v$ vanishes at infinity by integrability, so its pairing
+with $k_0$ is zero. The same lemma applies to its even part in
+$s$, and the odd part in $s$ vanishes as before.
+\end{proof}
+
+\subsection{The entire family and the limit of long periods}
+The implicit function theorem now gives a local analytic graph
+over $H=\mathcal H(W)$. All nearby solutions in this graph are
+waves. Positivity follows from the equation with right side $W^2$,
+and the first Dirichlet level stays simple with eigenfunction
+$-W_z$. We show that these local graphs exhaust one interval.
+
+\begin{theorem}\label{thm:cellglobal}
+For each $0<H<H_*$ there is exactly one wave $W^H$ of stress
+$H$ centered at $z=0$. These are all the waves. Their least
+period $L(H)$ and their profiles in $\alpha$ are real analytic
+on the interval, and
+\begin{equation}\label{eq:Lends}
+ L(H)\longrightarrow\infty\quad(H\downarrow0),\qquad
+ L(H)\longrightarrow L_*\quad(H\uparrow H_*).
+\end{equation}
+In particular every $L>L_*$ occurs. There is exactly one centered
+pulse $Q$. For all sufficiently large $L$ the wave is unique at that
+period and
+\begin{equation}\label{eq:pulserate}
+ \sup_{s\in\R,\ |z|\le L/2}|W^H(s,z)-Q(s,z)|\le C e^{-cL}.
+\end{equation}
+The derivative $L'$ is negative near both ends.
+\end{theorem}
+
+\begin{proof}
+We determine all possible limits at finite and infinite period,
+then continue in $H$ and prove uniqueness at the pulse end.
+
+\step{1}{Finite periods}
+By Proposition~\ref{prop:bound} the heights are bounded above
+and away from zero, and $L$ is bounded away from zero.
+For $L$ in a compact subset of $(0,\infty)$, elliptic estimates
+and Lemma~\ref{lem:reduce} give subsequential convergence in
+the graph norm in \eqref{eq:F}. Every limit is a wave or $w_0$,
+by the sign of the derivative. In the latter case the limiting
+first Dirichlet level is $-a_*+(2\pi/L)^2=0$ by convergence of
+the forms in the fixed angle. Thus $L=L_*$. The entire local
+family near this point is given by \eqref{eq:small}, with $a>0$
+for a crest at zero. At the crest, the first variation of the
+normal energy at $w_0$ vanishes and the second variation on
+$\phi$ is $-a_*$. Consequently
+\begin{equation}\label{eq:Hsmall}
+             H=H_*-a_*a^2/2+O(a^4).
+\end{equation}
+The stress is even and analytic in $a$ by the half-period
+translation. Equations \eqref{eq:small} and \eqref{eq:Hsmall}
+give $L'<0$ near $H_*$.
+
+\step{2}{Unbounded periods}
+For a sequence with $L\to\infty$, extraction at the crest gives
+a nonzero limit on the plane. Values at bounded $s$ with both
+$z\to\infty$ and $L/2-z\to\infty$ tend uniformly to zero.
+Indeed a limit translated to such points has nonnegative
+linearization on compactly supported tests, by division by
+$-W_z>0$ on the original open half-period. By
+Proposition~\ref{prop:bound} this limit is zero. Near the trough
+the same conclusion follows from monotonicity and the values at
+$L/4$. Together with the normal tails this gives uniform smallness
+outside a fixed rectangle in $|z|\le L/2$, with any prescribed
+small bound for all sufficiently large $L$.
+
+There is uniform exponential decay in distance from the crest.
+Outside the rectangle $2V_+-W\ge c(1+|s|)$. Testing the equation
+with $e^{2b(|s|+|z|)}W$, using the periodic distance $|z|$
+and truncating the weight first, bounds
+\[
+ \int_{|z|<L/2} e^{2b(|s|+|z|)}
+       (|\nabla W|^2+(1+|s|)W^2)\dif s\dif z\le C
+\]
+for small $b>0$. Indeed the weight costs at most $2b^2$ in
+the potential and the negative part is on a bounded set.
+Local estimates give pointwise decay, also for derivatives
+after decreasing $b$. Thus the limit is a pulse, with stress zero.
+
+\step{3}{Continuation}
+Continue any local graph maximally in both directions of $H$.
+The stress is bounded by the uniform normal estimates. At either
+finite endpoint of its parameter interval a subsequence converging
+to a wave would extend the graph, by the local analytic isomorphism
+and uniqueness on overlapping intervals. Each endpoint must therefore have stress $0$ or $H_*$.
+The endpoints are distinct, so the maximal interval is $(0,H_*)$ and \eqref{eq:Lends} holds. There is at least one
+graph by \eqref{eq:small}. Any two coincide near $H_*$ by the
+local reduction and \eqref{eq:Hsmall}, hence everywhere. This
+also proves the existence of a pulse by passage to the other end.
+
+\step{4}{Uniqueness of the pulse}
+Given any centered pulse $Q$, cut it off smoothly between
+$|z|=L/4$ and $L/3$ and extend periodically. The residual is
+$O(e^{-cL})$ in both $L^2$ and sup norm. The even-in-$z$
+linearization at this approximation has a uniform gap at zero.
+Indeed a normalized sequence of eigenfunctions with levels
+tending to zero has exponentially small tails by the preceding
+weighted test, now with potential $2V_+$ minus twice the
+approximation and the level. Local compactness gives a nonzero
+even kernel vector at $Q$, contrary to Proposition~\ref{prop:stress}.
+The inverse into the graph domain is bounded uniformly, by the
+estimate in Proposition~\ref{prop:wave} in physical coordinates.
+The embedding into the sup space is uniform by local Sobolev
+estimates. Contraction therefore gives an even solution with
+graph and sup errors $O(e^{-cL})$, unique in a fixed small
+graph ball. It is positive. Its derivative is nonzero and is
+a first Dirichlet mode, since two independent nonpositive
+Dirichlet modes would give two in the limiting half-plane by
+the same compactness. Hence it is a wave with crest at zero.
+
+This solution depends continuously on $L$ by local inversion.
+Its positive stress tends to zero and therefore covers an
+interval $(0,H_1)$ as $L$ varies. Two distinct pulses would
+produce the same waves for a sequence of stresses tending to
+zero, contrary to their different limits on compact sets.
+Thus the pulse is unique. Every long-period wave is close to
+the cutoff of this pulse in the graph norm by the compactness
+and tail estimates above. Local uniqueness gives
+\eqref{eq:pulserate}. Fixed-period even invertibility on this
+end implies $L'\ne0$ there by Proposition~\ref{prop:stress},
+and the limit in \eqref{eq:Lends} determines its sign.
+\end{proof}
+
+\subsection{Flux and the constraint at the two extrema}
+For the wave of stress $H$ define
+\begin{equation}\label{eq:globalflux}
+ j=\frac1{2\pi}\int_{\R\times(0,L)}|W_z|^2\dif s\dif z,\qquad
+ j_{\max}=\frac1{2\pi}\int_{\R^2}|Q_z|^2\dif s\dif z .
+\end{equation}
+Thus $j=k\|\pa F\|_2^2$ in mean measure. Along the family,
+$\mathcal E=LH+2\pi j$ and
+$d\mathcal E/dH=HL'$ by stationarity in $F$. Consequently
+\begin{equation}\label{eq:jH}
+             \frac{dj}{dH}=-\frac{L}{2\pi}=-\frac1k .
+\end{equation}
+By the endpoint limits and the uniform tails, $j$ runs from
+zero to $j_{\max}$ as $H$ decreases. We write $F(s,\alpha;j)$
+and $k(j)$ for this parametrization. The frequency is analytic
+through $j=0$ by Proposition~\ref{prop:wave}. Near zero it is
+the inverse of \eqref{eq:fluxintro}. The profile continues
+analytically in $\sqrt j$. On compact subintervals of
+$0<j<j_{\max}$ all parameter derivatives decay faster than any
+fixed exponential in $s$, by the tail argument in
+Proposition~\ref{prop:wave}.
+
+We shall count negative eigenvalues by cutting at a crest and
+a trough. The next estimate also controls the modes orthogonal
+to the translation direction in Section~\ref{sec:osc}.
+Denote the Neumann form on $\R\times(0,l)$ by $\mathfrak q$.
+\begin{lemma}\label{lem:trace}
+For every wave the restriction of $\mathfrak q$ to
+\begin{equation}\label{eq:traces}
+              \ip{k_0}{u(0)}=\ip{k_l}{u(l)}=0
+\end{equation}
+is nonnegative and its kernel is $\R v$.
+\end{lemma}
+
+\begin{proof}
+The constraints are independent and continuous on the form domain.
+The function $v$ belongs to the restricted kernel by Green's formula.
+Any kernel vector $\eta$ satisfies $P\eta=0$ inside, with
+$\eta_z(0)\in\R k_0$ and $\eta_z(l)\in\R k_l$ by boundary
+multipliers. Its odd part in $s$ is zero by positivity. After a
+multiple of $v$ has been subtracted to arrange $\eta_z(0)=0$,
+Lemma~\ref{lem:convex} gives zero.
+
+It remains to check the sign. In the fixed angle, the levels of
+the restricted form are continuous along the family by min--max.
+Indeed one can correct the two trace functionals by multiples of two
+fixed smooth tests with invertible pairing matrix, locally in $H$.
+The resulting identifications differ from the identity by $o(1)$
+in form norm as the parameter tends to the reference point.
+The same holds at $H_*$ after normalizing $k_0,k_l$ in $L^2$.
+Both then tend to $\phi$ by \eqref{eq:small}. In the limit,
+the $\phi$ coefficient has Dirichlet data on $(0,\pi)$ and form
+operator $-a_*-a_*\dd_\alpha^2$, while the normal complement is
+strictly positive by \eqref{eq:gap}. The zero level is simple
+and there are no negative levels. Since the restricted kernel
+stays simple, the sign persists along the whole interval.
+\end{proof}

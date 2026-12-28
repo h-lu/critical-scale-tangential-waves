@@ -1,0 +1,181 @@
+\section{Polynomial bounds for the branch at prescribed frequency}
+\label{app:period}
+We prove Lemma~\ref{lem:trials} in the units and norms of
+Section~\ref{sec:period}. The finite calculation uses the integer
+coefficients in the accompanying file \texttt{wave.txt}, of
+SHA-256 digest
+\[
+\begin{gathered}
+ \texttt{5c9cf2d0de7c0bf4f15db1829ac1bfff}\\
+ \texttt{c9c5049f600cdd8d9f9bda1ae375e73c}.
+\end{gathered}
+\]
+The verifier \texttt{period\_check.py} reads these coefficients
+directly. Polynomial multiplication, integration
+of monomials against cosines and symmetric elimination suffice.
+In particular the frequency intervals enter the tests by bounds
+on coefficients over the entire interval.
+
+\subsection{Coefficients and norms}
+Write $x=s/9$. On $0\le x\le1$ an array $a$ of integers denotes
+\begin{equation}\label{eq:trialfile}
+ 10^{-14}\sum_{p\ge0,\ i,j\in\Z}
+     a_{p,|i|,|j|}\tau^p \exp\big(\ii(i\pi x+j\alpha)\big),
+                          \qquad -1\le\tau\le1 ,
+\end{equation}
+with missing entries zero. Indices start at zero. Each line of
+the file is a list, with nested arrays in the indicated order.
+Line one contains one vector $d_i$, representing $d$ by
+\eqref{eq:trialfile} with $p=j=0$. Use the trial upper profile
+\[
+     p_+(s)=9(1+x^2)/2+d(s)\quad(0\le s\le9),
+              \qquad p_+(s)=s\quad(s>9) .
+\]
+Line two contains $X,Y$ and a vector for $\lambda$ with $i=j=0$,
+using $\tau=10t-1$. The other lines contain $a,b,U$ where
+$k=[a+b+(b-a)\tau]/2000$. The successive endpoints in units of
+$10^{-3}$ are
+\[
+ \begin{gathered}
+ 1620,1613,1605,1595,1580,1560,1535,1500,1455,1400,1340,1260,\\
+ 1160,1060,960,860,770,690,620,550,490,435,390,350,320 .
+ \end{gathered}
+\]
+The functions $d,X,Y,U$ are continued by zero beyond $s=9$.
+The endpoint sums at $x=1$ vanish coefficientwise, by substitution
+of $(-1)^i$. For the last $U$ at $\tau=1$ the sums with $(-1)^j$
+at $\alpha=\pi$ vanish as well. Since the derivatives at the
+cuts vanish, these extensions have two local weak derivatives in
+$L^2$. The harmonic restrictions are checked on the coefficients,
+using $\tau=-1$ at $t=0$.
+
+For a sup bound sum absolute coefficients, including any factors
+$x^{2r}$ at cost one. For an $L^2$ bound sum over $p$ the norms
+of the coefficients of $\tau^p$. To compute each squared norm
+use ordinary products of the symmetric Laurent series, keeping
+only angular index zero, with normal moments $9M_{r,i}$, where
+\begin{equation}\label{eq:trigint}
+ \begin{aligned}
+ M_{r,i}&=\int_0^1 x^{2r}\cos(i\pi x)\dif x,&
+ M_{r,0}&=1/(2r+1),\qquad M_{0,i}=0\quad(i\ne0),\\
+ M_{r,i}&=\frac{2r}{(i\pi)^2}
+       \left((-1)^i-(2r-1)M_{r-1,i}\right)
+                  &&(r\ge1,\ i\ne0).
+ \end{aligned}
+\end{equation}
+The recurrence follows by integrating twice. Use $0\le r\le4$.
+For lower norm bounds on $U$ subtract the norm bound of the
+positive powers of $\tau$ from the constant coefficient norm.
+Single pure trigonometric norms use exact rational squares.
+
+In these rules use a lower bound for $\pi^2$ with error at most
+$10^{-56}$, obtained by squaring a lower bound from the first
+50 terms and next-term errors for
+$16\arctan(1/5)-4\arctan(1/239)$, and rounding down to 57
+decimals. Floor the resulting moments to 44 decimals, allowing
+$2\cdot10^{-44}$ absolute error in either direction.
+Indeed at each recurrence step one may propagate the previous
+error $E$ to
+\[
+ [2r(2r-1) E/9+|a|10^{-56}/81]/i^2
+\]
+where $a$ is the computed numerator including $2r$, before
+flooring at the end. This stays below $10^{-44}$ starting at
+zero. For a positive rational radicand $X$ use the upper bound
+$10^{-22}(1+\lfloor\sqrt{\lfloor 10^{44}X\rfloor}\rfloor)$,
+and use zero for $X=0$. Subtracting $10^{-22}$ gives a
+lower bound when $X$ is the exact squared norm. For $-\dd_s^2 f$ of a trial series with largest
+normal index $m$, allow an extra $3\cdot10^{-56}m^2$ times
+its absolute coefficient sum in the $L^2$ estimates.
+
+These tests give $9/2-\sum_{i\in\Z}|d_{|i|}|10^{-14}\ge.8$
+and
+\[
+  \|-p_+''+p_+^2-s^2\|_2\le\epsilon,\qquad \epsilon=10^{-8}.
+\]
+Since $p_++V_+\ge1$ the half-line inverse estimate in
+\eqref{eq:resbounds} for index zero gives
+$\|p_+-V_+\|_\infty\le\epsilon$. Thus in each residual, including
+the differentiated ones, use $p_+$ and add $2\epsilon$ times the
+norm bound on the factor multiplying $2V_+$. For scalar ranges
+one subtracts the midpoint before taking the absolute coefficient
+sum. With these rules one obtains \eqref{eq:smalltrials}, the
+norm and jump bounds of Lemma~\ref{lem:trials} and
+\[
+ \|R\|<6\cdot10^{-8},\qquad \|R'\|<8\cdot10^{-8},\qquad
+             \max_{\text{24 intervals}} 400r/\delta^2<.643 .
+\]
+The maximum uses the residual bounds over whole intervals.
+The sharper comparisons here are made directly on rational
+numbers in \texttt{margins.py}.
+
+\subsection{A lower bound on the second level}
+Cut at $s=9$ with Neumann conditions. For the 24 intervals
+let $U_c=U|_{\tau=0}$, let $b_1$ be the absolute coefficient sum
+of $U-U_c$, and put
+\[
+           C=2p_+-2U_c,\qquad k_m=b/1000,\qquad
+                 z=\delta+2b_1+2\epsilon .
+\]
+Here $z<1.6$ in each case. For the two normal tests use
+$U_c=X_0$, no angular variable, $k_m=0$ and
+$z=-2.8+2\epsilon$ or $3.4+2\epsilon$.
+Outside the cut $2V_+\ge18$. Inside it suffices by form comparison
+to count the nonpositive levels of
+$-\dd_s^2+k_m^2 K+C-z$.
+
+Use the modes $\cos(i\pi x)\cos(j\alpha)$,
+$0\le i\le12$, $0\le j\le\lfloor 4.5/k_m\rfloor$
+(only $j=0$ for the two normal tests).
+All omitted kinetic levels exceed $20.25$.
+With the absolute coefficient sum $b_0$ of $U_c$, the tests
+give $20.25+1.6-2b_0-z\ge9$. Thus the omitted block is at least
+$9$. In the retained basis and mean measure in both variables
+let $M$ be the mass matrix,
+$M_{ij,ij}=1/[(2-\mathbf1_{\{i=0\}})(2-\mathbf1_{\{j=0\}})]$.
+Write $B,N$ for the form matrices of $C,C^2$. If $P$ is
+orthogonal projection to this span, the form matrix of
+$\|(1-P)C f\|_2^2$ on it is $N-BM^{-1}B$. Minimizing over the
+omitted block gives the following lower bound for the Schur
+complement,
+\begin{equation}\label{eq:matbound}
+ \operatorname{diag}\big((i\pi/9)^2+(jk_m)^2-z\big) M
+                   +B-(N-BM^{-1}B)/9 .
+\end{equation}
+This also explains why no error estimate on a truncated
+eigenfunction is needed.
+
+For precision, the following are the rounding and inertia tests.
+Use units $10^{-12}$. Floor the moments of $C,C^2$ against each
+cosine product of one normal and one angular frequency in these
+units. Form $B,N$ by products of cosines, flooring the averages
+of four entries. The absolute coefficient sums for $C,C^2$ are
+less than $32,2000$, respectively, so \eqref{eq:trigint} gives
+entry errors below three units. In \eqref{eq:matbound} floor
+the kinetic and shift term and the last term separately.
+Subtract $10^{-6}$ on the diagonal. In successive symmetric
+elimination use the indicated order with $i$ varying fastest,
+flooring the quotient in each update
+$H_{jk}\gets H_{jk}-H_{ij}H_{ik}/H_{ii}$ in integer units
+on the trailing block.
+
+This counts signs for a matrix strictly below
+\eqref{eq:matbound}. Indeed if $n$ is the dimension, $n\le195$.
+Both matrix errors in $B,N$ have norm at most $e=3n\cdot10^{-12}$.
+Using $\|B\|\le32$ and $\|M^{-1}\|\le4$, the total error
+before elimination, apart from the diagonal subtraction, is
+bounded by
+\[
+    e+(e+4e(64+e))/9+(n+2)10^{-12}.
+\]
+Each rounded elimination is exact for an additional perturbation
+supported on the trailing block, of norm at most $n$ units.
+Such an addition to a Schur complement is obtained by the same
+addition to the corresponding original submatrix since it
+does not affect earlier pivot rows or columns. Thus the total
+additional error is at most $n^2$ units. The combined error is
+less than $10^{-6}$. All pivots are nonzero. There are no
+negative pivots for the lower normal threshold and at most
+one for the upper threshold and on each of the 24 intervals.
+By inertia and \eqref{eq:matbound} this proves the spectral
+bounds and completes the proof of Lemma~\ref{lem:trials}.

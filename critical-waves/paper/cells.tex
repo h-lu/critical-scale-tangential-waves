@@ -1,0 +1,195 @@
+\section{From normal profiles to small periodic waves}\label{sec:cells}
+We begin with the matching condition in \eqref{eq:cell}.
+It implies decay of the deficit on both normal tails, even
+without a tangential period. The lower line profile then
+supplies the negative normal eigenvalue from which the
+periodic family bifurcates.
+
+\subsection{Normal symmetry}
+We construct the upper solution $V_+$ on the line between the
+weak subsolution $|s|$ and the supersolution $2\br{s}$. Indeed, on
+$(-L,L)$ with end values $L$ one may iterate down from $2\br{s}$
+using $-\dd_s^2+4\br{s}$ on the left and
+$s^2+4\br{s}V-V^2$ on the right. An even limit on the line satisfies
+$V_+\ge |s|$. On either tail $v=V_+-|s|$ solves
+$-v''+(V_++|s|)v=0$. Given $b>0$, comparison on $T<|s|<L$ with
+a multiple of
+\[
+ e^{-b(|s|-T)}+(1+L)e^{-b(L-|s|)}
+\]
+for $2T>b^2$, then passage to $L=\infty$, gives decay of every
+exponential order. The same holds for the derivatives by the
+equation. On each open half-line $V_+>|s|$ by the strong maximum principle.
+Smoothness implies $V_+(0)>0$, and
+$(-\dd_s^2+2V_+)V_+'=2s$ gives $V_+'>0$ on $(0,\infty)$.
+
+The following reduction applies on the plane and on cylinders by lifting. We use the positive constant
+$v_0=\min 2V_+$.
+\begin{lemma}\label{lem:reduce}
+Every solution of \eqref{eq:cell} is $V_+-W$, where $W=0$ or
+$W$ is a bounded positive solution of \eqref{eq:W}.
+Conversely every such $W$ gives a matched cell. Each positive $W$
+is even in $s$, with $W_s<0$ on $s>0$. For $\|W\|_\infty\le B$,
+$W$ and its derivatives of every fixed order are bounded by
+$C_{b,B}e^{-b|s|}$ for every $b>0$, uniformly in the periods.
+\end{lemma}
+
+\begin{proof}
+On the tails $U-|s|$ satisfies the same linear equation as
+$V_+-|s|$, with $-\Delta$ in place of $-\dd_s^2$ and coefficient
+$U+|s|$. The preceding comparison applies uniformly in $z$.
+On a bounded normal strip, a positive supremum violating comparison
+with positive potential can be attained in a limit of tangential
+translates by interior compactness. The boundary inequalities on the
+two ends of the strip persist in that limit. The same translation
+argument at a positive maximum of $U-V_+$ gives a contradiction
+since $U+V_+>0$ there. Thus $W\ge0$, and subtraction gives
+\eqref{eq:W}. Strict positivity or identical vanishing follows by
+the strong maximum principle. For bounded $W$ the tail coefficient
+$2V_+-W$ is uniformly confining. Interior estimates cost at most
+polynomial factors in $|s|$ at each fixed order, which we absorb by
+increasing $b$.
+
+For $\lambda>0$, put $W^\lambda=W(2\lambda-s,z)$ and
+$D_\lambda=W^\lambda-W$. In $s>\lambda$,
+\begin{equation}\label{eq:reflect}
+ (-\Delta+2V_+-W^\lambda-W)D_\lambda
+   =2\big(V_+(s)-V_+(2\lambda-s)\big)W^\lambda>0 .
+\end{equation}
+The potential is positive for $s>S$ independent of $\lambda$.
+Consequently $D_\lambda\ge0$ for all $\lambda\ge S$.
+Suppose that the infimum $\lambda_0$ of the positions down to which
+all comparisons hold is positive. For a sequence
+$\lambda_j\uparrow\lambda_0$ with a negative infimum we can
+take translated limits attaining that infimum at $(s_j,0)$,
+$\lambda_j<s_j\le S$. At this point the coefficient on the left
+of \eqref{eq:reflect} is negative, so $W(s_j,0)\ge v_0/2$ in
+the translated solution. A further limit as $j\to\infty$ is therefore
+nonzero. It satisfies $D_{\lambda_0}\ge0$. By \eqref{eq:reflect}
+and the boundary point lemma, $D_{\lambda_0}>0$ in the interior
+and $\dd_s D_{\lambda_0}>0$ on the plane. Both an interior limit of
+$s_j$ and convergence to the plane are impossible, the latter by
+local $C^1$ convergence. Moving from both sides proves evenness.
+The boundary point lemma at each $\lambda>0$ gives $-2W_s(\lambda,z)>0$.
+\end{proof}
+
+\subsection{The lower line state}
+We give the short line argument to specify the matching class and
+the spectral normalization used in the bifurcation calculation.
+For the profiles and their spectra see
+\cite[Propositions~3.2 and~3.6, Lemma~3.5]{ball} and
+\cite[Lemmas~2.1--2.2]{slow}. The count of two is also attributed
+to \cite{plane} in \cite[Remark~B.5]{GP}.
+
+\begin{lemma}\label{lem:line}
+Equation \eqref{eq:W} on the line has exactly one bounded positive
+solution $w_0$. The lower profile $V_-=V_+-w_0$ satisfies
+$V_-(0)<0$ and $V_-'(s)>0$ on $s>0$. The operators
+$A_\pm=-\dd_s^2+2V_\pm$ have simple discrete spectra with
+\begin{equation}\label{eq:gap}
+ \lambda_1(A_+)>0,\qquad \lambda_1(A_-)=-a_*<0<\lambda_2(A_-) .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Minimize the form of $A_+$ under $\int |w|^3=1$. The form controls
+the $H^1$ norm and $\int |s||w|^2$, hence gives compactness in
+$L^3$ by the one-dimensional sup bound and truncation. Taking the
+absolute value and rescaling by the positive multiplier gives a
+solution $w_0>0$.
+
+If two such solutions satisfy $w_1(0)>w_2(0)$, the identity
+\[
+ (w_1'w_2-w_1w_2')'=(w_2-w_1)w_1w_2
+\]
+and vanishing of the Wronskian at zero and infinity imply a first
+crossing. There $w_1'<w_2'<0$ by Lemma~\ref{lem:reduce} and
+uniqueness for initial data. The quantity
+$E(w)=(w')^2/2-V_+w^2+w^3/3$ satisfies $E'=-V_+'w^2$.
+Hence $E(w_1)-E(w_2)>0$ at the crossing and increases while
+$w_1<w_2$. It would be negative at the next crossing or tend to
+zero if there were none. Equal central data give identical solutions.
+
+The confining potentials give compact resolvents. Since
+$A_-w_0=-w_0^2$ there is a negative level. On $s>0$,
+$A_-(-w_0')=2V_+'w_0>0$. Testing against the first Dirichlet
+eigenfunction on this half-line gives a positive first odd level.
+Sturm oscillation gives \eqref{eq:gap} and simplicity. Now
+$V_-'>0$ on $s>0$ and the negative level implies $V_-(0)<0$.
+\end{proof}
+
+\subsection{Uniform bounds and a Dirichlet gap}
+We need an amplitude bound independent of the period for continuation
+and a normal form estimate on zero-trace functions for the
+classification. Write $P(W)=-\Delta+2V_+-2W$ on the plane or
+a cylinder. We call a solution semistable if its linearized form
+is nonnegative on compactly supported tests.
+
+\begin{proposition}\label{prop:bound}
+The only semistable cell is $V_+$. There is a constant $B_2$
+such that every nonzero deficit satisfies
+\begin{equation}\label{eq:B}
+                    v_0\le\|W\|_\infty\le B_2 .
+\end{equation}
+If $(2\pi/T)^2>2B_2-v_0$, all cells on $\R\times\T_T$
+are independent of $z$.
+\end{proposition}
+
+\begin{proof}
+For a compactly supported cutoff $\chi$, testing \eqref{eq:W}
+with $\chi^2W$ gives
+\begin{equation}\label{eq:cutW}
+ \int\big(|\nabla(\chi W)|^2+2V_+(\chi W)^2\big)
+  =\int\chi^2 W^3+\int|\nabla\chi|^2 W^2 .
+\end{equation}
+If $P(W)\ge0$, this implies
+$v_0\int\chi^2W^2\le2\int|\nabla\chi|^2W^2$. For cutoffs equal
+to one on a ball of radius $R$ and supported in the double ball
+with $|\nabla\chi|\le C/R$, we obtain
+$\int_{B_R}W^2\le C R^{-2}\int_{B_{2R}}W^2$.
+Iteration and polynomial volume growth give $W=0$.
+This argument also applies with a constant positive potential
+in place of $2V_+$.
+
+By normal monotonicity, a tangential translate or a limit of
+translates attains $M=\sup W$ at the origin. Thus $M\ge v_0$.
+If $M$ were unbounded, division by $M$ on length scale $M^{-1/2}$
+in the lifted plane would give a locally smooth limit
+$0\le v\le1$, $v(0)=1$, $-\Delta v=v^2$ on $\R^2$.
+The circular mean of $v$ has derivative at most
+$-(2\pi R)^{-1}\int_{B_1}v^2$ at radius $R\ge1$. Integration
+contradicts nonnegativity. Finally $W_z$ is in the form domain on
+the cylinder, has zero tangential mean and solves $P(W)W_z=0$.
+Its form is at least $((2\pi/T)^2+v_0-2B_2)\|W_z\|_2^2$,
+which proves the last assertion.
+\end{proof}
+
+The next estimate is uniform over the same class of profiles.
+\begin{proposition}\label{prop:tracegap}
+On the plane or any periodic quotient, the form of $P(W)$
+on functions of zero trace at $s=0$ is bounded below by
+$c>0$ times the squared $L^2$ norm.
+\end{proposition}
+
+\begin{proof}
+On $s>0$ a nonzero cell deficit satisfies
+\[
+ P(-W_s)=2V_+'W,\qquad -W_s>0,\qquad
+ P=-\Delta+2V_+-2W .
+\]
+On $0<s<S$, $-W_s\le C_S s W$ uniformly. Indeed use evenness,
+Harnack's inequality and the interior second derivative bound
+on a slightly larger strip, using the sup bound in the equation.
+Also $\inf_{0<s<S}V_+'(s)/s>0$ since $V_+''(0)>0$.
+Dividing tests by $-W_s$ and integrating by parts gives
+\[
+ \ip{Pu}{u}\ge\int_{s>0}\frac{2V_+' W}{-W_s}|u|^2
+                         \ge c_S\int_{0<s<S}|u|^2 .
+\]
+One may first use compact supports in the open half-space
+and then approximate in form norm. Choose $S$ large so that
+$2V_+-2W\ge1$ beyond $S$. A convex combination with a small
+multiple of the original form gives the claimed bound.
+Reflection gives the other side. The proof also works on
+periodic quotients, and for $W=0$ positivity is immediate.
+\end{proof}

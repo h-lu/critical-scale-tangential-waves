@@ -1,0 +1,158 @@
+\section{Verification of the normal form inequalities}\label{app:sections}
+We prove Lemma~\ref{lem:ranksection} by enclosing a curve of
+normal potentials. The calculation has just one continuous
+parameter, the Gaussian rate $t$. We give the rational tests,
+including the estimates between mesh points in both variables.
+
+\subsection{Reduction to intervals of rates}
+By evenness we work on $s\ge0$ with the Neumann form domain.
+The projection $\Pi$ is now given by $E=e^{-3s^2/5}$ normalized
+on this half-line. Write $K=21/10$ and
+\[
+    B=\int_0^\infty E^2\dif s=\sqrt{5\pi/24},\qquad
+                         3/4<B<81/100 .
+\]
+For $g=e^{-ts^2/2}/R(t)$, the Gaussian integrals and
+\eqref{eq:Vbounds} give
+\begin{equation}\label{eq:aover}
+             \ip{A_g e}{e}
+      \le\frac{409}{240}-\frac{2}{R(t)}
+                                     \sqrt{\frac{12}{12+5t}} .
+\end{equation}
+In \eqref{eq:aover} and below $e=E/\sqrt B$ on the half-line.
+
+On $[u,v]\subset[0,32]$ take lower and upper bounds
+$R_-,R_+$ in \eqref{eq:budget} by bounding its three terms
+separately. For the last term use the two endpoints and
+$31/60$ if present, since its derivative vanishes only there.
+We require $R_->1/6$. With $P=10^6$ put
+\[
+ M=\lceil P/R_-\rceil/P,\qquad
+ a_+=409/240-(2/R_+)\sqrt{12/(12+5v)}
+\]
+using a lower bound for the square root. Choose
+\begin{equation}\label{eq:choosegamma}
+ \gamma=\frac1{2000}\left\lceil2000\max\left\{
+  \frac{K^2+a_+}{2K}+\frac1{200},\ \frac1{20},\
+                 \min\{3/4,3u/5-1/10\}\right\}\right\rceil .
+\end{equation}
+The end interval $[32,\infty)$ and $g=0$ use
+$u=32$, $M=17/4$, $\gamma=3/2$. Indeed on this ray
+$R\ge(32-11/5)/125-128 e^{-192}>4/17$.
+In all cases $M\le6$, $1/20\le\gamma\le3/2$ and the first
+inequality of \eqref{eq:ranksection} holds with margin at
+least $1/100$. It remains to verify the second inequality
+with $g$ replaced by the upper bound $M e^{-u s^2/2}$.
+
+\subsection{A lower bound on the form domain}
+Take $J=96$, $N=6J$, $s_j=j/J$ for $0\le j\le N$.
+Let $V_j$ be the floor of $P$ times the lower bound in
+\eqref{eq:Vbounds} at $s_j$, using the lower enclosure of
+the square root specified below. Let $T_j$ denote an upper
+bound for $e^{-u s_j^2/2}$. Form the integers
+\begin{equation}\label{eq:Mj}
+ m_j=V_j-\lceil P(\gamma^2+1/50)\rceil-\lceil2P M T_j\rceil .
+\end{equation}
+We check $-14P\le m_j\le6P$ and $m_N>0$.
+Since $V$ and $-M e^{-u s^2/2}$ are increasing for $s>0$,
+$m_j/P+1/50$ bounds $V-2g-\gamma^2$ from below on the
+element starting at $s_j$ and for $j=N$ on the whole tail.
+
+Replace $E$ by the linear interpolant $E_J$ of $e_j/P$,
+extended by zero past the mesh. Here $e_N=0$ and the other
+$e_j$ are floors of $P$ times lower bounds on $E(s_j)$.
+The nodal errors are at most $2/P$ by direct enclosure.
+Since $|E''|\le2$ the error on the mesh is at most
+$2/P+1/(4J^2)$, and $\int_6^\infty E^2\le e^{-216/5}/(72/5)$.
+Hence $\|E-E_J\|_2<10^{-4}$. In the rank term we may therefore
+use
+\[
+     C\,\ip{E_J}{\,\cdot\,} E_J,\qquad
+          C=(K+\gamma)^2/(81/100)
+\]
+on real functions, losing at most $1/250$ times the squared
+norm. Indeed first decrease the multiplier using $B<81/100$,
+then use the norm estimate for the difference of two outer
+products. This estimate includes the omitted half-line.
+
+On $[0,6]$ let $T$ be multiplication by $m_j/P$ on element
+$j$ plus this rank term. Its norm is at most 28. We verify
+on the continuous piecewise linear space that
+\begin{equation}\label{eq:fe}
+                      \|l'\|_2^2+\ip{T l}{l}>0\qquad(l\ne0).
+\end{equation}
+For arbitrary $v\in H^1(0,6)$ write $v=l+r$ using its nodal
+interpolant. Then $\ip{l'}{r'}=0$ and
+$\|r'\|_2^2\ge9J^2\|r\|_2^2$ by the Dirichlet inequality on
+each element. The cost of dropping $r$ from the left side of
+\eqref{eq:fe}, including both mixed terms, is at most
+\[
+     \frac{28^2}{9J^2-28}\|l\|_2^2 .
+\]
+More precisely, to obtain a bound against $\|v\|_2^2$ directly,
+use
+$\ip{Tv}{v}=\ip{Tl}{l}+2\ip{Tv}{r}-\ip{Tr}{r}$.
+Completing the square gives the same bound with $\|v\|_2^2$
+in place of $\|l\|_2^2$. Since
+$28^2/(9J^2-28)+1/250<1/50$, the reserve in \eqref{eq:Mj}
+suffices also after separating the tail at 6. This proves a
+strict uniform lower bound.
+
+\subsection{The finite arithmetic}
+The matrix of \eqref{eq:fe} is tridiagonal plus a rank term.
+Represent the latter by adjoining one row and column, with last
+diagonal $-1/C$ and last column the moments of $E_J$ against
+the nodal basis. Positivity in \eqref{eq:fe} is equivalent to
+exactly one negative and no zero eigenvalues of this bordered
+matrix. Multiply it by $6JP$ and round its last diagonal down
+to $-\lceil6JP/C\rceil$. This decreases the rank term after
+elimination, so checking the rounded matrix suffices.
+
+On each element $j$ add to both incident diagonals
+$6J^2 P+2m_j$ and to the two symmetric off-diagonal entries
+$m_j-6J^2P$. Add $2e_j+e_{j+1},e_j+2e_{j+1}$ to the two
+incident border entries. Starting with
+\[
+ d=1,\qquad f=-\lceil6JP/C\rceil,\qquad
+                        d_-=f_-=r=0,
+\]
+visit the nodes from left to right. With diagonal $a$, border
+entry $b$ and preceding off-diagonal $c$ (zero at the first
+node), update simultaneously by
+\begin{equation}\label{eq:bord}
+ \begin{split}
+ d_{\rm new}&=a d-c^2d_-,\qquad
+ f_{\rm new}=a f-c^2 f_- - b^2 d+2bc r,\\
+ r_{\rm new}&=b d-c r,\qquad (d_-,f_-)_{\rm new}=(d,f).
+ \end{split}
+\end{equation}
+Here $d,f$ are the determinants of the visited tridiagonal
+block and its bordered version. The last entry of the adjugate
+of the tridiagonal block times the border column is $r$.
+Expansion at the added node gives \eqref{eq:bord}. We require
+all $d\ne0$, at most one sign change of $d$ starting from one,
+and final $f<0$. These give exactly one sign change including
+the last determinant, as required by symmetric elimination.
+
+For reproducibility the following rounding conventions specify
+the whole finite test. Use $D=10^{22}$. Enclose square roots
+by adjacent multiples of $1/D$ using integer square root.
+For $e^{-x}$ start from
+\[
+     1-x/2^{24},\qquad (1+x/2^{24})^{-1}
+\]
+rounded outwards on this same mesh. Square 24 times, rounding
+outwards after each operation. All arguments here lie in
+$[0,1000]$. For the sequence $e^{-u s_j^2/2}$ start with
+$y=1$, $r$ enclosing $e^{-u/(2J^2)}$ and $c$ enclosing $r^2$.
+Record $y$, then repeat $(y,r)\gets(yr,rc)$ rounding each
+product outwards. For the nodal data use $u=6/5$.
+All remaining operations are rational with the indicated floors
+and ceilings.
+
+Beginning with $[0,32]$, bisect an interval whenever the bounds
+or determinant test fail. The test gives 50 final intervals,
+of maximum bisection depth 11, and passes separately on
+$[32,\infty)$. These counts include all endpoints, where either
+adjacent choice works. The arithmetic can be reproduced with
+\texttt{section\_cone.py}. This proves Lemma~\ref{lem:ranksection}.

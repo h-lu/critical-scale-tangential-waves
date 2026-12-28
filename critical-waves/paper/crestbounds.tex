@@ -1,0 +1,285 @@
+\section{The two signs in the dilation test}\label{app:signs}
+We prove Lemma~\ref{lem:sign} in the units of
+\eqref{eq:rescalecrest}. The proof uses differential inequalities on
+the tail. On the bounded part it uses bounds on three real numbers
+and a rational subdivision. We specify all tests and stopping
+counts so that the calculation is reproducible without a numerical
+solution of the differential equation. The exact algebra and
+subdivision are implemented in \texttt{crest\_moments.py}
+and \texttt{crest\_boxes.py}.
+
+\subsection{Moments and the central slope}
+For a completely monotone function $h$ in the sense of
+Lemma~\ref{lem:cm}, let $\mathcal M(t^j)=\Gamma^j h$ at a
+fixed point. We use $\mathcal M(P^2),\mathcal M(tP^2)\ge0$ for
+real polynomials $P$. Here is a direct proof. With
+$\sigma=s^2/2$, define a functional on polynomials of $y$ by
+$y^i\mapsto h(\sqrt{2(\sigma+i\epsilon)})$, $\epsilon>0$.
+Its values on $y^i(1-y)^j$ are nonnegative by iterated integration
+of the signed derivatives. It is nonnegative on every polynomial
+nonnegative on $[0,1]$, by applying it to the Bernstein polynomials
+of that polynomial. For a monomial of fixed degree these converge
+coefficientwise with bounded degree, as follows by expanding powers
+in falling factorials. Substitution of $t=(1-y)/\epsilon$ followed by
+$\epsilon\downarrow0$ gives the two assertions by finite
+differences. In particular $\Gamma h/h$ is nonincreasing for $h>0$.
+
+Write $x=s^2$, $U_1=-\Gamma V$, and set
+\[
+ a=g/f,\qquad b=\Gamma k/k,\qquad l_1=\Gamma g/g,\qquad c=k/f.
+\]
+All four functions are nonincreasing by Lemma~\ref{lem:cm}.
+The moment bounds for $f$, the comparison of $k$ with $f$ and
+the signs for $g-k$ give
+\begin{equation}\label{eq:ratioineq}
+ l_1\ge a,\qquad b\ge a,\qquad 0<c\le a,\qquad bc\le a l_1 .
+\end{equation}
+Since $f''=Vf-f^2+k$,
+\begin{equation}\label{eq:ratioid}
+ f=V+a+c-xa l_1,\qquad xa^2>V-2f/3 .
+\end{equation}
+Indeed $f''/f=-a+xa l_1$ and
+$(f'^2-Vf^2+2f^3/3)'=2kf'-V'f^2<0$ and the expression
+tends to zero.
+
+The moments of $U_1$ at the origin of orders zero through four
+are, in order,
+\[
+ \tfrac12,\quad d=\tfrac13(4/v_0^3-\tfrac12),\quad
+ e=\tfrac15(\tfrac14-d),\quad j=\tfrac17(3d/2-e),\quad
+ (2e+3d^2-j)/9 .
+\]
+These follow from $(\Gamma^m V'')(0)=-(2m+1)(\Gamma^{m+1}V)(0)$
+and \eqref{eq:rescalecrest}. The two nonnegative determinants
+of orders two (starting at moment one) and three (starting at zero)
+are
+\[
+ \frac{568d^2+36d-7}{2800},\qquad
+ \frac{173-392000d^4-60032d^3-5616d^2-536d}{1176000}.
+\]
+Thus $1/12<d<1/10$. Taylor's formula with the derivative signs,
+and $\Gamma U_1/U_1\le2d$, give, for $0\le x\le3$,
+\begin{equation}\label{eq:vbox}
+ \begin{split}
+ 1+x/4-x^2/80&\le V\le1+x/4-x^2/128,\\
+ U_1&\ge (1-x/10)/2,\qquad V''\ge (1-x/5)U_1 .
+ \end{split}
+\end{equation}
+For the upper bound use $V\le1+x/4-dx^2/8+ex^3/48$ and
+$e\le1/30$. We also have $V\le1+x/4$ globally.
+
+We need an upper bound for $p=a(0)$, independent of the wave.
+Put $M=f(0)$ and $t=k(0)/g(0)$. By \eqref{eq:ratioid},
+$M=1+(1+t)p>3/2$, whence $p>1/4$ since $t\le1$. We claim
+\begin{equation}\label{eq:central}
+             p<5/3,\qquad M<13/3,\qquad G_0=Mp<65/9 .
+\end{equation}
+Suppose $v=1/p\le3/5$. Normalize the moments of $f$ by $Mp^i$
+at order $i$, writing the first five as $(1,1,r,J,R)$.
+For $k$ divide by $Mp^{i+1}$ and write $(t,S,C,T_3)$.
+Let $F=M/p=v+1+t$, $D=2F-v$, $u=v^2/2$, $G=dv^3$,
+$E=ev^4$. Applying $\Gamma^i$ to the equation for $f''$ at zero
+for $i=1,2,3$ gives
+\begin{equation}\label{eq:mrec}
+ \begin{aligned}
+ 3r &=D+u-S,\\
+ 5J &=Dr+2F+2u+G-C,\\
+ 7R &=DJ+6Fr+3ur+3G+E-T_3 .
+ \end{aligned}
+\end{equation}
+Here $r\ge1$ and $S\ge t$ by \eqref{eq:ratioineq}. For the
+normalized moments of $k$ and $g-k$ the tests
+$y(y-3/2)^2$ and $(y-9/4)^2$, respectively, give
+\[
+ T_3\ge3C-\tfrac94 S,\qquad
+ J-C\ge\tfrac92(r-S)-\tfrac{81}{16}(1-t).
+\]
+For $f$ use $(y^2-B y+A)^2$ with $B=10/3$, $A=13/6$. Then
+\[
+                0\le R-2BJ+(B^2+2A)r-2BA+A^2 .
+\]
+Substituting the lower bound on $T_3$ and eliminating $C$
+in \eqref{eq:mrec} cancels $3G$ and leaves a negative
+coefficient $(D+15)/7-2B$ of $J$. Hence
+\begin{align}
+ J_0 &=\big(Dr+2F+2u+\tfrac92(r-S)-\tfrac{81}{16}(1-t)\big)/6
+       \le J,\notag\\
+ 0&\le \big((D+15)J_0+6Fr+3ur+v^4/20
+          -3(Dr+2F+2u)+\tfrac94 S\big)/7\notag\\
+ &\hspace{12mm}{}-2BJ_0+(B^2+2A)r-2BA+A^2 .\label{eq:cubepoly}
+\end{align}
+Since $(1-t)+(S-t)\le v+u\le39/50$, these parameters are covered
+by $v=3z/5$, $t=1-39y/50$, $S=t+39(1-y)w/50$ on the unit cube.
+After substitution of $r$ from \eqref{eq:mrec}, the last bound in
+\eqref{eq:cubepoly} is impossible. Writing the right side as
+$\sum_{\beta}c_\beta z^{\beta_1}y^{\beta_2}w^{\beta_3}$
+of multidegree $N=(4,3,1)$, we find that the largest of the
+forty Bernstein coefficients is
+\[
+ \max_{0\le\alpha\le N}
+ \sum_{\beta\le\alpha} c_\beta
+       \prod_{i=1}^3 \frac{\binom{\alpha_i}{\beta_i}}
+                            {\binom{N_i}{\beta_i}}
+                 =-\frac{1271}{787500}.
+\]
+The Bernstein basis is nonnegative and sums to one. This proves
+\eqref{eq:central}.
+
+\subsection{Bounds away from the origin}
+We transfer the central estimates to the point of evaluation.
+By the first equation of \eqref{eq:mrec} (valid for all $p>0$)
+and $b(0)\ge p$,
+\[
+ 3l_1(0)=2M-1+1/(2p)-t b(0)
+                  \le M+p+1/(2p)\le 1+3p+1/(2p).
+\]
+Consequently
+\begin{equation}\label{eq:ellbox}
+  l_1\le\min\{21/10,\max(5/4,9/8+7G_0/50)\},\qquad
+  G_0\le af\exp(21x/20).
+\end{equation}
+Indeed the last upper bound for $3l_1(0)$ is convex in $p$,
+giving $l_1\le21/10$ on $[1/4,5/3]$ and $l_1\le5/4$ on
+$[1/4,2/3]$. On $[2/3,5/3]$ the difference
+$9/8+7Mp/50-(M+p+1/(2p))/3$ is smallest at $M=1+2p$.
+There the difference times $p$ is
+\[
+       p(19/24-43p/50+7p^2/25)-1/6>0.
+\]
+The least cubic Bernstein coefficient on the two subintervals
+split at $7/6$ is $37/2160$. The last estimate
+in \eqref{eq:ellbox} follows by integrating $g'/g=-s l_1$.
+
+For $b$, use \eqref{eq:b0} and test the first eigenvalue with
+$\exp(-\omega s^2/2)$. Since $a\le p$,
+$f\ge M\exp(-px/2)$. Thus
+\[
+ b\le b(0)\le\frac{\omega}{2}+\frac{1}{8\omega}
+          +2M\left(1-(1+G_0/(2\omega M))^{-1/2}\right).
+\]
+Taking $\omega=1,5/2$, respectively, gives
+\begin{equation}\label{eq:bbox}
+              b\le\min\{5/8+G_0/2,(153+13G_0)/100\}.
+\end{equation}
+For fixed $G_0$ the right side of the Gaussian bound is
+nondecreasing in $M$ by concavity of $1-(1+y)^{-1/2}$.
+For the first estimate use the tangent at $G_0=0$. For the
+second take $M=13/3$ and the tangent at $G_0=65/9$, with
+slope $3\sqrt3/40<13/100$ and intercept
+$299/30-39\sqrt3/8<153/100$.
+
+\subsection{Derivative tests and the tail}
+We now write both derivatives in Lemma~\ref{lem:sign} in terms
+of \eqref{eq:ratioineq}. Put
+\[
+ Z=2V+xU_1,\qquad J_c=Z-5f/4-1/2+V/(4f),\qquad
+ P=3/4-xa-1/(4f).
+\]
+Differentiation, using $-A_fT=(Z-5f/4)f+11k/4+sk'+(V-2f)/4$
+and $b'\le0$, gives
+\begin{align}
+ \frac{k}{sf}(T/k)' &= V-f+c-7a/4+bP,\label{eq:Rtest}\\
+ \frac{k}{sf}(-A_fT/k)' &\ge
+ 3U_1+V''+\frac54 af+\frac{U_1+Va}{4f}
+                         +J_c(b-a)-2bc .\label{eq:Dtest}
+\end{align}
+For $P\le0$ the right side of \eqref{eq:Rtest} is at most
+$V-f-xa^2-a/(4f)<0$ by \eqref{eq:ratioid}.
+
+Suppose $x\ge3$. Then $f\le V+2a-xa^2\le V+1/x$.
+Since $V\ge V(\sqrt3)\ge131/80$, \eqref{eq:ratioid} gives
+$xa^2>(V-2/x)/3>9/(16x)$, so $P<0$.
+Also
+\[
+                 a\le\sqrt{V/x}+3/(4x).
+\]
+Indeed $r=sa$ satisfies $r'\ge r^2-r/s-V$, while for
+$R=\sqrt V+3/(4s)$ one has
+$R^2-R/s-V-R'\ge9/(16x)$ by $sV'\le V$. A positive
+difference $r-R$ would have derivative at least $(r-R)^2$ and
+blow up at finite distance.
+
+Since $xU_1=sV'$ increases and is at least $21/20$ here,
+\[
+ J_c-2a\ge 3V/4+xU_1-1/2-81/(20x)>0.
+\]
+We used $f\le V+2a-xa^2$ and minimized the resulting quadratic
+in $a$. By \eqref{eq:ratioineq} and the arithmetic-geometric
+mean inequality, the right side of \eqref{eq:Dtest} is at least
+\[
+                         3U_1+a(\sqrt{5V/4}-2a).
+\]
+On $3\le x\le4$ we have $a<1.02$ by $V\le1+x/4$,
+$\sqrt{5V/4}>1.42$ and $3U_1\ge63/80$, which suffice.
+On $x\ge4$ we have $a<1$ and
+$2a-\sqrt{5V/4}\le3/(2x)$, so this bound is again positive.
+
+\subsection{Rational verification on the bounded interval}
+It remains to check $0\le x\le3$. We detail the finite calculation,
+including the enclosure of the last two terms in \eqref{eq:Dtest}.
+Throughout, terminating decimals denote rationals. Write the box
+of possible values of $(x,a,f)$ as
+$[x_-,X]\times[a_-,A]\times[f_-,F]$ and set
+\[
+ E(t)=\sum_{i=0}^{11}\frac{t^i}{i!}+\frac{4t^{12}}{3\cdot12!}.
+\]
+For $0\le t\le63/20$ this majorizes $\exp(t)$ since the ratios
+after the term of degree twelve are at most $1/4$. Use
+\[
+ v=1+x_-/4-x_-^2/80,\quad V^*=1+X/4-X^2/128,\quad
+ u=(1-X/10)/2 .
+\]
+By \eqref{eq:vbox}, $v\le V\le V^*$, $U_1\ge u$. Discard
+the box if $XA^2+2F/3<v$. Next put
+\[
+ C=\min\{A,\max(F E(AX/2)-1-a_-,\, F E(5X/6)-8/3)\}.
+\]
+Indeed $c\le c(0)=M-1-p\le f\exp(px/2)-1-p$.
+The maximum of this convex function of $p$ on $[a,5/3]$ is at
+an endpoint, so $c\le C$. Discard the box if
+$C<\max(0,f_--V^*+x_-a_-^2-A)$ by \eqref{eq:ratioid}.
+For each remaining box calculate
+\begin{align*}
+ G&=\min(65/9,AF E(21X/20)),\\
+ B&=\min((153+13G)/100,5/8+G/2),\\
+ H&=\min(21/10,\max(5/4,9/8+7G/50)),\\
+ Y&=\min(AH,(V^*+A+C-f_-)/x_-).
+\end{align*}
+Omit the quotient in $Y$ when $x_-=0$. Equations
+\eqref{eq:ratioineq}, \eqref{eq:ratioid}, \eqref{eq:ellbox}
+and \eqref{eq:bbox} give $b\le B$, $bc\le a l_1\le Y$.
+For $P^*=3/4-x_-a_--1/(4F)$ the first test is
+\[
+                 P^*\le0\quad\text{or}\quad
+                 V^*-f_--3a_-/4+B P^*<0.
+\]
+Either alternative gives the required strict sign in \eqref{eq:Rtest}.
+
+For the second test set
+\begin{align*}
+ J_*&=2v+x_-u-5F/4-1/2+v/(4F),\\
+ D_*&=(4-X/5)u+5f_- a_-/4+(u+va_-)/(4F).
+\end{align*}
+The test is $D_*+D_1>0$, with
+\[
+ D_1=\begin{cases}
+ J_*(B-a_-)-2\min(Y,CB),& J_*<0,\\
+ -2\min(Y,CA),& J_*\ge2C,\\
+ J_*(b_*-A)-2\min(Y,Cb_*),&0\le J_*<2C,
+ \end{cases}
+ \qquad b_*=\max(A,\min(B,Y/C))
+\]
+where $b_*$ is used only in the last case. Here $J_c\ge J_*$
+and $D_*$ bounds the first four terms of \eqref{eq:Dtest}
+from below. When $J_*\ge0$ the last two terms are at least
+$J_*\max(0,b-A)-2\min(Y,Cb)$. This piecewise linear function
+has the stated lower bounds on $[0,B]$, also when $B<A$.
+
+Start at depth zero with $[0,3]\times[0,5/3]\times[0,13/3]$.
+At depth $d$ stop on either discard, in the indicated order, or
+if both tests pass. Otherwise bisect coordinate $1+(d\bmod3)$
+at its midpoint and apply the same rule to both closed halves.
+With exact rational arithmetic there are $39191$ nodes. The leaf
+counts in order are $172$, $1098$, $18326$, and the greatest
+depth is $28$. Thus the calculation covers the full box and
+proves Lemma~\ref{lem:sign}.

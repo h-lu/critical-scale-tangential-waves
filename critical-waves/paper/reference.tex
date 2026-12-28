@@ -1,0 +1,199 @@
+\section{The scale of a Neumann layer}\label{sec:reference}
+The classification applies to limits at distance $O(h)$
+from the crossing, provided $u-m=O(h)$. We now prove this
+size estimate in a fixed uniform neighborhood of $m$. The
+first step is to subtract an exact upper solution, so the
+deficit equation has no additive error. We include the
+boundary correction since there is no compatibility assumption
+on $\dd_\nu m$. Compare \cite[Section~3 and Theorem~5.1]{slow}
+and, for radial data, \cite[Section~3]{ball}.
+
+\subsection{An exact positive potential}
+For a function $u$ put $B=(u-p)/h$. Its equation and the profiles
+at slope $\kappa$ are
+\begin{equation}\label{eq:Bpde}
+ -h^2\Delta B+B^2=q^2/h^2+h\Delta p,\qquad
+ \dd_\nu B=-\dd_\nu p/h,\qquad
+ B_0^\pm(y,s)=\kappa^{2/3}V_\pm(\kappa^{1/3}s).
+\end{equation}
+We take $s=r/h$ in a tube, with $r>0$ towards $q>0$.
+
+\begin{proposition}\label{prop:reference}
+For small $h$ there is a solution $u^+=p+h B_h$ such that
+\begin{equation}\label{eq:Bplus}
+ c(1+|q|/h)\le B_h\le C(1+|q|/h),\qquad
+ \|u^+-m\|_\infty\le Ch .
+\end{equation}
+Locally in $(y,s)$, $B_h(y,hs)\to B_0^+(y,s)$, with the expansion
+in Lemma~\ref{lem:Bjets} below. In a fixed tube $u^+$ satisfies
+\eqref{eq:class} at $\theta=1$ for every fixed $M$.
+\end{proposition}
+
+\begin{proof}
+We construct a composite approximation, then correct the residual
+and control the derivatives in the tube.
+
+\step{1}{The two length scales}
+Let $\chi$ be supported in the tube and equal to one on a smaller
+tube. In a disjoint collar of $\dd\Omega$ let $\rho$ be the
+inward distance to the boundary.
+Use a cutoff $\chi_\partial(\rho)$ equal to one near zero.
+Extend $\gamma=\sqrt{2|q|}$ and $\dd_\nu m$ from the boundary along
+its normals. Set
+\begin{equation}\label{eq:Bapp}
+ B_{\rm a}=\frac{|q|}{h}
+ +\chi\big(B_0^+(y,r/h)-\kappa |r|/h\big)
+ -\sqrt h\,\chi_\partial\frac{\dd_\nu m}{\gamma}
+                       e^{-\gamma\rho/h^{3/2}} .
+\end{equation}
+Although
+$|q|$ has a corner, $|q|-\kappa|r|$ is $C^{1,1}$ in the tube.
+Hence the residual $R$ in \eqref{eq:Bpde}, with the right side
+subtracted, has no surface measure. In the tube,
+$|q|/h-\kappa |s|=O(hs^2)$. Its product with
+$B_0^+-\kappa |s|$ is $O(h)$, and the curvature term is
+$O(h)\dd_s B_0^+$. The normal equation cancels the leading terms.
+In the collar, $-h^2\dd_\rho^2+\gamma^2/h$ annihilates the exponential
+term before cutoff. The change of $2|q|$ from its trace is $O(\rho)$,
+and its contribution is $O(h)$, as are the curvature term and the
+square of the correction. Differentiating the exponent introduces
+only powers of $\rho/h^{3/2}$ times the exponential. Thus the
+boundary condition is exact and
+\begin{equation}\label{eq:residualB}
+ \|R\|_\infty\le Ch .
+\end{equation}
+
+\step{2}{Uniform inversion}
+Since $B_{\rm a}\ge c(1+|q|/h)$, the operator
+$P_{\rm a}=-h^2\Delta+2B_{\rm a}$ with homogeneous Neumann
+data has a bounded inverse in the sup norm, uniformly by the
+maximum principle and elliptic solvability.
+The map $E\mapsto-P_{\rm a}^{-1}(R+E^2)$ is a contraction on a
+sup ball of radius $C_1h$ for large fixed $C_1$. The exact solution
+$B=B_{\rm a}+E$ is smooth, the inverse bound persists, and the
+implicit function theorem gives smooth dependence for $h>0$.
+
+\step{3}{Tangential derivatives}
+Scaled interior estimates control all fixed
+derivatives on $|s|\le C_0+1$. On each side away from $s=0$
+the function $Z=B_h-|q|/h$ solves
+\[
+ -h^2\Delta Z+2(|q|/h)Z+Z^2=h\Delta m .
+\]
+It is bounded. On applying a Cartesian derivative of order $j$
+scaled by $h^j$, the potential on the left becomes $2B_h$.
+The right side is bounded if lower scaled derivatives are bounded,
+since $h^i\nabla^i(|q|/h)=O(1)$ there for $i\ge1$. On an outer
+edge of the tube, scaled estimates first give polynomial bounds
+in $h^{-1}$ by the equation. A multiple of $1+h^{-C}e^{-c d/h}$,
+where $d$ is distance from that edge inside the tube, bounds the
+differentiated solution by comparison. Shrinking the tube at each
+step proves uniform bounds on any fixed smaller tube. Restricting to
+tangential derivatives at fixed $r$ proves \eqref{eq:class}.
+\end{proof}
+
+The phase construction will use Taylor coefficients of the upper
+potential on the scale $r=hs$. We specify a remainder estimate that
+also allows differentiation of the resulting wave.
+
+\begin{lemma}\label{lem:Bjets}
+There are smooth $B_i(y,s)$, $i\ge0$, with $B_0=B_0^+$,
+of at most polynomial growth with each fixed derivative, such that
+for every $l\ge0$ and $b>0$,
+\begin{equation}\label{eq:Bjet}
+ \sup_{|s|\le h^{-1/2}}e^{-b|s|}
+ \left|B_h(y,hs)-\sum_{i=0}^l h^i B_i(y,s)\right|\le C_{l,b}h^{l+1}.
+\end{equation}
+The same estimate holds for any fixed derivatives in $s,y$.
+\end{lemma}
+
+\begin{proof}
+In normal coordinates $\Delta=\dd_r^2+H(y,r)\dd_r+\Delta_{g_r}$,
+where $g_r$ is the induced metric and $H$ the logarithmic derivative
+of its volume density. Expanding \eqref{eq:Bpde} at fixed $s$
+determines $B_i$ recursively by
+$(-\dd_s^2+2B_0)B_i=f_i$. The source is smooth and
+$O(\br{s}^{i+2})$, since $q(y,r)^2$ starts in degree two and
+the product of the lower coefficients has this bound.
+For a source $O(\br{s}^a)$, $a\ge1$, solve on finite intervals
+with zero end values. A large multiple of
+$C_a+\br{s}^{a-1}$ is a supersolution for both signs, with $C_a$
+chosen on a compact interval. Exhaustion and tail comparison give the
+unique polynomially bounded solution. In particular $B_i=O(\br{s}^{i+1})$.
+The same bounds for $y$ derivatives follow from difference quotients
+and the differentiated equations. The $s$ derivatives have polynomial
+bounds by the equations. In the induction for $f_i$, normal
+derivatives of a lower $B_j$ enter multiplied by at least one power
+of $h$ and $\dd_s B_j=O(\br{s}^{j+2})$ by interior estimates.
+
+On $|s|\le 2h^{-1/2}$ the partial sum of order $l$ is positive
+and comparable to $\br{s}$, and its residual is bounded by
+$C h^{l+1}\br{s}^{C_l}$. The equation for the difference has
+potential equal to the sum of the two positive functions.
+A multiple of
+\[
+ h^{l+1}(C+\br{s}^{C_l})+
+ h^{-C_l-2}\sum_{\pm} e^{-c(2h^{-1/2}\pm s)}
+\]
+dominates both signs there for $C$ large and $c$ small. This proves
+\eqref{eq:Bjet}. Local estimates on balls in $(s,y/h)$ give the
+same assertion for scaled derivatives, increasing the polynomial
+weight before applying the exponential. To remove the factors $h$
+from $y$ derivatives, first use $l$ increased by the number of
+such derivatives, then discard the extra smooth coefficients.
+\end{proof}
+
+\subsection{Localization of the deficit}
+Write $P_h^+=-h^2\Delta+2B_h$. By subtracting from the upper state
+we get an exact equivalence, including the Neumann condition,
+\begin{equation}\label{eq:trueW}
+ P_h^+w=w^2,\qquad \dd_\nu w=0,\qquad
+ P_h(w)=P_h^+-2w .
+\end{equation}
+Here $P_h(w)$ is the scaled linearization of \eqref{eq:pde}.
+In particular $w\ge0$ by positivity of $(P_h^+)^{-1}$. Every nonzero
+solution is strictly positive and
+$\ip{P_h(w)w}{w}=-\int_\Omega w^3<0$. This also proves uniqueness
+of the semistable state.
+
+\begin{lemma}\label{lem:box}
+Suppose $\|w\|_\infty\le B$ in \eqref{eq:trueW}. There are constants
+$c,C>0$ depending on $B$ and the fixed data such that
+\begin{equation}\label{eq:tail}
+ w(x)\le C e^{-c\,\dist(x,\Sigma)/h} .
+\end{equation}
+The corresponding $u$ satisfies \eqref{eq:class} with $\theta=1$
+and every fixed $M$, on enlarging the bound there. Every nonzero $w$
+satisfies $\|w\|_\infty\ge c_0>0$, with $c_0$ independent of $B$.
+Along any sequence with $h\to0$ and bounded deficits,
+$\limsup\|w\|_\infty\le B_2\max_\Sigma\kappa^{2/3}$.
+\end{lemma}
+
+\begin{proof}
+Beyond distance $C_0h$ from $\Sigma$ the potential $2B_h-w$ exceeds
+one for large $C_0$. Smoothly truncate the distance to a positive
+constant before exiting the tube, keeping it comparable to the
+distance on the bounded domain. The exponential of $-c/h$ times this
+function is a supersolution there for small $c$, with zero normal
+derivative at the wall. Comparison gives \eqref{eq:tail}.
+Interior estimates on balls of radius $h$ in a smaller tube cost
+only polynomial factors in $\br{s}$ for any fixed scaled derivatives,
+by \eqref{eq:Bpde} and \eqref{eq:trueW}. This and
+Proposition~\ref{prop:reference} give \eqref{eq:class}.
+
+At a maximum of a positive $w$ one has $2B_h\le w$, also at the
+boundary by the Neumann condition. This gives $c_0$, and any maximum for a nonzero
+bounded family lies at distance $O_B(h)$ from $\Sigma$.
+Along a subsequence realizing the upper limit of the maxima,
+take a limit $y_0$ of the nearest points. Scaling about those
+points by the units of \eqref{eq:cell} gives a solution of
+\eqref{eq:W} on $\R^2$ by local elliptic compactness and
+Lemma~\ref{lem:Bjets}. Its maximum is the limiting maximum
+divided by $\kappa(y_0)^{2/3}$. Proposition~\ref{prop:bound}
+gives the assertion.
+\end{proof}
+
+The bounds in \eqref{eq:class} themselves imply a uniform
+bound on $w$. Indeed, a positive maximum requires
+$u-p\le-hB_h<0$, which excludes the exterior. In the tube
+we use \eqref{eq:Bplus} and the bound with $j=0$.

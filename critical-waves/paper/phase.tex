@@ -1,0 +1,324 @@
+\section{The nonlinear phase along the curve}\label{sec:phase}
+We now let the slope vary along the crossing curve.
+The flux through a normal section determines the local
+frequency of a periodic wave. The construction uses the exact upper potential $B_h$
+from Section~\ref{sec:reference}. For comparison, Mahmoudi
+and Malchiodi \cite[Theorem~1.1]{MM} construct complex
+Schr\"odinger bound states with rapid phase along a nondegenerate
+stationary curve for a sequence of parameters. Here the crossing
+fixes the curve, and the phase translates a real periodic wave.
+
+\subsection{The phase flux}
+In the coordinates of Section~\ref{sec:intro} define the signed
+curvature $c(y)$ by the metric $\dif r^2+(1+c(y)r)^2\dif y^2$.
+We use $s=r/h$ and $\tau=y/h$.
+For the frozen slope the physical flux $I$ determines
+\begin{equation}\label{eq:scaledF}
+ \begin{aligned}
+ j_y&=I/\kappa(y)^{4/3},&
+ K_0(y,I)&=\kappa^{1/3}k(j_y),\\
+ W_0(y,s,\alpha;I)&=\kappa^{2/3}F(\kappa^{1/3}s,\alpha;j_y),&
+ K_0\|\pa W_0\|_2^2&=I .
+ \end{aligned}
+\end{equation}
+We take the mean in $\alpha$ in this inner product.
+The flux is the partial derivative in frequency of the averaged
+energy at the frozen wave. Prescribing it is a stationary version
+of the averaged variational principle for modulated waves
+\cite{Whitham}. Here we use an exact identity at all orders.
+
+We work on the compact range from \eqref{eq:leading},
+\begin{equation}\label{eq:action}
+    0<I_0<I_{\max}:=j_{\max}\min_\Sigma\kappa^{4/3},
+      \qquad 0\le I\le I_0.
+\end{equation}
+By Proposition~\ref{prop:wave} and \eqref{eq:jH}, $K_0\ge c_1>0$,
+$K_0(y,0)=k_*\kappa^{1/3}$ and $\dd_I K_0(y,0)=-g/(\kappa a_*)$.
+With $t$ from \eqref{eq:trialR} we wrote $F=X+u+\sqrt t\,(Y+v)$,
+$v\perp G$. Here the flux fixes the radius,
+\[
+ I=a^2/2,\quad a\ge0,\qquad Z=a(\cos\alpha,\sin\alpha),\qquad
+ \mathsf R(Z_1,Z_2)=(-Z_2,Z_1),\qquad \pa=\mathsf R Z\cdot\nabla_Z .
+\]
+The profile $W_0$ is smooth in $Z$ even at the origin.
+For fixed $y$ and small $I$, the coefficient of $\phi\cos\alpha$
+in the centered wave \eqref{eq:small} is $a$ times a positive
+smooth function of $I$.
+At order $a^j$ the expansion of the wave contains only harmonics
+$|m|\le j$, $m\equiv j\bmod 2$. This follows successively from
+the quadratic equation and the diagonal inverse on the complement
+in Proposition~\ref{prop:wave}. Such terms are homogeneous
+polynomials of degree $j$ in $Z$. Taylor expansion to arbitrary
+order, also in differentiated norms, gives Cartesian smoothness
+since each Cartesian derivative costs at most one power of $a$.
+
+For the index calculation we vary the slope through the family
+\begin{equation}\label{eq:path}
+ \kappa_\rho^{1/3}(y)
+  =(1-\rho)\ell^{-1}\int_\Sigma\kappa^{1/3}\dif y
+                   +\rho\kappa(y)^{1/3},\qquad 0\le\rho\le1 .
+\end{equation}
+The endpoint $\rho=1$ is the original slope.
+All formulas involving the leading profiles below use
+$\kappa_\rho$ along this path. Since $\min\kappa_\rho\ge\min\kappa$, \eqref{eq:action}
+allows the same interval of fluxes for the whole path.
+
+\subsection{The equation to all orders}
+We extend the coefficients to an infinite cylinder using
+a smooth cutoff $\xi_0$ supported in $(-2,2)$ and equal to
+one on $[-1,1]$. With
+$B_0(\kappa,s)=\kappa^{2/3}V_+(\kappa^{1/3}s)$ define on the
+infinite normal line
+\begin{equation}\label{eq:extension}
+ \begin{split}
+ A&=1+\rho c(y)hs\,\xi_0(\sqrt h s),\\
+ B&=B_0(\kappa_\rho,s)+\rho\,\xi_0(\sqrt h s)
+                \big(B_h(y,hs)-B_0(\kappa,s)\big).
+ \end{split}
+\end{equation}
+These are the actual coefficients on $|s|\le h^{-1/2}$ at
+$\rho=1$. By \eqref{eq:Bapp} and the error estimate
+in its proof,
+\begin{equation}\label{eq:formsmall}
+ |A-1|+\br{s}^{-1}|B-B_0(\kappa_\rho,s)|\le C\sqrt h .
+\end{equation}
+Lemma~\ref{lem:Bjets} applies throughout the support of the cutoff
+by the same proof on a doubled interval.
+
+For a frequency $K(y,I)$ write
+\begin{equation}\label{eq:two}
+ \begin{split}
+ \mathcal D&=h\dd_y+K\pa,\\
+ \mathcal R(W,K)&=-A^{-1}\dd_s(A\dd_s W)
+       -A^{-1}\mathcal D(A^{-1}\mathcal D W)+2BW-W^2,\\
+ \mathcal J(W,K)&=\ip{A^{-1}\mathcal D W}{\pa W}.
+ \end{split}
+\end{equation}
+On evaluating along $y=h\tau$, $Z'=K\mathsf R Z$, the derivative
+$\mathcal D$ becomes $\dd_\tau$ and $I$ is constant.
+For smooth, rapidly decreasing $W$, integration in $(s,\alpha)$
+gives
+\begin{equation}\label{eq:flux}
+ \ip{A\mathcal R(W,K)}{\pa W}=-h\dd_y\mathcal J(W,K).
+\end{equation}
+All normal and potential terms integrate to zero. In the tangential
+term use $\pa\mathcal D=\mathcal D\pa$ and
+$\int_\T\pa|\mathcal D W|^2=0$.
+
+\begin{proposition}\label{prop:approx}
+There are smooth real $W_h(y,s,Z)$ and $K_h(y,I)$, periodic in $y$,
+with expansions in nonnegative integer powers of $h$ starting
+with $W_0,K_0$, such that
+\begin{equation}\label{eq:approx}
+  \mathcal R(W_h,K_h)=\fl,\qquad \mathcal J(W_h,K_h)=I+\fl .
+\end{equation}
+The estimates hold with all fixed derivatives in $y,Z,s,\rho$, and with any fixed exponential weight in $s$
+for the profile and residual. The frequencies and fluxes have
+the corresponding estimates in $I$. At $\rho=0$ the leading
+terms are exact.
+\end{proposition}
+
+\begin{proof}
+We determine both corrections at a given order by imposing the
+equation and the flux simultaneously. Keeping the first cosine
+coefficient among the unknowns avoids an inverse that would become
+singular at $I=0$.
+
+\step{1}{The complementary equation}
+Suppress the path parameters. Suppose \eqref{eq:approx} holds
+through order $h^{m-1}$, $m\ge1$. For the next profile and frequency
+coefficients $U,K_m$, the residual and flux corrections are
+\begin{equation}\label{eq:coeff}
+ \begin{split}
+ P_0 U-2K_0 K_m\pa^2 W_0+f_m,&\qquad
+ P_0=-\dd_s^2-K_0^2\pa^2+2B_0-2W_0,\\
+ 2K_0\ip{\pa W_0}{\pa U}+\|\pa W_0\|_2^2 K_m+H_m.&
+ \end{split}
+\end{equation}
+The known sources have the same smoothness as the previous
+coefficients. In particular $H_m=O(a^2)$ is even in $a$ by
+averaging. Each product contributing to it contains an angular
+derivative, and its pairing with a constant vanishes.
+By \eqref{eq:flux} the first line is perpendicular to $\pa W_0$
+for any choices of $U,K_m$.
+
+Set $\phi_\kappa(s)=\kappa^{1/6}\phi(\kappa^{1/3}s)$ and
+$e_1=\phi_\kappa\cos\alpha$, $e_2=\phi_\kappa\sin\alpha$.
+Write $U=a b e_1+U_\perp$ with $U_\perp\perp e_1,e_2$.
+At $a=0$ the restriction of $P_0$ to the complement has an
+inverse with a uniform gap by \eqref{eq:gap}. Its compression
+remains invertible for small $a$ in the graph domain of
+Proposition~\ref{prop:wave}. Solve the perpendicular part of
+\eqref{eq:coeff} for $U_\perp$ as an affine function of $b,K_m$.
+For these two scalars held fixed, differentiation in the signed
+variable $a$ at zero shows by induction that the $j$th Taylor
+coefficient has harmonics $|l|\le j$, $l\equiv j\bmod 2$.
+Indeed the lower-order coefficients have this property, products
+preserve it, and both the projection and the inverse at zero
+preserve the harmonic spaces. The solutions decay with all fixed
+exponential weights by the tail argument of
+Proposition~\ref{prop:wave}, also after differentiation.
+
+\step{2}{The two scalar equations}
+Project the first line of \eqref{eq:coeff} onto $e_1$ by inner
+product and divide by $a$. Divide the second line by $a^2$.
+Both expressions extend smoothly and evenly in $a$ by the harmonic
+property. At $a=0$ write
+$W_0=W_0|_{a=0}+a d_\phi e_1+O(a^2)$ with $d_\phi>0$.
+The resulting linear system in $(K_m,b)$ has matrix at zero
+of the form
+\[
+ \begin{pmatrix}
+  2K_0 d_\phi\|e_1\|_2^2&0\\
+  *&2K_0 d_\phi\|e_1\|_2^2
+ \end{pmatrix}.
+\]
+In fact the derivatives of $U_\perp$ in $b,K_m$ vanish at $a=0$,
+and their first variations in $a$ are perpendicular to the two
+modes. In the first row $P_0|_{a=0}$ annihilates $e_1$.
+Thus $K_m,b$ are smooth in $I$, and $U$ is smooth in $Z$.
+The remaining $e_2$ projection of the residual vanishes since
+$\ip{e_2}{\pa W_0}=-ad_\phi\|e_1\|_2^2+O(a^2)\ne0$ for small
+$a>0$, and by continuity at zero. The same linear system works
+at all orders near $I=0$.
+
+For $I>0$ use the same phase condition $\ip{e_2}{U}=0$.
+On the odd subspace the first equation has kernel $\R\pa W_0$,
+and $\ip{e_2}{\pa W_0}<0$ by monotonicity. Its solvability
+condition holds by \eqref{eq:flux}. On the even subspace, the
+first row in $(U,K_m)$ is onto and has one-dimensional kernel
+by Proposition~\ref{prop:stress}, after dilation and change
+from period to frequency. This kernel is generated by
+$(\dd_I W_0,\dd_I K_0)$ by \eqref{eq:jH}, and on it the
+linear part of the second row has value one by \eqref{eq:scaledF}.
+Thus there is a unique solution. It agrees with the one just
+constructed near zero and has the same normal decay. At $\rho=0$ all corrections vanish.
+
+\step{3}{Realization}
+Multiply the terms of order $i\ge1$ in both series by
+$\zeta(h/\eta_i)$, with $\zeta$ smooth, equal to one near zero
+and zero above one. Choose $\eta_i\downarrow0$ so each cut-off
+term is bounded by $2^{-i}h^{i/2}$ in the first $i$ derivative
+norms, including derivatives by $h\dd_h$, and, for the profile, with weight $e^{i\br{s}}$.
+For each fixed order $m$ this bounds the tail past $2m+2$
+by $O(h^{m+1})$ in any fixed norm, after finitely many terms
+which have their declared orders. Substitution in \eqref{eq:two}
+using \eqref{eq:Bjet} proves \eqref{eq:approx}. On the truncated
+normal tails the profile decays faster than every fixed exponential.
+This realization also gives bounded $\dd_h K_h$ with all fixed
+$y,I,\rho$ derivatives.
+\end{proof}
+
+\subsection{The frozen linear equation}
+The spectral argument needs a description of bounded solutions
+on the whole plane, since a tangential period need not survive
+a local limit. We can now use the two data of
+Proposition~\ref{prop:twodata}.
+
+\begin{lemma}\label{lem:liou}
+Freeze $y$ and $I$ and evaluate $W_0$ at
+$\alpha=K_0\tau+\alpha_0$. For $I>0$ every bounded solution of
+\begin{equation}\label{eq:frozenlin}
+ (-\dd_s^2-\dd_\tau^2+2B_0-2W_0)v=0
+                    \qquad\text{on }\R^2
+\end{equation}
+is a multiple of $\pa W_0$. At $I=0$ the bounded solutions
+are the span of $\phi_\kappa(s)\cos(K_0\tau)$ and
+$\phi_\kappa(s)\sin(K_0\tau)$.
+\end{lemma}
+
+\begin{proof}
+After the two constant dilations in \eqref{eq:scaledF} and
+\eqref{eq:rescalecrest}, Proposition~\ref{prop:twodata}
+bounds the dimension by two even for fields of sufficiently
+small exponential growth. At $I=0$ the displayed harmonics
+are independent solutions. For $I>0$ the two fields
+\[
+ \pa W_0,\qquad
+ \dd_I W_0+\tau\,\dd_I K_0\,\pa W_0
+\]
+come from the initial phase and flux at fixed $\tau$.
+The second is unbounded since $\dd_I K_0=k'(j_y)/\kappa<0$
+by \eqref{eq:twistsign}, and grows at most linearly.
+Hence only the first direction is bounded.
+\end{proof}
+
+\subsection{Coordinates on a normal section}
+At a fixed $\tau$ we keep both the value of the wave and its
+tangential derivative. For pairs of functions of $s$ define
+\[
+ \omega((u,p_1),(v,p_2))=\int_\R(u p_2-p_1 v)\dif s,\qquad
+ \mathcal V(u,p_1)=(A p_1,-\dd_s(A\dd_s u)+A(2Bu-u^2)).
+\]
+Here $A,B$ are evaluated at $y=h\tau$. The derivative
+$\mathcal L$ of $\mathcal V$ at a smooth state satisfies
+$\omega(\mathcal L X,Y)+\omega(X,\mathcal L Y)=0$ by integration
+by parts. We use this identity only on smooth states with decay
+on the normal line.
+
+For the family of Proposition~\ref{prop:approx} put
+\begin{equation}\label{eq:state}
+ \begin{split}
+ \mathcal Z&=(W_h,A^{-1}\mathcal D W_h),\qquad
+ E=\nabla_Z\mathcal Z,\qquad S_{ij}=\omega(E_i,E_j),\\
+ V(Z)&=K_h(y,I)\mathsf R Z,\qquad
+ M=\dd_Z V=K_h\mathsf R+\dd_I K_h\,(\mathsf R Z)Z^{\mathsf t}.
+ \end{split}
+\end{equation}
+We regard $E$ as a map with two columns $E_i=\dd_{Z_i}\mathcal Z$
+and write $\omega(E,X)$ for the column with entries
+$\omega(E_i,X)$. With $\mathcal L=\mathcal V'(\mathcal Z)$
+we have
+\begin{equation}\label{eq:jac}
+ \mathcal D\mathcal Z=\mathcal V(\mathcal Z)+\fl,\qquad
+ \mathcal D E=\mathcal L E-E M+\fl .
+\end{equation}
+These identities follow by differentiation, with
+$\mathcal D=h\dd_y+V\cdot\nabla_Z$. They are identities along
+elliptic solutions or approximate waves. We need no existence
+theorem for an elliptic Cauchy problem.
+At $Z=0,h=0$ the two columns are
+\[
+ E_1=(d_\phi\phi_\kappa,0),\qquad
+ E_2=(0,-K_0 d_\phi\phi_\kappa).
+\]
+In fact on the entire disk \eqref{eq:action} we have
+\begin{equation}\label{eq:sympl}
+                         S_{12}=-1+\fl .
+\end{equation}
+Indeed $\mathcal D S_{12}=-(\operatorname{tr}M) S_{12}+\fl=\fl$
+by \eqref{eq:jac}. For $a>0$ integration by parts in $\alpha$
+gives
+\[
+ \av_\alpha S_{12}
+   =a^{-1}\av_\alpha\omega(\dd_a\mathcal Z,\pa\mathcal Z)
+   =-\dd_I\mathcal J(W_h,K_h)=-1+\fl.
+\]
+This extends to zero by smoothness. At order zero
+$K_0\pa S_{12}^{(0)}=0$, where the superscript denotes the
+coefficient of that order. Successively the same is true at
+every order since the preceding coefficients are constant.
+The averages determine them, proving \eqref{eq:sympl}.
+
+For a frozen wave, the state $(v,v_\tau)$ of each bounded
+solution in Lemma~\ref{lem:liou} belongs at every section to
+the span of the two limiting columns. For $I>0$ use
+$\pa\mathcal Z=E\mathsf R Z$. At the origin use the displayed
+columns, with $K_0 d_\phi^2=1$. Consequently
+$\omega(E,(v,v_\tau))=0$ at just one section implies $v=0$.
+We return to the actual coefficients at $\rho=1$ and define
+the reference deficit and the section data of an exact solution.
+Let $\chi_h(s)$ be a smooth cutoff of $\sqrt h s$, one on
+$|\sqrt h s|\le1/3$ and zero on $|\sqrt h s|\ge1/2$.
+Define
+\begin{equation}\label{eq:section}
+ \begin{aligned}
+ w_{\rm ref}&=\chi_h W_h(y,s,0),&
+ u_1&=\chi_h w,& X&=(u_1,A^{-1}\dd_\tau u_1).
+ \end{aligned}
+\end{equation}
+We extend by zero, on the physical domain for $w_{\rm ref}$
+and on the normal line for $X$. The reference has residual
+$\fl$ in \eqref{eq:trueW}. We call an error \emph{flat} if it is $\fl$. Different
+choices of the cutoffs in the realization of the same formal
+series change $K_h$ and $w_{\rm ref}$ only by flat errors.

@@ -1,0 +1,298 @@
+\begin{abstract}
+We study layers near the maximum of two reaction roots that
+cross on a smooth simple closed plane curve. The tangential
+wavelength can be of the same order as the layer thickness.
+We classify all solutions of $-\Delta U+U^2=s^2$ on the plane
+with $U-|s|$ bounded. Up to tangential translation there are
+two line states, one pulse localized relative to the upper state
+and one wave of each least period above a sharp threshold.
+The proof uses three computer-assisted inequalities. For every
+sufficiently small diffusion we construct exact Neumann solutions
+for a band of winding numbers. A nonlinear phase integral selects
+the wave count $n$. The Morse index is $2n-1$ or $2n$.
+For layers uniformly close to the maximum, a Gaussian average of
+each real mode near zero in the scaled spectrum has exactly
+$2\lfloor i/2\rfloor$ simple zeros, counting levels from $i=1$
+with multiplicity.
+\end{abstract}
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+Let $\Omega\subset\R^2$ be a bounded connected domain with smooth
+boundary and $p,q\in C^\infty(\overline\Omega;\R)$. Assume that
+$\Sigma=\{x\in\overline\Omega:q(x)=0\}\Subset\Omega$ is a single
+smooth simple closed curve and $\kappa=|\nabla q|>0$ on $\Sigma$.
+We consider classical solutions of
+\begin{equation}\label{eq:pde}
+ -h^3\Delta u+(u-p)^2-q^2=0\quad\text{in }\Omega,\qquad
+ \dd_\nu u=0\quad\text{on }\dd\Omega .
+\end{equation}
+Here $\nu$ is the outward normal and $h=\e^{2/3}>0$ for diffusion
+$\e^2$. The roots $p\pm q$ exchange stability across $\Sigma$.
+Their maximum $m=p+|q|$ is smooth on either side. How can a
+solution smooth the corner if it varies as rapidly along $\Sigma$
+as it does across it?
+
+For intersecting roots, Butuzov, Nefedov and Schneider
+\cite[abstract]{BNS} used ordered barriers to obtain a solution
+following the stable portions of the roots. Karali and Sourdis
+\cite[abstract]{plane} obtained layers converging to the maximum
+with diverging Morse index along parameters separated
+from resonance. In the unit ball they studied radial roots $a=p-q$,
+$b=p+q$ of class $C^3$ in the radius, with $q'(R)>0$ at the
+unique zero $R\in(0,1)$ and $a'(0)=b'(0)=b'(1)=0$. They constructed the two
+radial layers, found the high angular crossings of the lower layer
+and proved local nonradial bifurcation, in particular in planar
+dihedral symmetry \cite[(1)--(3), Theorems~3.29, 4.5, 5.2 and~5.4]{ball}.
+
+Use arclength $y$ modulo $\ell=|\Sigma|$ and signed distance $r$,
+positive where $q>0$. Fix a tube $|r|<r_0$ compactly contained in
+a larger such tube in $\Omega$. For $B>0$, $M\ge2$ an integer and
+$0\le\theta\le1$, consider
+\begin{equation}\label{eq:class}
+ \begin{aligned}
+ |\dd_y^j(u-m)|&\le B h^{1-\theta j}
+                         &&(0\le j\le M,\ |r|<r_0),\\
+ |u-m|&\le |q|/2         &&\text{off the tube}.
+ \end{aligned}
+\end{equation}
+We take the derivatives at fixed $r$. For $\theta<1$ the first
+tangential derivative of $(u-m)/h$ on length scale $h$ is
+$O(h^{1-\theta})$. The limiting profile therefore depends only
+on the normal variable. In \cite[Definition~1.1, Proposition~3.2]{slow}
+the sign of $u-p$ on the curve selects a line profile. The
+corresponding matched approximation has sup error
+$O(h^{(1-\theta)M})$ after division by $h$. For fixed $M,\theta$
+with $\theta<1$ and sufficiently large $B$, both choices occur
+for the Neumann problem \eqref{eq:pde} on $\Omega$ at every
+sufficiently small $h$ \cite[Theorem~1.3]{slow}.
+
+At $\theta=1$ the tangential derivative can persist in the limit.
+In fact, for some fixed $\epsilon_0>0$, every solution with
+$\|u-m\|_\infty\le\epsilon_0$ satisfies \eqref{eq:class} at
+$\theta=1$ for all small $h$, with $B$ depending on $M$ and
+the data (Theorem~\ref{thm:automatic}). We first identify all
+the possible profiles on this scale.
+
+\subsection{Matched profiles on the plane}
+At a point of slope $\kappa$, use $h\kappa^{-1/3}$ as the unit
+of length in both directions and $h\kappa^{2/3}$ as the unit of
+$u-p$. The limit equation and matching condition are
+\begin{equation}\label{eq:cell}
+ -U_{ss}-U_{zz}+U^2=s^2,\qquad
+ \sup_{(s,z)\in\R^2}\big|U(s,z)-|s|\big|<\infty .
+\end{equation}
+We call a classical solution of \eqref{eq:cell} a matched cell.
+The variables $s,z$ are normal and tangential. We also use
+$\R\times\T_T$, where $\T_T=\R/(T\Z)$, by periodic extension.
+
+Write $V_-<V_+$ for the two line profiles and put
+\[
+ A_\pm=-\dd_s^2+2V_\pm,\qquad -a_*=\lambda_1(A_-)<0,\qquad
+ k_*=\sqrt{a_*},\qquad L_*=2\pi/k_* .
+\]
+We prove existence and the spectral gap in Section~\ref{sec:cells}. The natural
+unknown is the deficit $W=V_+-U$. Subtraction gives
+\begin{equation}\label{eq:W}
+                 -\Delta W+2V_+(s)W=W^2 .
+\end{equation}
+As in \cite[(47)]{ball}, differentiating the square gives $2V_+$,
+twice the linear coefficient in the plane equation proposed in
+\cite[Remark~5.7]{ball}. Our classification of matched cells leaves
+open whether the nonradial branches bifurcating from the lower radial
+layer on the disk connect globally.
+
+The Morse index $\ind$ is the maximal dimension of a negative
+subspace of the linearized form. For discrete negative spectrum
+it counts strictly negative eigenvalues with multiplicity.
+We write $\nul$ for kernel dimension. The cell linearization
+is $-\Delta+2U$ in $L^2$.
+We center a pulse or a wave by placing a crest of the deficit
+at $z=0$.
+\begin{theorem}\label{thm:planar}
+Up to translation in $z$, the complete list of deficits for
+\eqref{eq:cell} is
+\[
+           0,\qquad w_0=V_+-V_-,\qquad Q,\qquad W_L\quad(L>L_*).
+\]
+Every nonzero deficit is positive, even in $s$ and strictly
+decreasing for $s>0$. There is exactly one centered pulse $Q$
+tending to zero at infinity. It is even in $z$, with $Q_z<0$
+for $z>0$. On $\R^2$ its linearization has index one and
+kernel $\R Q_z$.
+
+For each $L>L_*$ there is exactly one centered wave $W_L$ of
+least tangential period $L$. It is even in $z$, with
+$(W_L)_z<0$ for $0<z<L/2$. On $\R\times\T_T$ the solutions
+depending on $z$ correspond precisely to $L=T/n$ with
+$n\in\N$, $1\le n<T/L_*$. Their index is $2n-1$ and their
+kernel is $\R (W_L)_z$ on this cylinder.
+\end{theorem}
+
+We use the flux of a wave to compare different slopes. In terms of
+a $2\pi$-periodic function $F$ and $k=2\pi/L$, write
+\begin{equation}\label{eq:fluxintro}
+ \begin{split}
+ W_L(s,z)&=F(s,kz;j),\qquad
+ j=\frac{1}{2\pi}\int_{\R\times(0,L)} |(W_L)_z|^2\dif s\dif z,\\
+ j_{\max}&=\frac{1}{2\pi}\int_{\R^2}|Q_z|^2\dif s\dif z .
+ \end{split}
+\end{equation}
+As $L$ increases, $j$ increases from zero to $j_{\max}$.
+The frequency $k(j)$ is real analytic on $[0,j_{\max})$ and
+satisfies $k'(j)\le-c<0$ there by \eqref{eq:jH},
+\eqref{eq:twistsign} and \eqref{eq:Hexp}. We have $k(0)=k_*$
+and $k(j_{\max})=0$ by continuity.
+At $j=0$ we take $F=w_0$. At the other end the centered waves
+converge to $Q$ on a growing period. Proposition~\ref{prop:longperiod}
+gives the rate at which the second eigenvalue for a nontrivial phase shift
+in the boundary conditions tends to zero.
+
+\subsection{Exact waves in the Neumann problem}
+For small $h$, \eqref{eq:pde} has a unique semistable solution
+$u^+$, that is, one with nonnegative linearization
+(Proposition~\ref{prop:reference} and \eqref{eq:trueW}).
+We use the scaled deficit and the Neumann operator
+\begin{equation}\label{eq:deficit}
+ w=(u^+-u)/h,\qquad P_h(w)=-h^2\Delta+2(u-p)/h
+                \quad\text{on }L^2(\Omega).
+\end{equation}
+The physical linearization is $hP_h(w)$. A constant flux $I$
+along $\Sigma$ corresponds to $j_y=I/\kappa(y)^{4/3}$. Fix
+\[
+ 0<I_0<I_{\max}=j_{\max}\min_\Sigma\kappa^{4/3}.
+\]
+On $0\le I\le I_0$ we construct a smooth frequency $K_h(y,I)$
+and a reference deficit $w_{\rm ref}$ independent of $I$, with
+\begin{equation}\label{eq:leading}
+ \begin{split}
+ S&=\kappa(y)^{1/3}r/h,\qquad
+ w_{\rm ref}=\kappa^{2/3}w_0(S)+O(h)\quad\text{in the tube},\\
+ K_h&=K_0+O(h),\qquad K_0=\kappa^{1/3} k(j_y),\\
+ D_h(I)&=\int_0^\ell K_h(y,I)\dif y,\qquad
+ t_h(y)=h^{-1}\int_0^y K_h(v,I)\dif v .
+ \end{split}
+\end{equation}
+The frequency estimate holds in each fixed $C^m$ norm in $y,I$.
+The reference has residual $O(h^\infty)$ in the equation for $w$.
+We fix a smooth realization of the expansions of both functions
+as in Section~\ref{sec:phase}.
+
+\begin{theorem}\label{thm:curve}
+Fix $P_*>0$. For all sufficiently small $h$, $D_h'\le-c<0$
+on $[0,I_0]$.
+Each positive integer $n$ with
+\begin{equation}\label{eq:deficitn}
+                 D_h(I_0)\le2\pi nh\le D_h(h^{P_*})
+\end{equation}
+determines a unique $I\in[h^{P_*},I_0]$ by $D_h(I)=2\pi nh$.
+For this pair there is a smooth energy on the phase circle.
+Each critical phase $\delta$ gives an exact solution of
+\eqref{eq:pde}, with
+\begin{equation}\label{eq:mainwave}
+ w=w_{\rm ref}+\kappa^{2/3}
+       \big(F(S,t_h(y)+\delta;j_y)-w_0(S)\big)+O(h\sqrt I)
+\end{equation}
+uniformly in the tube. On $|r|\le Ch$ this estimate holds also
+after any fixed number of derivatives $h\dd_y,h\dd_r$. These
+solutions satisfy \eqref{eq:class} at $\theta=1$ for each fixed
+$M$ with uniform constants. On $\Sigma$, $w-w_{\rm ref}$ has
+exactly $n$ local maxima. Different pairs $(n,\delta)$ give different
+solutions, with phases taken modulo $2\pi$.
+
+For some uniform $c_1>0$ set $\gamma=c_1|D_h'(I)|\min\{I,h^2/I\}$.
+Exactly $2n-1$ eigenvalues of $P_h(w)$ are below $-\gamma$.
+There is just one level in $[-\gamma,\gamma]$, a simple
+eigenvalue $\lambda_{\rm ph}=O(h^\infty)$. Its sign, including
+zero, is that of the second derivative of the phase energy.
+There are at least two distinct solutions for each such $n$,
+which can be chosen with
+$\lambda_{\rm ph}\ge0$ and $\lambda_{\rm ph}\le0$, respectively.
+\end{theorem}
+
+Put $D=k_*\int_\Sigma\kappa^{1/3}\dif y$. For the radial data
+on the disk, $D=2\pi R\kappa^{1/3}k_*$. In this notation the
+angular crossings of the radial lower layer occur at
+$h_n\sim D/(2\pi n)$ and its full index is asymptotic to
+$D/(\pi h)$ \cite[Theorem~4.5 and Corollaries~4.6, 4.8]{ball}.
+
+On a general curve take $D_h(0)-2\pi nh$ in a sufficiently
+small fixed interval $[d_1,d_2]$ with $0<d_1<d_2$.
+Then $u<p$ everywhere on $\Sigma$, as on the
+slow lower layer of \cite[Theorem~1.3 and Proposition~4.1]{slow},
+whose index is $D/(\pi h)+O(1)$. These waves have index $2n+O(1)$,
+smaller by $(D_h(0)-2\pi nh)/(\pi h)+O(1)$.
+In this range $w|_\Sigma$ itself has $n$ local maxima and
+$\|\dd_y(u-m)\|_{L^\infty(\Sigma)}\ge c>0$. They violate every
+fixed bound \eqref{eq:class} with $\theta<1$. The number of
+windings in this interval is $(d_2-d_1)/(2\pi h)+O(1)$.
+Theorem~\ref{thm:converse} gives a converse for solutions at
+distance between $h^\mu$ and a small constant from $w_{\rm ref}$
+in the sup norm, for any fixed $\mu>0$.
+
+\subsection{Oscillation near zero}
+A single average on a normal section suffices to count oscillations
+even for layers without a global phase. Fix a smooth nonnegative
+cutoff $\xi$ supported in $(-2,2)$ and equal to one near zero.
+Set $v_0=2V_+(0)$, $b(y)=\sqrt{v_0}\,\kappa(y)^{1/3}$ and
+\begin{equation}\label{eq:Gauss}
+ G_h v(y)=\int_\R\xi(\sqrt h\,s)e^{-3b(y)^2s^2/5}v(y,hs)\dif s ,
+ \qquad \mathcal G_h v=(G_h v,h\dd_y G_h v).
+\end{equation}
+Order the eigenvalues $\lambda_i$ of $P_h(w)$ from $i=1$ with
+multiplicity.
+
+\begin{theorem}\label{thm:osc}
+For each $B>0$ there are $\delta,C,h_0>0$ such that for
+$0<h<h_0$ and any solution with $\|w\|_\infty\le B$, every
+nonzero real eigenfunction $v$ with $|\lambda_i|\le\delta$ satisfies
+\begin{equation}\label{eq:ordinal}
+ \mathcal G_h v(y)\ne0\quad(y\in\Sigma),\qquad
+ \#\{y\in\Sigma:G_h v(y)=0\}=2\lfloor i/2\rfloor,\qquad
+ \lambda_{i+2}-\lambda_i\ge e^{-C/h}.
+\end{equation}
+Thus the zeros are simple and the multiplicity is at most two.
+If $w\ne0$, the window contains an eigenvalue. Moreover, for
+any two such solutions at the same $h$ and any $y\in\Sigma$,
+\begin{equation}\label{eq:databound}
+ \|w_1-w_2\|_{L^2(\Omega)}
+       \le e^{C/h}|\mathcal G_h(w_1-w_2)(y)|.
+\end{equation}
+\end{theorem}
+
+The count concerns zeros of $G_h v$ along the curve. A mode
+number of order $h^{-1}$ is allowed. For comparison,
+Freitas and Krej\v{c}i\v{r}\'ik \cite[Theorem~2.3]{FK} locate
+nodal sets of low modes in thin Dirichlet tubes for a fixed
+range of mode numbers.
+
+\head{Organization}
+In Section~\ref{sec:cells} we find the local periodic branch.
+To continue it by a conserved integral, the stress, we need a
+constraint estimate for the quadratic reaction and growing
+potential. In Sections~\ref{sec:coercive} and~\ref{sec:family}
+we adapt the crest comparison of Wei and Yang
+\cite[\S\S4--6]{WY} for the planar cubic Schr\"odinger equation.
+In Section~\ref{sec:classify} we identify arbitrary cells by a
+Gaussian average and its derivative. Section~\ref{sec:period}
+constructs a smooth graph over frequency. Its stress covers the
+whole family, so differentiation gives the strict period
+inequality and excludes an extra periodic zero mode. Appendices~\ref{app:signs}--\ref{app:period} give
+the finite arithmetic for these three steps.
+
+After the scale estimate in Section~\ref{sec:reference}, we
+solve for the profile and frequency together in
+Section~\ref{sec:phase}. Two coordinates on each section give
+a spectral gap off the phase direction in Section~\ref{sec:spectrum}
+and the converse in Section~\ref{sec:converse}. The limiting
+stress and index law in Section~\ref{sec:selection} allow us to
+follow the ordered levels through a deformation to a scalar
+periodic problem in Section~\ref{sec:osc}.
+
+\head{Conventions and notation}
+We use $\T=\T_{2\pi}$ and ordinary volume unless an average
+is specified. Inner products are linear in the first argument.
+A twist $\beta$ means the multiplier $e^{2\pi\ii\beta}$ on
+translation by one period. We complexify forms for counting
+twists. We write $\br{s}=(1+s^2)^{1/2}$ and $\fl$ for a bound
+$C_m h^m$ for every fixed $m>0$.

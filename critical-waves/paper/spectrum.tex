@@ -1,0 +1,457 @@
+\section{Exact Neumann waves and their Morse index}
+\label{sec:spectrum}
+A closed wave must return to its initial phase modulo $2\pi$.
+We impose this condition on the approximate family of
+Section~\ref{sec:phase}. We then use the two coordinates of
+\eqref{eq:state} for the linearized equation. One controls a
+change of amplitude, the other a change of phase.
+
+\subsection{The corrected winding condition}
+Use the family of Proposition~\ref{prop:approx}, initially at
+$\rho=1$. Write
+\begin{equation}\label{eq:corrected}
+ D_h(I)=\int_0^\ell K_h(y,I)\dif y,\qquad
+ d_{n,h}=D_h(0)-2\pi nh .
+\end{equation}
+The winding and the phase starting at the arclength origin satisfy
+\begin{equation}\label{eq:quant}
+ D_h(I)=2\pi nh,\qquad
+ t_h(y)=h^{-1}\int_0^y K_h(v,I)\dif v .
+\end{equation}
+By \eqref{eq:scaledF} the leading integral $D_0$, with $D_0(0)=D$,
+has derivative
+\begin{equation}\label{eq:derivative}
+ D_0'(I)=\int_\Sigma\frac{k'(I/\kappa^{4/3})}{\kappa}\dif y,\qquad
+ D_0'(0)=-\frac{g}{a_*}\int_\Sigma\kappa^{-1}\dif y<0 .
+\end{equation}
+By \eqref{eq:twistsign}, $\dd_I K_0$ is bounded above by a
+strictly negative constant on the whole range \eqref{eq:action}
+along \eqref{eq:path}. Proposition~\ref{prop:approx} therefore
+gives, uniformly along the path,
+\begin{equation}\label{eq:monotoneD}
+        -C\le\dd_I K_h\le-c<0,\qquad -C\ell\le D_h'\le-c\ell .
+\end{equation}
+This proves the unique-root assertion of Theorem~\ref{thm:curve}.
+Throughout its range $I\asymp d_{n,h}$.
+
+To expand $D_h(0)$ at $\rho=1$, set $K_*=k_*\kappa^{1/3}$
+and define $B_1^-$ by
+\begin{equation}\label{eq:shift}
+ (-\dd_s^2+2B_0^-)B_1^-=c(y)\dd_s B_0^-
+       +\kappa\,q_{rr}(y,0)s^3+\Delta p(y,0)
+\end{equation}
+with polynomial growth at both ends. This is the coefficient of $h$
+in $B-W_h(y,s,0)$, by subtraction of \eqref{eq:two} from
+\eqref{eq:Bpde}. Uniqueness follows by tail comparison and
+\eqref{eq:gap}. The frequency at zero satisfies
+\begin{equation}\label{eq:linearphase}
+ D_h(0)=D-h\int_\Sigma
+    \frac{\int_\R B_1^-(y,s)\phi_\kappa(s)^2\dif s}{K_*(y)}\dif y
+       +O(h^2).
+\end{equation}
+Indeed, differentiate the formal residual in the signed radius
+$a$ at zero. The leading solution is $d_\phi\phi_\kappa\cos\alpha$.
+Project the equation at order $h$ onto $\phi_\kappa\cos\alpha$.
+The normal curvature and metric corrections are odd in $s$,
+and terms with one slow and one angular differentiation have sine
+phase. The remaining terms give
+$2K_* K_1+2\int B_1^-\phi_\kappa^2=0$ at $I=0$.
+This recovers the contribution of the first potential correction
+in \cite[Proposition~4.1]{slow}. The phase shift $(D_h(0)-D)/h$
+has a nonzero limit precisely when the integral over $\Sigma$ in
+\eqref{eq:linearphase} is nonzero. In either case we retain the
+full $D_h$ in \eqref{eq:quant} for smaller detunings.
+
+\subsection{The limiting phase integral at the pulse end}
+We record the range of the leading integral in \eqref{eq:quant}.
+Let $J(y)=j_{\max}\kappa(y)^{4/3}$, so $I_{\max}=\min_\Sigma J$.
+At this endpoint we consider $D_0$ alone. The uniform estimates
+for the corrected waves use $I\le I_0<I_{\max}$.
+Set
+\[
+ D_*=\int_\Sigma \kappa^{1/3}k(I_{\max}/\kappa^{4/3})\dif y .
+\]
+Since $k(j_{\max})=0$, $D_*>0$ exactly when $\kappa$ is nonconstant.
+
+\begin{proposition}\label{prop:Dend}
+As $I\uparrow I_{\max}$, $D_0(I)\to D_*$ and $D_0'(I)\to-\infty$.
+If all global minima $y_i$ of $J$ are nondegenerate, put
+\[
+ C_\Sigma=2\pi^2\mu\sum_i
+      \frac{\kappa(y_i)^{1/3}}{\sqrt{J''(y_i)/2}} .
+\]
+For $d_*=I_{\max}-I\downarrow0$ we then have
+\begin{equation}\label{eq:Dend}
+ D_0'(I)\sim-\frac{C_\Sigma}{\sqrt{d_*}\log^2(1/d_*)},
+ \qquad D_0(I)-D_*\sim
+                   \frac{2 C_\Sigma\sqrt{d_*}}{\log^2(1/d_*)}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Continuity follows from \eqref{eq:Hexp}. In \eqref{eq:derivative}
+the integrand is negative and is asymptotic, uniformly as
+$J(y)-I\to0$, to
+\begin{equation}\label{eq:intend}
+       -\frac{2\pi\mu\kappa(y)^{1/3}}
+                 {(J(y)-I)\log^2(1/(J(y)-I))} .
+\end{equation}
+Around any global minimum, $d_*\le J(y)-I\le C d_*$ on an
+interval of length $\sqrt{d_*}$ by Taylor's formula.
+Thus $D_0'\to-\infty$.
+
+For nondegenerate minima, use disjoint small neighborhoods and
+put $y=y_i+\sqrt{d_*}\,t$. Then
+$(J(y)-I)/d_*\to 1+J''(y_i)t^2/2$. After factoring out
+$d_*^{-1/2}/\log^2(1/d_*)$ the transformed integrand is bounded
+by $C(1+t^2)^{-3/4}$. Indeed for $x=J(y)-I$ small,
+$\log(1/d_*)/\log(1/x)\le 1+\log(x/d_*)\le C(x/d_*)^{1/8}$.
+Integrating the limit in \eqref{eq:intend} gives the first
+equivalence of \eqref{eq:Dend}, and integration in $I$ gives
+the second.
+\end{proof}
+
+\subsection{Uniform separation of the phase eigenvalue}
+We first work on the extended cylinder, along the whole
+path \eqref{eq:path}. In this section a root means
+\eqref{eq:quant} with $h^{P_*}\le I\le I_0$ for fixed $P_*>0$.
+Put $a=\sqrt{2I}$ and on the long circle of length $\ell/h$ set
+\begin{equation}\label{eq:trace}
+ \begin{split}
+ \theta&=t_h(h\tau)+\delta,\qquad e_r=(\cos\theta,\sin\theta),\quad
+                    e_\theta=\mathsf R e_r,\qquad Z=a e_r,\\
+ \widehat W(s,\tau)&=W_h(h\tau,s,Z),\qquad
+ \psi=E^{(1)}e_\theta=a^{-1}\dd_\delta\widehat W ,
+ \end{split}
+\end{equation}
+where $E^{(1)}$ is the first component of the two-column map
+$E$ in \eqref{eq:state}. The normalized function $\psi$ is
+uniformly bounded with all fixed exponential weights in $s$.
+On the long cylinder let $\dif\mu=A\dif s\dif\tau$ and use the
+form and operator
+\begin{equation}\label{eq:longQ}
+ \begin{split}
+ Q(v)&=\int\big(|v_s|^2+A^{-2}|v_\tau|^2+
+                           2(B-\widehat W)|v|^2\big)\dif\mu,\\
+ P v&=-A^{-1}\dd_s(A v_s)-A^{-1}\dd_\tau(A^{-1}v_\tau)
+                    +2(B-\widehat W)v .
+ \end{split}
+\end{equation}
+The form domain is $H^1$ with $\int |s||v|^2<\infty$.
+By \eqref{eq:approx} and differentiation in $Z$,
+\begin{equation}\label{eq:Ppsi}
+ |P\psi|\le C_{m,b}h^m e^{-b|s|}\quad(m,b>0),\qquad
+ \|\psi\|_{L^2(\mu)}^2\asymp h^{-1}.
+\end{equation}
+The right side of \eqref{eq:trace} extends to $a=0$
+at fixed angle by Cartesian smoothness. For the norm estimate use
+\begin{equation}\label{eq:phaseaverage}
+ \av_\alpha\int_\R |a^{-1}\pa W_0|^2\dif s=\frac{1}{2K_0}.
+\end{equation}
+Indeed in integrals over the long circle a smooth function of
+$h\tau,\theta$ can be replaced by its angular average with
+error $\fl$ if periodic in both variables with uniform bounds
+on all derivatives. For the mean-zero part take its mean-zero
+periodic primitive in angle, integrate by parts using
+$\theta'=K_h\ge c>0$, and repeat, gaining $h$ each time.
+The length $\ell/h$ costs just one power.
+
+The scale of the spectral gap changes at $I\asymp h$.
+The next estimate covers both sides of this transition.
+
+\begin{proposition}\label{prop:long}
+At every root, the compression $P_\perp$ of \eqref{eq:longQ}
+to $\psi^\perp$ in $L^2(\mu)$ has index $2n-1$ and no spectrum in
+\begin{equation}\label{eq:window}
+ [-c\gamma_h,c\gamma_h],\qquad
+ \gamma_h=\frac{I}{(1+I/h)^2}\asymp\min\{I,h^2/I\}.
+\end{equation}
+The unrestricted operator has the same separation except for
+one simple eigenvalue of size $\fl$. The estimates are uniform
+in the phase $\delta$ and the path parameter $\rho$.
+\end{proposition}
+\begin{proof}
+We project a hypothetical small mode on the two columns of
+\eqref{eq:state}, use its return after one circuit, and then
+deform to constant slope for the count.
+
+\step{1}{Projection}
+Suppose that the gap of the compression fails on a sequence
+$h\to0$. The resolvent is compact by confinement. Take real
+eigenfunctions $v\perp\psi$ of the compression with
+$\lambda=o(\gamma_h)$. They satisfy
+\begin{equation}\label{eq:smalllinear}
+                 P v=\lambda v+b\psi .
+\end{equation}
+The eigenfunctions are bounded and decay on the tails by local
+estimates and comparison. In detail, form integrability first
+gives at most polynomial growth by local elliptic bounds, and
+comparison beyond a fixed $|s|$ with exponentials, allowing a
+polynomial prefactor at the remote end, gives decay. Normalize
+$\|v\|_\infty=1$. Testing \eqref{eq:smalllinear} with $\psi$
+and using \eqref{eq:Ppsi} gives $|b|=\fl$. Hence the normal
+tail estimates for $v$ and its first derivatives are uniform.
+
+For $X=(v,A^{-1}v_\tau)$ write $X=E c+R$ with
+$c=S^{-1}\omega(E,X)$, $\omega(E,R)=0$. The vectors $c$ are
+uniformly bounded. From \eqref{eq:smalllinear},
+\[
+ X'=\mathcal L X+Y,\qquad Y=(0,-A(\lambda v+b\psi)).
+\]
+Since $Z'=V(Z)$, differentiation of $\omega(E,R)=0$ using
+\eqref{eq:jac} gives
+\begin{equation}\label{eq:linproj}
+           c'=M c+S^{-1}\omega(E,Y)+\fl .
+\end{equation}
+This follows by writing
+$R'=\mathcal L R+E(M c-c')+Y+\fl$. The terms with
+$\mathcal L$ cancel and $\omega(E M,R)=0$.
+Writing $c=x e_r+y_1 e_\theta$ in the rotating frame gives
+\begin{equation}\label{eq:rotate}
+ x'=O(\varepsilon_h),\qquad
+ y_1'=2I\,\dd_I K_h\,x+O(\varepsilon_h),\qquad
+ \varepsilon_h=|\lambda|+\fl ,
+\end{equation}
+where a nonnegative flat bound is understood.
+Indeed the $K_h\mathsf R$ part differentiates the frame.
+
+\step{2}{Return after one circuit}
+The oscillation of $x$ over the circle is $O(\varepsilon_h/h)$.
+Integration of the second equation, replacing $x$ by $x(0)$
+and using \eqref{eq:monotoneD}, gives
+$I|x(0)|\le C\varepsilon_h(1+I/h)$. Hence
+\begin{equation}\label{eq:xy}
+ \|x\|_\infty\le C\varepsilon_h\frac{1+I/h}{I},\qquad
+ \osc y_1\le C\varepsilon_h\frac{(1+I/h)^2}{I}.
+\end{equation}
+Both quantities tend to zero, since $\lambda=o(\gamma_h)$
+and $\gamma_h$ has a power lower bound.
+We also have $\|v-E^{(1)}c\|_\infty=o(1)$. Otherwise, translate to
+sections where the difference stays nonzero. By the uniform tails
+and local compactness there is a bounded limiting solution of
+\eqref{eq:frozenlin}. Indeed $h\tau$ tends locally to a fixed
+arclength point after translation, and the limiting phase has
+constant speed. The integrals in the projection converge by
+the derivative bounds. At the chosen section the limiting state
+belongs to the span of the two columns by Lemma~\ref{lem:liou},
+so its projection equals itself. This contradicts the choice of
+sections, also when $I\to0$.
+
+It follows that $v=y_1(0)\psi+o(1)$ uniformly. Since
+$\int |\psi|\dif\mu\le C/h$ and $\|\psi\|_2^2\ge c/h$,
+orthogonality gives $y_1(0)=o(1)$, contrary to the normalization.
+This proves \eqref{eq:window}.
+
+\step{3}{The count}
+Keep $n,I,\delta$ fixed and vary $\rho$ to zero, solving
+$D_h(I)=2\pi n h$ for $h$. The integral is bounded above and
+away from zero, with bounded $h$ derivative by
+Proposition~\ref{prop:approx}. For large $n$ the root in $h$
+is unique, continuous in $\rho$ and comparable to $1/n$.
+Thus along this path $I\ge h^{P_*+1}$ for all sufficiently
+large $n$. The preceding gap proof with $P_*+1$ applies.
+The index of the compression is constant. Indeed we can use
+the fixed circle $y=h\tau$, conjugate by the square root of
+the density and identify nearby complements by rotations of
+the normalized phase vectors. The metric varies continuously
+in sup norm, the potential relative to $\br{s}$ and the
+phase vector in form norm, for $h>0$.
+
+At $\rho=0$ we have an exact wave repeated $n$ times on a straight
+cylinder, with a constant dilation by the slope. The compression
+removes its translation mode, so the index is $2n-1$ by
+Theorem~\ref{thm:planar}. Finally \eqref{eq:Ppsi} shows that
+$P$ differs by an operator of norm $\fl$ from the direct sum
+of zero on $\C\psi$ and $P_\perp$. Shrinking $c$ in
+\eqref{eq:window} if needed proves the unrestricted assertion.
+\end{proof}
+
+\subsection{Transfer to the bounded domain}
+We return to $\rho=1$. Set
+$w^{\rm a}_\delta=\chi_h\widehat W$ and
+$\psi^{\rm a}_\delta=\chi_h\psi=a^{-1}\dd_\delta w^{\rm a}_\delta$,
+extended by zero outside the tube. Both have homogeneous Neumann
+data. For
+$\mathcal F_h(w)=P_h^+ w-w^2$ and $P^{\rm a}=P_h(w^{\rm a}_\delta)$,
+Proposition~\ref{prop:approx} gives
+\begin{equation}\label{eq:physicalres}
+ \|\mathcal F_h(w^{\rm a}_\delta)\|_\infty+
+             \|P^{\rm a}\psi^{\rm a}_\delta\|_\infty=\fl ,
+ \qquad \|\psi^{\rm a}_\delta\|_{L^2(\Omega)}\asymp h^{1/2}.
+\end{equation}
+The residual bounds hold also after any fixed number of phase
+derivatives. The norm follows from $\dif x=h^2\dif\mu$ on the tube
+and $n\asymp h^{-1}$.
+\begin{lemma}\label{lem:transfer}
+The conclusions of Proposition~\ref{prop:long} hold for $P^{\rm a}$
+and its compression perpendicular to $\psi^{\rm a}_\delta$ on
+$\Omega$, with a possibly smaller $c$.
+\end{lemma}
+
+\begin{proof}
+We compare the unrestricted operators first. On both spaces
+the potential is bounded below, and exceeds $\lambda_0+2$
+outside $|s|\le S$ for fixed $\lambda_0>0$ and large $S$.
+The exterior of the physical tube is included by \eqref{eq:Bplus}.
+A Neumann cut at $|s|=S$ shows that the number of levels below
+$\lambda_0$ is $O(h^{-1})$. On the inner strip the form is
+bounded below by a positive multiple of the flat gradient form
+minus a fixed multiple of the squared norm. We count the
+separated modes on this strip of length $\ell/h$.
+
+The eigenfunctions below $\lambda_0$ have uniform exponential
+tails. On $\Omega$ take $\Phi$ to be a small positive multiple
+of $(|r|/h-S)_+$, truncated to a constant before leaving the
+tube. Testing with $e^{2\Phi}v$ for a normalized mode gives
+\[
+ \int_\Omega h^2|\nabla(e^\Phi v)|^2+
+  \int_\Omega (2B_h-2w^{\rm a}_\delta-\lambda
+                   -h^2|\nabla\Phi|^2)|e^\Phi v|^2=0 .
+\]
+Thus the weighted norm and scaled gradient are bounded.
+The cylinder proof uses $(|s|-S)_+$ and removes a truncation
+by monotone convergence for the norm. On $|s|>h^{-1/2}/5$
+the tails, including their form integrals, are $\fl$. This
+persists on the whole low subspace by Cauchy--Schwarz since
+its dimension is $O(h^{-1})$.
+
+We cut off between $h^{-1/2}/5$ and $h^{-1/2}/4$. The forms
+and norms agree in the common region up to the change of
+measure $\dif x=h^2\dif\mu$. The cutoff therefore identifies
+each low subspace with a trial subspace on the other side,
+with flat relative norm error and flat form error on unit
+vectors. Min--max in both directions gives agreement to $\fl$
+of the ordered levels below $\lambda_0/2$, using comparisons
+up to $\lambda_0$. By \eqref{eq:physicalres}, replacing
+$P^{\rm a}$ by zero on the phase vector plus its compression
+also costs $\fl$ in operator norm. The cylinder has room
+for just one level near zero by Proposition~\ref{prop:long},
+so the physical compression has the asserted gap and index.
+\end{proof}
+
+\subsection{Selection of the phase}
+We next solve a complementary equation for each phase at a
+root of \eqref{eq:quant}. The scalar equation remaining in the full
+Neumann problem is the critical point equation for an energy
+on the phase circle.
+
+\begin{proof}[Proof of Theorem~\ref{thm:curve}]
+The family and its wave numbers were constructed in
+Propositions~\ref{prop:wave} and~\ref{prop:approx} and
+\eqref{eq:corrected}--\eqref{eq:quant}.
+We first solve on the orthogonal complement in the physical domain.
+
+\step{1}{The complementary equation}
+Write $e_\delta=\psi^{\rm a}_\delta/\|\psi^{\rm a}_\delta\|_2$,
+now with ordinary $L^2(\Omega)$ norms. The map
+\[
+ (v,b)\longmapsto
+  (P^{\rm a}v-b e_\delta,\ip{v}{e_\delta})
+\]
+from real $H^2$ functions with homogeneous Neumann condition times
+$\R$ to $L^2\times\R$ has inverse norm $O(h^{-p_1})$ with
+$p_1=3+\max(2,P_*)+P_*$. In fact, splitting off the prescribed
+component along $e_\delta$ and using Lemma~\ref{lem:transfer}
+bounds $\|v\|_2+|b|$ by $C\gamma_h^{-1}$ times the data norm.
+The global Neumann estimate for $-\Delta$ and
+$\|B_h\|_\infty=O(h^{-1})$ give the stated bound.
+Applying this inverse to
+$(-\mathcal F_h(w^{\rm a}_\delta)+v^2,0)$ is a contraction on a
+ball of radius $h^{p_1+2}$ by $H^2(\Omega)\subset L^\infty$.
+The solution satisfies
+\begin{equation}\label{eq:complement}
+ \mathcal F_h(w_\delta)=b_\delta e_\delta,\qquad
+ w_\delta=w^{\rm a}_\delta+v_\delta,\qquad
+ \ip{v_\delta}{e_\delta}=0,\qquad
+ \|v_\delta\|_{H^2}+|b_\delta|=\fl .
+\end{equation}
+It is periodic in $\delta$ by uniqueness. Differentiation gives
+the same bounds for each fixed phase derivative. The perturbed
+inverse still costs $O(h^{-p_1})$, and the coefficients and
+projections lose at most powers of $h^{-1}$. Local elliptic
+estimates give the corresponding scaled spatial bounds on
+$|r|\le Ch$.
+
+\step{2}{The phase energy}
+Restrict the energy
+\[
+ E_h(w)=\int_\Omega\left(\tfrac12 h^2|\nabla w|^2+
+                              B_h w^2-\tfrac13w^3\right)
+\]
+to $w_\delta$. Its derivative is
+$b_\delta\ip{e_\delta}{\dd_\delta w_\delta}$ and the last factor
+is $a\|\psi^{\rm a}_\delta\|_2+\fl>0$. Hence the critical
+phases are exactly the solutions on this circle. They include
+a minimum and a maximum. If the energy is constant, all phases
+are critical.
+
+\step{3}{Distinct solutions and the last eigenvalue}
+Distinct phases give distinct functions. In fact, the first
+component of $\mathcal Z$ has the expansion
+\begin{equation}\label{eq:traceamp}
+ W_h(y,s,Z)-W_h(y,s,0)=d_\phi(y)\phi_\kappa(s)Z_1+
+                                O((a+h)a)
+\end{equation}
+with exponential weights and the same bound on the differentiated
+error in $\alpha$. The sup distance between the leading traces
+at $s=0$ for two phases is at least $c a$ times their circular
+distance because $t_h$ traverses complete periods.
+The difference of the errors is bounded by $C(a+h)a$ times
+that distance, and the same estimate holds for the flat
+corrections by \eqref{eq:complement}. This proves injectivity
+near zero. On any remaining compact interval of $I>0$, the
+normalized traces
+\[
+      \big(W_0(y,0,\alpha;I)-W_0(y,0,\alpha;0)\big)/a
+\]
+are nonconstant, of least period $2\pi$, and vary smoothly.
+The sup distance to a phase translate is at least a fixed
+positive constant times the circular distance, by compactness
+and the nonzero derivative somewhere on each profile. During
+one turn the slow variables change by $O(h)$. Freezing them
+at the beginning of that turn and using the expansion of $W_h$
+changes the phase difference by at most $C h$ times the circular
+distance. This proves injectivity on the remaining interval.
+In Step~4 we distinguish windings by counting local maxima.
+
+At a critical phase, differentiation of \eqref{eq:complement} gives
+$P_h(w_\delta)\dd_\delta w_\delta=b_\delta' e_\delta$.
+Thus the tangent and $e_\delta^\perp$ are complementary and
+orthogonal in the Hessian. On the tangent the form is the second
+derivative of the restricted energy. On $e_\delta^\perp$ the index
+is $2n-1$ by Lemma~\ref{lem:transfer} and
+$\|v_\delta\|_\infty=\fl$. The same perturbation estimate preserves
+the unique eigenvalue of size $\fl$ and the gap to the others.
+By \eqref{eq:monotoneD} the factor $|D_h'(I)|$ in the statement
+is bounded above and below by positive constants.
+Thus a negative second derivative adds one to the index.
+When the second derivative vanishes, $b_\delta'=0$ and the
+tangent spans the kernel. A positive second derivative leaves
+index $2n-1$ and trivial kernel.
+
+\step{4}{The physical approximation}
+The difference between $W_h-W_h|_{Z=0}$ and $W_0-W_0|_{Z=0}$
+is $O(h a)$ with all fixed scaled derivatives by the expansion
+in Cartesian coordinates. Equations \eqref{eq:trace} and
+\eqref{eq:complement} give \eqref{eq:mainwave}, also in the
+rest of the tube by the normal tails. Lemma~\ref{lem:box} gives
+\eqref{eq:class}. At $s=0$ the strict sign $V_-(0)<0$ persists
+for all sufficiently small $I$, hence $u<p$ there. To count
+the extrema of $(w-w_{\rm ref})/a$ on $\Sigma$ use the normalized
+traces above, continued to zero by \eqref{eq:traceamp}. Their
+first angular derivatives have strict signs between the two
+extrema, and their second derivatives are nonzero at the
+extrema by the boundary point lemma, or by the cosine at zero.
+These estimates are uniform by compactness. Since $y_{t_h}=h/K_h$,
+the first and second derivatives in $t_h$ differ by $O(h)$
+from the corresponding angular derivatives evaluated along the
+orbit. On the circle of length $2\pi n$ in $t_h$ there are
+$n$ local maxima and $n$ local minima by the strict derivative
+signs outside small neighborhoods of the extrema and strict
+concavity or convexity inside. For $I$ bounded away from zero,
+adding $w_{\rm ref}$ does not affect the count
+since its trace has derivatives $O(h)$ in $t_h$. The same slow
+variation holds for $(u^+-m)/h$ on $\Sigma$ by
+Lemma~\ref{lem:Bjets}. Hence in this range
+$\|\dd_y(u-m)\|_{L^\infty(\Sigma)}\ge c>0$.
+\end{proof}

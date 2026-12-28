@@ -1,0 +1,317 @@
+\section{Classification on the plane by two scalar data}\label{sec:classify}
+Theorem~\ref{thm:cellglobal} applies to profiles with a
+prescribed symmetry and one crest per period. To remove both
+hypotheses we prove that a Gaussian average and its derivative
+on one normal section determine a bounded solution on the plane.
+
+For $-\Delta U+U=U^3$ on the plane, Wei and Yang
+\cite[Theorems~1.1--1.2 and \S\S7--8]{WY} classify positive
+solutions decaying uniformly in one direction. Their proof uses
+the value and gradient at a point of a translated solution. Our potential precludes
+normal translation. The broader question of describing all
+bounded elliptic solutions by finitely many coordinates occurs
+in Mielke's work on an infinite strip \cite[\S1, (1.1)]{Mielke}.
+Here we first enclose all normal sections in a convex
+set of profiles. This gives a quadratic inequality for differences
+of arbitrary bounded solutions.
+
+Throughout this section use the units of \eqref{eq:rescalecrest}.
+Thus $w$ is the positive cell deficit divided by $v_0$, and
+both coordinates have been multiplied by $\sqrt{v_0}$. Write
+$A=-\dd_s^2+V$ and
+\[
+      \rho_b(s)=\sqrt{b/(2\pi)}\,e^{-b s^2/2},\qquad
+      y_b(z)=\int_\R \rho_b(s)w(s,z)\dif s\qquad (b>0).
+\]
+
+\subsection{An enclosure of the normal sections}
+For later use set $x=s^2$. By the estimates of
+Appendix~\ref{app:signs},
+\begin{equation}\label{eq:Vbounds}
+ \max\{1+x/4-x^2/80,\sqrt{3x/4}\}\le V\le1+x/4 .
+\end{equation}
+Indeed the Taylor bounds here use only the global signs of
+$\Gamma^j V$ for $j\ge1$ and the estimate $d=-\Gamma^2 V(0)<1/10$
+in that appendix. The lower bound by a linear function follows
+from $4/v_0^3>3/4$ and $V_+\ge |s|$ in the original units.
+
+We shall enclose the sections in the convex hull of zero and
+a curve of explicit Gaussians. Define
+\begin{equation}\label{eq:budget}
+ R(t)=\frac{5/11}{\sqrt{1+10t/9}}+\frac{t-11/5}{125}
+                        +4(7/20-t)e^{-6t},\qquad t\ge0 .
+\end{equation}
+
+\begin{lemma}\label{lem:mixture}
+For every $z$ there is a finite positive measure $\eta_z$ on
+$[0,\infty)$ with
+\begin{equation}\label{eq:mixture}
+ w(s,z)=\int e^{-t s^2/2}\dif\eta_z(t),\qquad
+                       \int R(t)\dif\eta_z(t)\le1 .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+After deriving the representation, we estimate in turn the
+three integrals from \eqref{eq:budget}.
+
+\step{1}{Complete monotonicity}
+The signs $\Gamma^j w\ge0$ in Lemma~\ref{lem:cm} hold without
+any assumption on $z$. Indeed, for the lifted operator $P_3$
+in that proof, the change from $u$ to $s u$ identifies the form
+in radial measure with the Dirichlet form on $s>0$. This has
+a uniform gap by Proposition~\ref{prop:tracegap}. The higher
+lifts have the same bound by the conjugation in
+Lemma~\ref{lem:cm}. Testing each lifted equation with the negative
+part using cutoffs in $z$ therefore gives the signs by induction.
+The cutoff error tends to zero since each derivative has
+uniformly bounded squared integral in the radial measure at
+each $z$, by normal decay and even smoothness.
+
+For completeness, write $f(\sigma)=w(\sqrt{2\sigma},z)$.
+For each $\epsilon>0$ the functional $X^j\mapsto f(j\epsilon)$
+is positive on polynomials nonnegative on $[0,1]$ by the
+finite-difference argument at the start of Appendix~\ref{app:signs}.
+Hence it extends to a positive functional on $C[0,1]$, represented
+by a measure of mass $f(0)$. Push the measure to $[0,\infty]$
+by $t=-\log(X)/\epsilon$, including infinity at $X=0$. Take
+a weak limit as $\epsilon\downarrow0$. For $j\epsilon\to\sigma>0$
+the functions $e^{-j\epsilon t}$ converge uniformly on the
+compactification to $e^{-\sigma t}$, so the limiting integral
+equals $f(\sigma)$. Continuity at zero excludes mass at infinity.
+This gives \eqref{eq:mixture} for the profile, and by monotone
+convergence the moments at zero are $\Gamma^j w(0,z)$.
+
+\step{2}{Averages}
+By \eqref{eq:Vbounds} and integration by parts,
+\begin{equation}\label{eq:avgdiff}
+ \begin{split}
+ y_b''&\le\int\rho_b\big((1+b+(1/4-b^2)s^2)w-w^2\big)\dif s\\
+      &\le B_b y_b-y_b^2+C_b,\qquad
+ B_b=1+\frac1{4b},\qquad C_b=\frac12\left(b-\frac1{4b}\right)^2 .
+ \end{split}
+\end{equation}
+In the second inequality we complete the square in $w-y_b$.
+The variance of $s^2$ in the Gaussian is $2/b^2$.
+Positivity on the entire line implies
+\begin{equation}\label{eq:avgceil}
+       y_b\le 3B_b/4+\sqrt{(3B_b/4)^2+3C_b}.
+\end{equation}
+In fact above this bound $y_b''<0$ and
+$y_b^3/3-B_b y_b^2/2-C_b y_b>0$. We follow a direction of decrease, starting with zero
+derivative if necessary.
+The sum of this polynomial and $(y_b')^2/2$ cannot decrease.
+Since the polynomial on the interval down to zero has its
+strict maximum at the starting value, the solution would reach
+zero in finite distance. For $b=9/10$ we obtain $y_b<11/5$.
+This bounds the integral of the first term of \eqref{eq:budget}
+by one.
+
+\step{3}{The derivative at the origin}
+Put $m_j(z)=\Gamma^j w(0,z)$, $p=m_1/m_0$ and $M=\sup w$.
+Then $p_*=\sup p$ is finite by Harnack's inequality and interior
+estimates. The equation gives
+\[
+ m_0''=(1-m_0)m_0+m_1,\qquad
+ m_1''=(1-2m_0)m_1+3m_2-m_0/2 .
+\]
+Since $m_2 m_0\ge m_1^2$, at a maximum of $p$ we have
+$0\ge p''\ge 2p^2-Mp-1/2$. The same inequality holds for $p_*$
+by translating to a maximizing sequence, dividing $w$ by its
+central value there and taking a locally smooth limit by Harnack's
+inequality. The unnormalized central values can converge to zero.
+Thus
+\begin{equation}\label{eq:centralp}
+ p_*\le\frac{M+\sqrt{M^2+4}}4,\qquad
+          y_b(z)\ge \frac{m_0(z)}{\sqrt{1+p_*/b}} .
+\end{equation}
+The second inequality follows from Jensen's inequality for
+$(1+t/b)^{-1/2}$ and the representation. By normal monotonicity
+$M=\sup m_0$, so $M\le(11/5)\sqrt{1+10p_*/9}$. Substitution
+in $2p_*^2-Mp_*-1/2\le0$ gives $p_*<11/5$. Indeed
+$(2p-1/(2p))/\sqrt{1+10p/9}$ is increasing and exceeds $11/5$
+at $p=11/5$. This proves nonpositivity for the second term of
+\eqref{eq:budget} after integration.
+
+\step{4}{The derivative at $s=\sqrt{12}$}
+Let $A\psi=\lambda\psi$ at its first level, $\psi>0$. Gaussian
+testing with $e^{-s^2/4}$ and \eqref{eq:Vbounds} gives
+$\lambda\le3/2$. As in the proof of \eqref{eq:g},
+$a=-\psi'/\psi$ is positive and increasing on $s>0$, by
+$a'=a^2-V+\lambda$. With $P=-\Delta+V-2w$ we obtain
+\[
+             (P+2a')(-w_s-aw)=a w^2 .
+\]
+The Dirichlet gap and cutoff argument give $-w_s\ge aw$ on
+$s>0$. Here $a$ and $a'$ have at most polynomial growth by
+the Riccati equation and local estimates for $\psi$ as in
+Proposition~\ref{prop:coercive}. At $s=\sqrt{12}$,
+$a^2\ge V-\lambda\ge3/2$. Thus $\Gamma w\ge(7/20)w$ there.
+By the representation this proves the last required sign in
+\eqref{eq:budget}.
+\end{proof}
+
+\subsection{A quadratic inequality for differences}
+We work on the full normal line in the even subspace. Let
+$E=e^{-3s^2/5}$, $e=E/\|E\|_2$, $k_c=21/10$ and let
+$\Pi$ be the orthogonal projection onto $\R e$.
+We use the following one-dimensional form estimate, proved
+by rational bounds in Appendix~\ref{app:sections}.
+
+\begin{lemma}\label{lem:ranksection}
+The function $R$ in \eqref{eq:budget} is positive. For $g=0$
+or $g=e^{-ts^2/2}/R(t)$, $0\le t<\infty$, there is a piecewise
+constant choice of $\gamma\in[1/20,3/2]$ such that, for
+$A_g=A-2g$ and a uniform $\epsilon>0$,
+\begin{equation}\label{eq:ranksection}
+ \ip{A_g e}{e}\le 2k_c\gamma-k_c^2-\epsilon,\qquad
+ A_g-\gamma^2+(\gamma+k_c)^2\Pi\ \ge\ \epsilon .
+\end{equation}
+Both inequalities hold also for every section $g=w(\cdot,z)$
+and every mean of two such sections, with a suitable $\gamma$.
+\end{lemma}
+
+Indeed the last assertion follows from the first by
+Lemma~\ref{lem:mixture}. The measure $R(t)\dif\eta_z(t)$ has
+mass at most one. Assign the remaining mass to $g=0$ and
+average the choices of $\gamma$. The operator on the left is
+concave in $\gamma$ since its quadratic coefficient is $\Pi-1$.
+One may take the measures measurably in $z$. For instance the
+pushforward under $t\mapsto e^{-t}$ is unique and weakly
+continuous on $[0,1]$, by the moment formula for all nonnegative
+integer powers and polynomial approximation.
+
+Here are the consequences for the equation on the whole plane.
+We include solutions with small exponential growth for use in
+the bounded domain.
+\begin{proposition}\label{prop:twodata}
+There is $\nu_0>0$ such that for any two bounded nonnegative
+solutions $w_1,w_2$ in the present units, any solution of
+\begin{equation}\label{eq:difference}
+    -D_{zz}+A_g D=0,\qquad g=(w_1+w_2)/2,\qquad
+                        |D(s,z)|\le C e^{\nu_0|z|}
+\end{equation}
+is determined by $\ip{D}{e},\ip{D_z}{e}$ at one value of $z$.
+In particular $w$ itself is determined among bounded solutions
+by $y_{6/5}$ and its derivative there.
+\end{proposition}
+
+\begin{proof}
+All solutions in \eqref{eq:difference} have uniform exponential
+decay in $|s|$ after division by $e^{\nu_0|z|}$. For example,
+on each tail use the barrier
+$C\cosh(\nu_0 z)e^{-|s|}$ in the region of large positive
+potential. To justify comparison add
+$\delta\cosh(2\nu_0 z)e^{|s|}$ and let $\delta\downarrow0$.
+Local estimates give the derivative bounds with a smaller
+normal exponent. The odd part in $s$ vanishes by
+Proposition~\ref{prop:tracegap} applied to the mean form. Indeed
+testing with the square of $e^{-2\nu_0\br{z}}$ times this part
+would cost at most $4\nu_0^2$ times its weighted squared norm,
+less than the uniform gap for $\nu_0$ small.
+
+Take $D$ real, put $q=\ip{D}{e}$, $p=q'$ and $r=D-qe$.
+With $k=k_c$ define
+\[
+       \Phi=\ip{r}{r_z}-\frac{p^2+k^2q^2}{2k},\qquad
+       b=r+\tfrac12(q-p/k)e .
+\]
+Using $D_{zz}=A_g D$ and writing $a=\ip{A_g e}{e}$ gives
+\begin{equation}\label{eq:cone}
+ \begin{split}
+ \Phi'-2\gamma\Phi
+  ={}&\|r_z-\gamma r\|_2^2+
+      \ip{(A_g-\gamma^2+(\gamma+k)^2\Pi)b}{b}\\
+     &+\frac{2k\gamma-k^2-a}{4k^2}(p+kq)^2 .
+ \end{split}
+\end{equation}
+In particular the mixed term involving $r$ and $q,p$ on both
+sides is $(q-p/k)\ip{A_g e}{r}$. By Lemma~\ref{lem:ranksection} the right side controls
+$\|r\|_2^2$, $(p-kq)^2$, $(p+kq)^2$ and
+$\|r_z-\gamma r\|_2^2$, hence $\|D\|_2^2+\|D_z\|_2^2$.
+For $\nu_0<1/20$ integrate after multiplication by
+$\exp(-2\int_0^z\gamma)$ towards $+\infty$. The endpoint term
+there is zero. Hence $\Phi\le0$, strictly unless $D$ vanishes
+on a half-plane and so everywhere by unique continuation for the difference equation
+with locally bounded potential \cite[pp.~235--236]{Ar}.
+We repeat the argument with the $z$ direction reversed. If $p=q=0$
+at a section, the two values of $\Phi$ there are opposite.
+Thus $D=0$.
+The assertion follows by applying this to differences of linear
+solutions and then to $D=w_1-w_2$.
+\end{proof}
+
+At a wave the solutions of \eqref{eq:difference} with
+$w_1=w_2$ are precisely the span of the derivative in $z$
+and the derivative in stress at fixed $z$. Indeed the latter
+has at most linear growth by differentiation of the period,
+and they are independent by stress variation. At the lower
+line state the corresponding space in the original units
+is spanned by $\phi(s)\cos(k_* z),\phi(s)\sin(k_* z)$.
+In neither case can a nonzero member tend to zero at one
+end. In the wave case translation by one period adds a
+constant multiple of the periodic derivative to the stress
+derivative.
+
+\subsection{Exhaustion by the family}
+Reflection at any stationary point of $y_{6/5}$ gives a
+solution with the same two data. Thus that point is a plane
+of symmetry. To identify the solution it remains to show that
+the stationary data we need occur on the known family.
+
+\begin{proposition}\label{prop:exhaust}
+Every positive bounded solution of \eqref{eq:W} on $\R^2$
+is $w_0$, a translate of $Q$ or a translate of some $W^H$,
+$0<H<H_*$.
+\end{proposition}
+
+\begin{proof}
+We continue in the normalized variables and take $b=6/5$. At any minimum of $y_b$ we have
+\begin{equation}\label{eq:minupper}
+             y_b\le (B_b+\sqrt{B_b^2+4C_b})/2<1.54
+\end{equation}
+by \eqref{eq:avgdiff}. At the center of the pulse, on the other
+hand, $y_b>1.64$. To verify this, $A\ge4/3$ by testing with
+a positive supersolution whose negative logarithmic derivative
+on the half-line is $\min(s/3,2/3)$. Indeed $V\ge1+s^2/9$
+for $s\le2$ and $V\ge V(2)\ge1.8$ thereafter by
+\eqref{eq:Vbounds}. For the crest $f$ of the rescaled pulse,
+with $M=f(0)$, the zero stress identity gives
+\[
+  2\int f^2\le\tfrac32\ip{A f}{f}=\int f^3
+                           \le\sqrt{2/3}\,M\int f^2 .
+\]
+The last bound follows by integrating
+$f(\sqrt{2/3}\,s)^3\le M f(s)^2$, which holds by logarithmic
+convexity in $s^2/2$. Hence $M\ge\sqrt6$, and
+\eqref{eq:centralp} gives
+\[
+          y_b(0)\ge\frac{M}{\sqrt{1+(M+\sqrt{M^2+4})/(4b)}}>1.64 .
+\]
+The last expression is increasing in $M$.
+
+On the waves the values at the trough vary continuously from
+zero to the line value, and those at the crest join the line
+value to the central pulse value, by Theorem~\ref{thm:cellglobal}
+and its proof. Thus all values required by \eqref{eq:minupper}
+occur with zero derivative. By Proposition~\ref{prop:twodata}
+this identifies every solution attaining its minimum of $y_b$.
+In particular it identifies every periodic solution.
+
+A nonperiodic solution has at most one stationary point of
+$y_b$, since two reflections give a period. Hence $y_b$ has
+limits at both ends. Every translated limit there has constant
+average, so is a line state by Proposition~\ref{prop:twodata}
+applied to all its translates. If one limit is the positive
+line deficit, the nearby data already occur on the line and
+small periodic waves. Indeed the two Cartesian first-harmonic
+coefficients in Proposition~\ref{prop:wave} give a smooth map
+to $(y_b,y_b')$ with invertible derivative at zero. This follows
+by translation and the convergent expansion in the amplitude,
+since the first mode has positive Gaussian integral and nonzero
+frequency. The inverse function theorem and Proposition~\ref{prop:twodata}
+would then imply periodicity. Otherwise the limits
+are both zero, so the solution decays uniformly at infinity.
+It is the pulse by exponential comparison and
+Theorem~\ref{thm:cellglobal}.
+\end{proof}

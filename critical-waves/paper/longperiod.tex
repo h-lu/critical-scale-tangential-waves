@@ -1,0 +1,176 @@
+\subsection{The approach to the pulse}
+The second level at a nonzero twist approaches zero as the
+period tends to infinity. We compute its leading term, retaining
+the dependence on the twist even when the multiplier tends to one.
+This will also give the derivative of the frequency at the pulse end.
+In the finite-dimensional setting of periodic traveling waves,
+Sandstede and Scheel \cite[Theorem~2.1, (19)]{SS} express the
+small spectral equation by end pairings. Here we use the Green
+kernel of the equation on normal sections.
+
+Let $\mu^2=\lambda_1(A_+)$ with positive unit eigenfunction
+$\varphi$ and set
+\begin{equation}\label{eq:tailconst}
+ M_z=\int_{\R^2} Q_z^2,\qquad
+ C_W=\frac1{2\mu}\int_{-l}^l e^{\mu t}
+                   \ip{W(\cdot,t)^2}{\varphi}\dif t ,
+\end{equation}
+where $W$ is a centered wave with $l=L/2$, or $W=Q$ with
+$l=\infty$. In particular $C_Q>0$.
+
+\begin{proposition}\label{prop:longperiod}
+As $L\to\infty$, the second level on a least period with twist
+$\beta\notin\Z$ satisfies, uniformly in $\beta$,
+\begin{equation}\label{eq:band}
+ \lambda_2(\beta)=-\frac{2\mu^3 C_Q^2}{M_z}
+       |1-e^{2\pi\ii\beta}|^2 e^{-\mu L}(1+o(1)).
+\end{equation}
+As $H\downarrow0$, writing $d_j=j_{\max}-j$, we have
+\begin{equation}\label{eq:Hexp}
+ \begin{gathered}
+ H\sim 2\mu^2 C_Q^2 e^{-\mu L},\qquad
+ H L'(H)\longrightarrow-1/\mu,\qquad d_j\sim HL/(2\pi),\\
+ k(j)\sim\frac{2\pi\mu}{\log(1/d_j)},\qquad
+ k'(j)\sim-\frac{2\pi\mu}{d_j\log^2(1/d_j)} .
+ \end{gathered}
+\end{equation}
+In particular $k'(j)\le-c<0$ on $[0,j_{\max})$.
+\end{proposition}
+
+\begin{proof}
+We estimate the tails of the wave, compare the twisted mode
+with its translation derivative and compute their traces at the
+trough. The curvature at zero twist then gives $L'(H)$.
+
+\step{1}{Normal and tangential decay}
+Put $F_0=W^2$. For any $0<\nu<\mu$, testing
+$(-\dd_z^2+A_+)W=F_0$ with $e^{2\nu |z|}W$ gives a uniform
+weighted form bound on a centered period, using periodic distance
+to its crest, or on the plane for $Q$. We first truncate the
+weight. Its cost is at most $\nu^2$, whereas $A_+\ge\mu^2$
+and $W$ is uniformly small outside a fixed tangential interval
+by Step~2 in the proof of Theorem~\ref{thm:cellglobal}. On that interval
+Lemma~\ref{lem:reduce} bounds the normal tails. Combining the
+two weights by H\"older's inequality, then applying local elliptic
+estimates at a slightly smaller tangential exponent, gives the
+bounds with derivatives. The remaining normal weight absorbs
+polynomial factors in $\br{s}$. In particular for some $c>0$
+with $\lambda_2(A_+)>(\mu+2c)^2$ we have
+\begin{equation}\label{eq:Fweight}
+ \|\dd_z^j F_0(\cdot,z)\|_{L^2_s}\le C_j e^{-(\mu+2c)|z|}
+                       \qquad (|z|\le l,\ j\ge0),
+\end{equation}
+also after fixed powers of $A_+$. Thus $C_W\to C_Q<\infty$.
+
+Let $d_-,d_+$ be the distances to the preceding and following
+crests, one infinite for a pulse, and $d=\min(d_-,d_+)$.
+As $d\to\infty$ we obtain in $L^2_s$
+\begin{equation}\label{eq:tails}
+ \dd_z^j W=C_W\big((-\mu)^j e^{-\mu d_-}
+                     +\mu^j e^{-\mu d_+}\big)\varphi
+                         +O(e^{-(\mu+c)d}) .
+\end{equation}
+Indeed on the line the Green kernel of $-\dd_z^2+A_+$ is
+$e^{-|z|\sqrt{A_+}}/(2\sqrt{A_+})$. Convolve it with
+$\dd_z^j F_0$, extended periodically for a wave. The bounded
+homogeneous solution in each spectral mode is zero.
+On $\varphi^\perp$ we get the stated error by \eqref{eq:Fweight}
+and summation over periods. For the first mode integrate on the
+periods centered at the two nearest crests, using the sign of
+the distance from each crest to the evaluation point. Extending
+that sign through the point costs $O(e^{-(\mu+c)d})$ by
+\eqref{eq:Fweight}. Integration by parts gives the factors
+$(\mp\mu)^j$, with endpoint terms of the same error order.
+The other periods give geometric tails. The proof applies on
+the line for a pulse with just one crest.
+
+\step{2}{Projection at a nonzero twist}
+There is one simple level tending to zero uniformly in the twist,
+with all other levels separated from zero. Indeed off a fixed
+rectangle $2V_+-2W\ge v_0/2$ for large $L$. A Neumann cut
+there bounds the number of levels below $v_0/4$ uniformly.
+For modes below this threshold the weighted test in Step~1
+with small exponent gives uniform exponential tails in both
+variables, since the weights preserve the twist. Local compactness
+therefore gives orthonormal limits of orthonormal modes. Conversely
+compactly supported approximations to the pulse eigenfunctions
+give upper bounds by min--max. The pulse has index and nullity
+one, so the small level is the second. Its normalized mode
+also satisfies the tangential weighted estimate of Step~1
+for each $\nu<\mu$ and all sufficiently large $L$.
+
+Write $\theta=2\pi\beta$ modulo $2\pi$, $|\theta|\le\pi$.
+Multiply $W_z$ by $e^{\ii\theta b_l(z)}$ with $b_l$ smooth,
+zero up to $l-1$ and one near $l$, with bounded derivatives.
+This twisted test has squared norm tending to $M_z$ and residual
+of norm $O(|\theta|e^{-c_0 L})$ at zero for some $c_0>0$.
+Let $v$ be its projection onto the small eigenspace. By the gap,
+and since removing the factor costs $O(|\theta|e^{-c_0 L})$,
+\[
+ |\lambda_2(\beta)|+\|v-W_z\|_2\le C|\theta|e^{-c_0L}.
+\]
+Thus
+\begin{equation}\label{eq:vsource}
+ (-\dd_z^2+A_+)v=\dd_z F_0+R,\qquad
+ \int_{-l}^l e^{\mu|z|}\|R(\cdot,z)\|_2\dif z=o(|\theta|).
+\end{equation}
+Indeed $R=2W(v-W_z)+\lambda_2(\beta)v$. Use Cauchy--Schwarz
+and the weighted estimates with $\nu<\mu$ so close to $\mu$
+that $\sqrt L e^{(\mu-\nu)l-c_0 L}=o(1)$.
+
+\step{3}{The traces}
+The twisted Green kernel is
+\[
+ G_\theta(z,t)=\sum_{m\in\Z} e^{\ii m\theta}
+             \frac{e^{-\sqrt{A_+}|z-t-mL|}}{2\sqrt{A_+}} .
+\]
+At $z=l$ its norm is at most $Ce^{-\mu(l-|t|)}$, so the
+contribution of $R$ is $o(|\theta|e^{-\mu l})$.
+For $\dd_t F_0$ pair $m=-r$ with $m=1+r$, $r\ge0$,
+changing $t$ to $-t$ in the latter. Since $F_0$ is even,
+the common distance is $l-t+rL$ and the multiplier is
+$e^{-\ii r\theta}-e^{\ii(1+r)\theta}$, of modulus at most
+$(1+2r)|1-e^{\ii\theta}|$. Thus the terms with $r\ge1$
+are exponentially smaller, as is the contribution on
+$\varphi^\perp$ by \eqref{eq:Fweight}. In the first mode the
+integral with $r=0$, before the multiplier and $e^{-\mu l}$,
+tends to $-\mu C_Q$ by integration by parts. With
+\eqref{eq:tails} this gives
+\[
+ e^{\mu l}v(l)=(1-e^{\ii\theta})(-\mu C_Q\varphi+o(1)),\qquad
+ e^{\mu l}W_{zz}(l)=2\mu^2 C_Q\varphi+o(1).
+\]
+Green's identity and $W_z(\pm l)=0$ give
+\[
+ \lambda_2(\beta)\int v W_z\dif s\dif z
+   =(1-e^{-\ii\theta})\int v(s,l)W_{zz}(s,l)\dif s .
+\]
+The integral on the left tends to $M_z$. This proves \eqref{eq:band}.
+
+\step{4}{Curvature at zero twist}
+By \eqref{eq:stress} at the trough and $A_+W=W_{zz}+W^2$,
+\[
+ H=\tfrac12\ip{W(l)}{W_{zz}(l)}+\tfrac16\int W(s,l)^3\dif s
+                 \sim 2\mu^2 C_Q^2e^{-\mu L}
+\]
+by \eqref{eq:tails} and uniform decay. For fixed $L$ use periodic
+gauge in angle. The twisted operator is
+$P-2\ii\beta k^2\pa+k^2\beta^2$, where $P$ is the periodic
+linearization. The simple eigenpair at zero is analytic by
+resolvent expansion on a small circle. Conjugation gives an even
+eigenvalue. Since $P\dd_k F=2k\pa^2 F$, the eigenvector starts
+with $\pa F+\ii\beta k\dd_k F$. Projecting at order two gives
+\[
+ \lim_{\beta\to0}\frac{\lambda_2(\beta)}{\beta^2}
+  =k^2+2k^3\frac{\ip{\pa\dd_k F}{\pa F}}{\|\pa F\|_2^2}
+  =\frac{k^2\,(\dif j/\dif k)}{\|\pa F\|_2^2}
+  =\frac{(2\pi)^2}{L'(H)\int_{\R\times(0,L)} W_z^2},
+\]
+using \eqref{eq:globalflux} and \eqref{eq:twistsign}.
+The last integral tends to $M_z$. The uniform relative error
+in \eqref{eq:band} allows passage to this limit and gives
+$H L'(H)\to-1/\mu$. Integrating \eqref{eq:jH} with
+$L(H)=\mu^{-1}\log(1/H)+O(1)$ gives $d_j\sim HL/(2\pi)$.
+Now $k=2\pi/L$ and \eqref{eq:twistsign} give the last two
+equivalences of \eqref{eq:Hexp} and the uniform bound.
+\end{proof}

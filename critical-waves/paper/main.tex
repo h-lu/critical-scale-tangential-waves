@@ -1,0 +1,87 @@
+\newcommand{\DoNotLoadEpstopdf}{}
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb}
+\usepackage[a4paper,left=28mm,right=28mm,top=25mm,bottom=25mm]{geometry}
+\usepackage{microtype}
+\DeclareMicrotypeSet[expansion]{prose}{encoding=T1,family={rm*,sf*}}
+\UseMicrotypeSet[expansion]{prose}
+\usepackage[hidelinks]{hyperref}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfglyphtounicode
+  \input{glyphtounicode}
+  \pdfgentounicode=1
+  \begingroup
+  \def\mapop#1#2{\pdfglyphtounicode{#1text}{#2}\pdfglyphtounicode{#1display}{#2}}
+  \mapop{integral}{222B}\mapop{contintegral}{222E}
+  \mapop{summation}{2211}\mapop{product}{220F}\mapop{union}{22C3}
+  \def\mapdel#1#2{\pdfglyphtounicode{#1big}{#2}\pdfglyphtounicode{#1Big}{#2}%
+    \pdfglyphtounicode{#1bigg}{#2}\pdfglyphtounicode{#1Bigg}{#2}}
+  \mapdel{parenleft}{0028}\mapdel{parenright}{0029}
+  \mapdel{bracketleft}{005B}\mapdel{bracketright}{005D}
+  \mapdel{braceleft}{007B}\mapdel{braceright}{007D}
+  \mapdel{radical}{221A}\mapdel{slash}{002F}
+  \endgroup
+\fi
+\hypersetup{bookmarksdepth=2,pdftitle={Critical-scale tangential waves at an exchange of stabilities},
+ pdfauthor={Haibo Lu},pdfsubject={Matched planar profiles, nonlinear phase quantization and the Neumann spectrum},
+ pdfkeywords={Exchange of stabilities, singular perturbation, Neumann problem, periodic waves, Morse index, oscillation}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\step}[2]{\par\noindent\textbf{Step #1. #2.}\enspace}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\T}{\mathbb T}
+\newcommand{\N}{\mathbb N}
+\newcommand{\e}{\varepsilon}
+\newcommand{\dd}{\partial}
+\newcommand{\dif}{\,d}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\br}[1]{\langle #1\rangle}
+\newcommand{\ind}{\operatorname{ind}}
+\newcommand{\nul}{\operatorname{nul}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\av}{\mathop{\mathrm{av}}}
+\newcommand{\pa}{\partial_\alpha}
+\newcommand{\fl}{O(h^\infty)}
+\newcommand{\head}[1]{\par\noindent\textbf{#1.}\enspace}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\nolinkurl{doi:#1}}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\title[Critical-scale tangential waves]{Critical-scale tangential waves at~an~exchange~of~stabilities}
+\author{Haibo Lu}
+\address{Shanghai Institute of Technology}
+\date{}
+\keywords{Exchange of stabilities, singular perturbation, Neumann problem,
+periodic waves, Morse index, oscillation}
+\begin{document}
+\input{introduction}
+\input{cells}
+\input{waves}
+\input{coercivity}
+\input{family}
+\input{classification}
+\input{period}
+\input{indices}
+\input{longperiod}
+\input{reference}
+\input{automatic}
+\input{phase}
+\input{spectrum}
+\input{converse}
+\input{selection}
+\input{oscillation}
+\appendix
+\input{crestbounds}
+\input{sectionbounds}
+\input{periodbounds}
+\input{references}
+\end{document}

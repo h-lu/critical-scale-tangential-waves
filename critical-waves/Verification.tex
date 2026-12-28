@@ -1,0 +1,210 @@
+\newcommand{\DoNotLoadEpstopdf}{}
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb}
+\usepackage[a4paper,left=28mm,right=28mm,top=25mm,bottom=25mm]{geometry}
+\usepackage{microtype}
+\DeclareMicrotypeSet[expansion]{prose}{encoding=T1,family={rm*,sf*}}
+\UseMicrotypeSet[expansion]{prose}
+\usepackage[hidelinks]{hyperref}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfglyphtounicode
+  \input{glyphtounicode}
+  \pdfgentounicode=1
+  \begingroup
+  \def\mapop#1#2{\pdfglyphtounicode{#1text}{#2}\pdfglyphtounicode{#1display}{#2}}
+  \mapop{integral}{222B}\mapop{contintegral}{222E}
+  \mapop{summation}{2211}\mapop{product}{220F}\mapop{union}{22C3}
+  \def\mapdel#1#2{\pdfglyphtounicode{#1big}{#2}\pdfglyphtounicode{#1Big}{#2}%
+    \pdfglyphtounicode{#1bigg}{#2}\pdfglyphtounicode{#1Bigg}{#2}}
+  \mapdel{parenleft}{0028}\mapdel{parenright}{0029}
+  \mapdel{bracketleft}{005B}\mapdel{bracketright}{005D}
+  \mapdel{braceleft}{007B}\mapdel{braceright}{007D}
+  \mapdel{radical}{221A}\mapdel{slash}{002F}
+  \endgroup
+\fi
+\hypersetup{pdftitle={Alternative computations for critical-scale tangential waves},
+ pdfauthor={Haibo Lu},pdfsubject={Rational bounds and interval verification for the three appendices}}
+\title[Alternative computations]{Alternative computations for critical-scale tangential waves}
+\author{Haibo Lu}
+\address{Shanghai Institute of Technology}
+\date{}
+\begin{document}
+\maketitle
+The three calculations below give alternative tests for the
+finite inequalities in Appendices~A--C of \emph{Critical-scale
+tangential waves at an exchange of stabilities}. We use the
+notation and analytic reductions of that paper. The primary
+tests are specified in the paper itself.
+
+\section{Bounds on the product at a crest}
+For the bounded box of Appendix~A.4, \texttt{crest\_dual.py}
+subdivides in the order $f,a,x$ and uses the majorant
+\[
+  e^u\le \sum_{j=0}^{9}\frac{u^j}{j!}
+           +\frac{3u^{10}}{2\cdot10!},\qquad 0\le u<11/3 ,
+\]
+since successive ratios after the term of degree ten are less
+than $1/3$. The same enclosures give
+$a_-\le a\le A$, $a\le b\le B$, $0<c\le C$, $bc\le Y$.
+To bound $J_c(b-a)-2bc$ from below, put $j=J_*\le J_c$.
+For $j<0$ use $j(B-a_-)-2\min(Y,CB)$. For $j\ge0$ we have
+the two bounds $-2Y$ and $-2BC$. If $j\ge2C$, the bound
+$-2CA$ follows by writing
+$j(b-a)-2Cb=(j-2C)(b-a)-2Ca$.
+For $0\le j<2C$ we also have
+\[
+      (j-2C)B-jA,\qquad -jA-(2-j/C)Y .
+\]
+The latter uses $2bc\le jb+(2-j/C)Y$, by taking a convex
+combination of $bc\le Cb$ and $bc\le Y$. Taking the best
+applicable lower bound gives both required tests on a partition
+with $22542$ leaves and maximum depth $28$.
+
+\section{A lower bound by interval averages}
+For (5.7) take the intervals and $\gamma$ from
+\texttt{section-cone.tsv}. Here we project the form onto
+averages over short intervals and enclose the amplitudes
+anew on each interval of rates.
+
+On $s\ge0$ put $K=21/10$, $E=e^{-3s^2/5}$,
+$B=\int_0^\infty E^2$ and $C=(K+\gamma)^2/(81/100)$.
+First take $[u,v]$ from the partition with $v<\infty$.
+Divide it into eight equal parts and enclose each summand
+in $R(t)$ separately on each part. Use the smaller and larger
+of the resulting totals as bounds $R_-,R_+$ over the original
+interval. Verify $R_->0$, $M=1/R_-<6$, and
+\[
+       2K\gamma-K^2-\frac{409}{240}
+               +\frac{2}{R_+}\sqrt{\frac{12}{12+5v}}>\frac1{100}.
+\]
+On the ray starting at 32 use
+$M=((32-11/5)/125-128/2^{192})^{-1}$ and drop the positive
+term in this inequality. These bounds suffice by
+(B.1). We also check that each $M$ does not exceed
+the bound supplied in the partition file.
+
+Let $J=180$, $d=1/J$ and partition $[0,7]$ into $7J$ cells of
+length $d$. Put $s_j=jd$. Use on cell $j$ the lower potential
+\[
+ a_j=\max\{1+s_j^2/4-s_j^4/80,\sqrt{3/4}\,s_j\}
+                    -\gamma^2-2M e^{-u s_j^2/2}
+\]
+with outward rounding downwards. Verify $a_j>-14$ and
+$a_{7J}>1/500$, the latter bounding the tail.
+For any form test $v$ write $f_j$ for its mean on cell $j$,
+$f$ for the corresponding step function and $r=v-f$ there.
+On the interval,
+\[
+ \|r\|_2\le(d/3)\|v'\|_2,\qquad
+             d^{-1}\sum_j|f_{j+1}-f_j|^2\le\|v'\|_2^2 .
+\]
+The first follows by the Poincar\'e inequality on each cell.
+For the second, integrate $v(x+d)-v(x)$ in the cell and use
+Cauchy--Schwarz twice. On summing, each point occurs for a set
+of $x$ of length at most $d$.
+
+Take $E_j$ within $10^{-8}$ of $E$ at the midpoint. For the
+rank term let $b=d\sum E_j f_j$ and
+$c=\int_0^\infty Ev$. Then $|b|\le\|v\|_2$ and
+\[
+ |b-c|\le \left(\sqrt7(d^2/12+10^{-8})+10^{-12}\right)\|v\|_2
+                     +(d^2/9)\|v'\|_2 .
+\]
+Indeed $\|E'\|_2<1$, so the pairing of $r$ with $E$ has the
+last bound by subtracting the cell averages of $E$ and using
+the same Poincar\'e inequality. On each cell the midpoint
+integration error for the mean of $E$ is at most $d^2/12$
+since $|E''|\le2$. The tail norm of $E$ is less than $10^{-12}$.
+Also $\|E\|_2<0.9$, giving the bound on $b$.
+Thus the cost of replacing $(K+\gamma)^2|c|^2/B$ by $C|b|^2$
+from below is at most $32|b||b-c|$. The potential costs
+at most $14(d^2/9)\|v'\|_2^2$ beyond its contribution on
+the means, by orthogonality on each cell. In total the cost is
+less than $10^{-3}(\|v\|_2^2+\|v'\|_2^2)$.
+To see strict positivity it therefore suffices to check the matrix
+of the form
+\[
+       \frac{999}{1000d}\sum|f_{j+1}-f_j|^2
+        +d\sum (a_j-1/500)|f_j|^2+C|b|^2 .
+\]
+In this deduction the unused derivative term controls the error
+on $r$, by $\|r\|_2\le(d/3)\|v'\|_2$. More explicitly the
+derivative cost including the rank term is less than $1/2000$,
+so $1/2000$ of the derivative norm squared is still available.
+
+The script \texttt{section\_averages.py} uses the border
+$d E_j$ and last diagonal $-1/C$. It eliminates the chain
+starting at the outermost cell, keeping the border to the end.
+With a pivot $p$, coupling $a$ to the next cell and coupling
+$b_1$ to the border, subtract $a^2/p$, $a b_1/p$, $b_1^2/p$
+from the next diagonal, next coupling to the border and
+border diagonal respectively. At the last cell only the border
+update is needed. Every pivot interval avoids zero and there is
+one negative pivot including the border in every test. This
+certifies positivity by elimination of the negative border.
+
+The arithmetic uses exact fractions and interval enclosures with
+denominator $10^{45}$. Square roots use integer bisection.
+For the exponentials take the alternating Taylor polynomial
+of degree 24 at the argument divided by 1024, subtract
+$10^{-25}$ for the lower bound, and square ten times with outward
+rounding. The divided arguments are in $[0,1]$ and
+$1/25!<10^{-25}$. This covers all 50 finite
+intervals and the last ray.
+
+\section{A different spectral projection}
+The calculation in \texttt{period\_balls.py} uses the integer
+coefficients of \texttt{wave.txt} as in Appendix~C. It forms
+cosine products in angle and Laurent products in the normal
+frequency, checking the endpoint conditions on integers.
+All subsequent bounds use Arb balls at 168-bit precision.
+For the norm of each coefficient in the trial parameter, first
+compute the squared norm in mean measure on $0\le s\le9$.
+Add $10^{-36}$, take the square root and multiply by three
+to restore ordinary normal measure. This regularization costs
+at most $3\cdot10^{-18}$ per coefficient, in addition to the
+enclosed arithmetic errors. In the lower bounds for a single
+coefficient subtract that allowance. Use the same $10^{-8}$
+enclosure of the upper solution as in the paper.
+
+On the Neumann rectangle retain the modes with
+$(i\pi/9)^2+(jk_m)^2<r^2$, also allowing any undecided
+boundary modes. For the normal tests keep only $j=0$.
+With $C,z$ as in Appendix~C.2, the potential $C-z$ is
+greater than $-11$. Hence the omitted block is at least
+$r^2-11$. For any shift $c$ and any retained vector $f$,
+the orthogonal projection $P$ satisfies
+\[
+ \|(1-P)Cf\|^2=\|(1-P)(C+c)f\|^2\le\|(C+c)f\|^2 .
+\]
+A lower bound for the Schur complement is therefore the
+compression of
+\[
+  -\partial_s^2-k_m^2\partial_\alpha^2-z+C-
+                 \frac{(C+c)^2}{r^2-11}.
+\]
+Take $(r,c)=(13,3),(13,-1)$ for the normal tests at
+$-2.8,3.4$ respectively. For the 24 decreasing frequency
+intervals take $(12,3),(10,5/2),(7,3/2),(6,1)$ on successive
+groups of $1,6,6,11$ intervals. The maximum dimension is $271$.
+
+Let $A$ be the matrix of this compressed form in the cosine
+basis. A floating point eigensolver supplies trial columns,
+scaled by $10^9$ and rounded to integers to form a square
+matrix $R$. We verify in ball arithmetic that $R^{\mathsf t} A R$
+has strictly dominant diagonal in every row. Thus the matrix
+is invertible and so is $R$. Scaling the off-diagonal entries
+continuously to zero preserves dominance, hence the inertia is
+given by the diagonal signs. Congruence gives the same inertia
+for $A$. There are no negative entries on the diagonal for
+the lower normal test and at most one in the other tests.
+The conclusion uses only verified inequalities on the integer
+columns, irrespective of their accuracy as eigenvectors.
+
+\section*{Use of AI}
+OpenAI Codex (GPT-6.3 Astra) was used extensively to assist in developing and checking mathematical arguments, searching the literature, preparing and revising the manuscript, and preparing and running reproducible computational materials. The mathematical conclusions are based on the arguments presented in the paper. The author takes responsibility for the manuscript.
+
+\end{document}

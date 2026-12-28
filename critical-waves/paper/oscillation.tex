@@ -1,0 +1,718 @@
+\section{Two section data and oscillation of the Neumann modes}
+\label{sec:osc}
+We prove Theorem~\ref{thm:osc}. Although a nonconstant
+limiting wave has a translation mode, this mode vanishes on
+entire normal sections. Its \emph{direction} in the normal
+space extends through those sections. This allows a comparison
+with scalar oscillation theory even when the limiting stress
+vanishes on part of the curve.
+
+In fact, along every subsequence of Theorem~\ref{thm:selection}
+and for any indices $i=i(h)$ with $\lambda_i\to0$, we shall
+prove the following refinement of \eqref{eq:ordinal} with
+$\mu=\sqrt{\lambda_1(A_+)}$,
+\begin{equation}\label{eq:spacing}
+ \liminf h\log(\lambda_{i+2}-\lambda_i)
+        \ge -\frac{\mu}2\int_{\{H=0\}}\kappa^{1/3}\dif y .
+\end{equation}
+
+We deform the linearization to a scalar periodic operator and a
+positive complement. By \eqref{eq:physicalpair}, the section data
+of modes near zero never vanish. Since the $i$th level stays near
+zero (Lemma~\ref{lem:samelevel}), we can trace their winding number
+back to the scalar problem.
+
+\subsection{The direction of the translation mode}
+We use the units of \eqref{eq:rescalecrest} for the frozen deficit
+$g(x,z)$ and the original cell units for $H$. At fixed $y$,
+$x=b(y)s=b(y)r/h$ in \eqref{eq:Gauss}. Let
+\[
+ A=-\dd_x^2+V,\qquad m_+=\sqrt{\lambda_1(A)}=\mu/\sqrt{v_0},
+ \qquad m_2=\sqrt{\lambda_2(A)} .
+\]
+Write $\psi_+,\psi_-$ for the positive unit first normal
+eigenfunctions at zero and at the positive line deficit.
+For a wave or pulse let $R(z)$ be the positive unit vector in
+$L^2(\dif x)$ in the direction of $g_z$, using $g_{zz}$ at
+extrema. Thus $U_0=g_z=q_0 R$ with $q_0$ signed and with simple
+zeros. At the two line states take $R=\psi_+,\psi_-$, respectively.
+
+Under local convergence of translated profiles the corresponding
+$R$ converge locally with all derivatives, with uniform exponential
+tails in $x$. At finite extrema this follows by division by the
+distance with sign, using the boundary point lemma. At the
+positive line state use \eqref{eq:small} after dividing by the
+amplitude, then the same division at the zeros of the sine.
+At the zero state we give the tail argument since $g_z$ can be
+arbitrarily small even relative to $g$.
+
+If the distances $d_-,d_+$ to the preceding and following crests
+both tend to infinity, with one infinite for a pulse, then with
+$d=\min(d_-,d_+)$ we have in $L^2(\dif x)$
+\begin{equation}\label{eq:direction}
+ \dd_z^j g=c_g\big((-m_+)^j e^{-m_+ d_-}
+            +m_+^j e^{-m_+d_+}\big)\psi_+
+                      +O(e^{-(m_++c)d}),\qquad j\ge0 .
+\end{equation}
+This is \eqref{eq:tails} after the constant dilation in
+\eqref{eq:rescalecrest}. The coefficient $c_g$ is independent
+of the section, positive and bounded away from zero for long
+waves and the pulse, by \eqref{eq:tailconst}.
+By \eqref{eq:direction} and local estimates,
+$g=O(e^{-m_+d})$ on every fixed normal strip. On the normal
+tails compare $g$ with
+$C e^{-c_1|x|}e^{-m_+d(z_0)}\cosh(m_+(z-z_0))$ for each $z_0$.
+Thus $e^{m_+d}g$ decays exponentially in $|x|$ uniformly,
+and local estimates give the same bound for $e^{m_+d}\dd_z^j g$. Within distance one of a
+trough divide $g_z$ by the signed distance by integrating
+$g_{zz}$. Elsewhere its leading terms do not cancel to relative
+order $o(1)$. This proves the convergence of $R$, with exponential
+convergence to $\psi_+$ at both pulse ends.
+
+\subsection{A deformation on the plane}
+Let $\mathfrak b$ be the form of $-\dd_z^2+A-2g$ and put
+\begin{equation}\label{eq:deform}
+ Jv=2\ip{v}{R}R-v,\qquad
+ \mathfrak b_\eta(v)=\tfrac{1+\eta}2 \mathfrak b(v)+\tfrac{1-\eta}2 \mathfrak b(Jv),
+                      \qquad 0\le\eta\le1 .
+\end{equation}
+Here and below this reflection acts separately at each $z$.
+Write $P_\eta$ for the associated operator. The two line
+operators are unchanged. If $v=qR+r$, $r\perp R$ on every
+section, then
+\begin{equation}\label{eq:blocks}
+        \mathfrak b_\eta(v)=\mathfrak b(qR+\eta r)+(1-\eta^2)\mathfrak b(r).
+\end{equation}
+In particular $\mathfrak b_0$ splits, with scalar part
+$\int(|q'|^2+(\|R'\|^2+\ip{(A-2g)R}{R})|q|^2)\dif z$.
+For a wave or pulse, $P_\eta U_0=0$ for every $\eta$.
+
+We record the spectral properties of this family, including
+uniformity at the pulse limit.
+\begin{lemma}\label{lem:deform}
+On $r\perp R$ section by section, $\mathfrak b(r)\ge c\|r\|_2^2$
+uniformly on the plane. For every $\eta$ the wave counts in
+Proposition~\ref{thm:alltwists} hold for the deformed operator. The pulse has index and nullity $(1,1)$.
+For $H\le H_*-\epsilon$, $\epsilon>0$, there is a common open
+interval $(0,c_\epsilon)$ free of spectrum for all waves in all
+twists, the pulse and zero.
+\end{lemma}
+
+\begin{proof}
+We first obtain a uniform gap with trace constraints and
+then use it to compare the deformed spectral subspaces.
+
+\step{1}{The constrained form}
+On a half-period impose $\ip{v}{R}=0$ at both ends.
+Lemma~\ref{lem:trace} gives nonnegativity and kernel $\R U_0$.
+On the half-line at a pulse the same holds with the one
+constraint at zero. Nonnegativity follows first for compactly
+supported tests by passage from long waves, correcting the
+constraint by a multiple tending to zero of a fixed smooth
+test. A kernel vector has $z$ derivative at that end
+proportional to $R(0)$ by a boundary multiplier. Subtracting
+a multiple of $U_0$ reduces the problem to Lemma~\ref{lem:convex}, since
+the odd part in $x$ vanishes by Proposition~\ref{prop:tracegap}.
+These statements persist for $\mathfrak b_\eta$ since $J$ preserves the
+constraints and $JU_0=U_0$.
+
+On the constrained half-period, orthogonality in the strip to
+$U_0$ gives a uniform positive gap. For bounded lengths this
+follows by compactness as in Lemma~\ref{lem:trace}, including
+the limit of vanishing amplitude. For lengths tending to
+infinity, unit vectors with forms tending to zero have bounded
+gradient and normal moment $\int |x|\,|v|^2$, since the uniform lower bound on $\mathfrak b$ gives
+$\mathfrak b_\eta\ge \tfrac12 \mathfrak b-C\|\cdot\|_2^2$. Any weak limit at the crest satisfies the
+constraint and is orthogonal to the pulse derivative by its
+strong convergence in $L^2$. The form is lower semicontinuous
+there with a positive cost for lost mass. Indeed one can write
+each of the two forms in \eqref{eq:deform} as a nonnegative
+gradient and potential integral plus a bounded potential term
+supported on a common fixed rectangle, retaining a positive
+multiple of the squared norm. Local compactness also holds
+after reflection by the convergence and tails of $R$. Thus
+no mass can be lost, and a unit vector orthogonal to the
+kernel would have zero form, a contradiction. This proves
+the gap and in particular the first assertion by summing the
+half-strip bounds. The line cases follow from \eqref{eq:gap}.
+
+\step{2}{Negative and zero levels}
+By \eqref{eq:blocks} the dimension of a nonpositive subspace
+cannot exceed that at $\eta=1$ because $qR+r\mapsto qR+\eta r$ carries it injectively
+to such a subspace for $\mathfrak b$. Even at $\eta=0$
+injectivity follows from the gap on $r$. For a wave at zero twist the scalar mode $q_0$
+changes sign, so the scalar form has a negative direction.
+The kernel contains $U_0$. The same proof applies to the pulse
+using its index one from Proposition~\ref{thm:alltwists}. At a
+nonzero twist the two cut copies of $U_0$ span a zero form
+space containing no nonzero operator kernel vector. Indeed
+$J$ fixes these functions, and matching requires both
+derivatives to agree with the prescribed twist. Projection
+onto the negative space must be injective on their span.
+Thus the count is also exact for nonzero twists.
+
+\step{3}{Positive spectrum}
+For a bounded family of periods away from the line limit the
+third eigenvalue is bounded away from zero by continuity in
+the fixed angle and twist. For periods tending to infinity,
+three orthonormal modes at levels bounded above by $o(1)$
+would give a three-dimensional nonpositive subspace at the
+pulse. To see this, center at the crest and pass to local weak
+limits. The lower semicontinuity estimate with a positive
+cost for lost mass applies on the centered periods to every
+combination. Thus these limits are independent and their
+span is nonpositive. The same argument on the plane shows
+uniform separation of the positive spectrum of the pulse as
+$\eta$ varies, since the potential is uniformly positive
+off a fixed rectangle. This proves the lemma.
+\end{proof}
+
+\subsection{Solutions with controlled tangential growth}
+To test a mode at a specified section we may have to normalize
+it where it is exponentially small. We therefore consider
+solutions of $P_\eta v=0$ on the entire
+plane with finite form norm on each bounded interval of $z$. Denote by $N_v(t)$ the
+$L^2$ norm on $|z-t|<1$ with the whole normal line.
+In the equation for $v$, expanding $JP_1J$ leaves the original
+second derivatives and adds finite-rank operators on $v,v_z$
+in the normal variable. Their kernels and derivatives decay
+exponentially in $|x|+|x'|$, by the bounds on $R$ and integration
+by parts in $x$. For example the differentiated reflection
+in the tangential part gives $-2JJ'v_z-JJ''v$.
+Local bounds on $N_v$ therefore give local compactness with
+derivatives. Indeed testing with a squared tangential cutoff
+times $v$ bounds the gradient and $\int |x|\,|v|^2$ on smaller
+strips. Equivalently one uses the cutoff identity for the two
+forms since $J$ commutes with the cutoff. Interior estimates
+on rectangles and tangential difference quotients give the
+higher bounds. For difference quotients the differentiated
+potential $-2g_z$ and the extra integral operators are bounded
+on the normal space. These estimates give compactness also in
+the normal $L^2$ norm for the values and tangential derivatives
+at each section, by the moment bounds and the one-dimensional
+trace inequality.
+
+For real fields let
+\[
+ q(v)=\ip{v}{R},\qquad
+ p_\eta(v)=q(v)'-2\eta\ip{v}{R'},\qquad
+ \mathcal P_\eta v=(q(v),p_\eta(v)).
+\]
+The Wronskian $\omega(u,v)=\ip{u}{v_z}-\ip{u_z}{v}$ is taken
+in the normal space. Green's identity for \eqref{eq:deform}
+shows that for two solutions
+\begin{equation}\label{eq:wrdef}
+ \omega_\eta(u,v)=\tfrac{1+\eta}2\omega(u,v)
+                      +\tfrac{1-\eta}2\omega(Ju,Jv)
+\end{equation}
+is constant. At a wave or pulse,
+$\omega_\eta(U_0,v)=q_0 p_\eta(v)-q_0' q(v)$.
+
+\begin{lemma}\label{lem:growing}
+There is a continuous positive function $\sigma$ on $[0,H_*]$
+with
+\[
+ m_+<\sigma(0)<\min\{3/2,m_2\}
+\]
+such that for every frozen profile, every $\eta$ and every
+nonzero real solution $P_\eta v=0$ with
+$N_v(t)\le C e^{\sigma(H)|t|}$, one has
+$\mathcal P_\eta v\ne0$ at every section. No such solution
+satisfies $N_v(t)\le C e^{\sigma(H)t}$ on the whole line.
+At $\eta=1$, writing $e$ for the normalized Gaussian of
+Lemma~\ref{lem:ranksection} and $a=\ip{R}{e}$, the whole
+straight segment from
+\begin{equation}\label{eq:orient}
+          (a q(v),a p_1(v)+a' q(v))
+        \quad\text{to}\quad
+          (\ip{v}{e},\ip{v_z}{e})
+\end{equation}
+avoids the origin.
+\end{lemma}
+
+\begin{proof}
+For the two line states separation of variables suffices,
+taking $\sigma(H_*)$ small by \eqref{eq:gap}. At zero take
+$\sigma(0)=\nu$ just above $m_+$, possible since
+$m_+^2\le3/2$ by the Gaussian test in Lemma~\ref{lem:mixture}.
+The two modes there are $e^{\pm m_+z}\psi_+$.
+At either line state $R$ is constant and the two maps in
+\eqref{eq:orient} agree on these fields.
+
+At all other profiles we show that zero pairing with $U_0$
+implies $v\in\R U_0$ under the growth bound. This gives the
+assertion about $\mathcal P_\eta$ since $q_0,q_0'$ have no
+common zero. A one-sided bound implies zero pairing by letting
+$z\to-\infty$. It excludes $U_0$ by periodicity or by
+\eqref{eq:direction} and $\nu>m_+$.
+
+\step{1}{At the pulse}
+On either end the difference between $P_\eta$ and
+$-\dd_z^2+A$ has coefficients decreasing like $e^{-c|z|}$,
+as operators on $v,v_z$ in normal norm, for some fixed
+$0<c<m_+$. Indeed $J$ tends exponentially with derivatives
+to the reflection in $\psi_+$, which commutes with $A$.
+Take $\nu<m_++c/2$. On $z>0$ write
+$(-\dd_z^2+A)v=F$, where
+$\|F(z)\|\le C e^{(\nu-c)z}$. We have
+\[
+ v(z)=d e^{m_+z}\psi_++O(e^{(\nu-c)z})
+\]
+with the same estimate after differentiating. In fact the
+particular solution on the half-line is obtained by integrating
+the whole-line kernel used in \eqref{eq:tails} against $F$
+on $z>0$. It has the stated error bound by $\nu-c<m_+$.
+For the homogeneous difference all growing modes except the
+first are excluded since $\nu<m_2$. The same argument applies
+at the other end. By \eqref{eq:direction} and \eqref{eq:wrdef}
+the constant pairing is a nonzero multiple of $d$ at each
+end, since $U_0$ has nonzero first decaying coefficient there.
+Thus both growing coefficients vanish. Repeating the estimate
+with exponent decreased by $c$ each time until negative gives
+exponential decay, since the source exponent stays above $-m_+$
+until then. Lemma~\ref{lem:deform} gives $v\in\R U_0$.
+
+\step{2}{At long periods}
+The same conclusion with exponent $\nu$ holds on all waves
+with $0<H\le H_c$ for some $H_c>0$. Otherwise take a sequence
+tending to the pulse and subtract a multiple of $U_0$ so that
+$\ip{v_z}{R}=0$ at the crest $z=0$. This is possible by the
+simple zero of $q_0$. Normalize at $t_j$ where
+$e^{-\nu|t|}N_v(t)$ is at least half its supremum, dividing
+by $N_v(t_j)$. Translation to $t_j$ gives a nonzero limit with
+growth at most $2e^{\nu|t|}$ and with zero pairing. If $t_j$
+stays bounded this contradicts the pulse result and the extra
+condition at the crest. If $|t_j|\to\infty$, orient the new
+variable in the direction of $t_j$. For every fixed $t$ the
+limiting bound is $2e^{\nu t}$. A pulse or zero is the only
+possible limiting profile, and both exclude this bound.
+
+\step{3}{At bounded periods}
+For $H_c/2\le H<H_*$ suppose the pairing is zero. At each
+extremum $q(v)=0$. On each half-period subtract the orthogonal
+projection of $v$ onto $U_0$ in the strip, calling the result
+$V_1$. It is continuous across the cuts since $U_0$ vanishes
+there. It satisfies the equation weakly against tests with
+$q=0$ at each cut. Indeed the conormal derivative of every
+subtracted multiple at a cut is proportional to $R$ by
+\eqref{eq:wrdef}. By the uniform constrained gap in the proof
+of Lemma~\ref{lem:deform}, for $\chi=\exp(-a_1\br{z})$,
+\[
+ c_0\|\chi V_1\|^2\le \mathfrak b_\eta(\chi V_1)
+      =\int |\chi'|^2 |V_1|^2\le a_1^2\|\chi V_1\|^2
+\]
+for some $c_0>0$ and all small $a_1>0$ larger than the growth
+exponent. For the first inequality, on each half-period of
+bounded length $\chi$ differs relatively by $O(a_1)$ from a
+constant, so the squared projection fraction onto $U_0$ is
+$O(a_1^2)$. The equality uses the test $\chi^2 V_1$, first
+with compact tangential cutoffs. The subtractions preserve
+the growth estimate in local form norm by the bounds on the
+lengths and on the normalized translation modes. Thus $V_1=0$.
+The equation for $v$ across each cut gives equality of the
+multipliers on adjacent intervals by the nonzero derivative
+of $U_0$. This proves the assertion for a fixed sufficiently
+small exponent on $[H_c/2,H_*]$. Interpolation with $\nu$ on
+$[H_c/2,H_c]$ gives the required continuous function, since
+for $H>0$ the argument excluding one-sided growth works at
+every smaller positive exponent.
+
+\step{4}{The two projections}
+At $\eta=1$ the fields at a wave are spanned by $U_0$ and
+the stress derivative at fixed $z$. The latter grows at most
+linearly and has constant nonzero pairing with $U_0$ by the
+stress identity. Both maps in \eqref{eq:orient} are injective on
+this span, the second by Proposition~\ref{prop:twodata}. The relative sign of
+their determinants is constant by continuity in section and stress.
+At a crest we use $U_0$ divided by the amplitude and the amplitude
+derivative as a basis. In the small-amplitude limit the maps agree
+on both first harmonics by \eqref{eq:small}, so the sign is positive.
+Since the maps agree on $U_0$, their matrices in a basis starting
+with $U_0$ share the first column. Hence the determinant is affine
+and nonzero along the segment.
+
+At a pulse the dimension is at most two by the pairing
+argument. The odd part in $x$ of every field has zero pairing
+and hence vanishes. The Gaussian map is injective by
+\eqref{eq:cone}, since the choice of $\gamma$ there tends to
+$3/2$ at both ends. Indeed the part of the averaging measure
+$R(t)\dif\eta_z(t)$ in the notation of \eqref{eq:mixture}
+has mass $O(g(0,z)+\Gamma g(0,z))$, tending to zero, and
+$g=0$ in Lemma~\ref{lem:ranksection} uses $\gamma=3/2$.
+Thus integration of \eqref{eq:cone} is valid for growth
+$\nu<3/2$. If the field space has dimension two the relative determinant sign
+is positive far out on the right by the two leading terms
+$U_0\sim -m_+ c_g e^{-m_+z}\psi_+$ and
+$v\sim d e^{m_+z}\psi_+$ for a second field. It is therefore
+positive everywhere. In dimension one the maps agree on
+the entire span of $U_0$. This proves \eqref{eq:orient}.
+\end{proof}
+
+\subsection{Section estimates on the actual domain}
+We construct the deformation at a solution of \eqref{eq:trueW}.
+Use a fixed tube $|r|<r_0$ and set
+$A_h=1+c(y)hs$ with the curvature convention of
+Section~\ref{sec:phase}. Denote the normal pairing in
+$A_h^{-1}\dif s$ by $(\,\cdot\,,\,\cdot\,)_h$.
+There are smooth real unit sections $R_h$ in this measure,
+supported in $|s|<2h^{-1/2}$, with the following property.
+Whenever the profiles at $y_h\to y$ converge, in the units of
+\eqref{eq:rescalecrest}, to $g$, one has, for $b=b(y)$,
+\begin{equation}\label{eq:Rphys}
+ R_h(y_h+ht,s)\longrightarrow\sqrt b\, R(bs,bt)
+\end{equation}
+locally with fixed derivatives in $s,t$ and with uniform
+exponential normal tails. Here the limiting profile is obtained
+from $w(y_h+ht,hs)/b^2$ by setting $x=bs$, $z=bt$.
+
+Indeed at points spaced between $h/2$ and $h$ apart choose
+frozen profiles approximating $w$ on the scaled intervals
+$|t|\le3$, allowing any phase. The errors can be taken to
+tend to zero uniformly on compact normal intervals and in
+every fixed derivative, by Lemma~\ref{lem:box}, compactness,
+and a diagonal choice. Combine the corresponding right sides
+of \eqref{eq:Rphys} by a smooth partition supported on
+$|t|<2$ with bounded scaled derivatives, cut off in $s$ and
+normalize. On overlaps all limits agree by the continuity
+proved using \eqref{eq:direction}. This proves \eqref{eq:Rphys},
+also for derivatives of the partitioned functions.
+
+In the tube use $J_h v=2(v,R_h)_h R_h-v$ and outside use
+$J_h v=-v$. Apply the two weights in \eqref{eq:deform} both
+to the Neumann form of $P_h(w)$ and to the squared $L^2$ norm,
+with reflection $J_h$, writing $\mathfrak b_{h,\eta},\mathfrak m_{h,\eta}$ for
+the results. These are closed lower bounded forms in uniformly
+equivalent mass norms. In fact $J_h$ is uniformly bounded in
+$L^2$ and preserves $H^1$, and the first form has weight at
+least $1/2$ and potential bounded below. In the tube we may
+divide both forms by $h^2$. The original gradient form becomes
+\[
+     \int(A_h|v_s|^2+A_h^{-1}|v_\tau|^2)\dif s\dif\tau .
+\]
+The choice of pairing ensures exact cancellation of the change
+in the principal tangential term. The equation of a mode at
+$\lambda$ thus takes the form
+\begin{equation}\label{eq:localdef}
+ -\dd_\tau(A_h^{-1}v_\tau)-\dd_s(A_h v_s)
+     +A_h(2B_h-2w-\lambda)v
+          =T_1 v_\tau+T_0 v .
+\end{equation}
+The $T_i$ have finite-rank normal kernels bounded, for
+$|\lambda|\le C$, by $C_1 e^{-c_1(|s|+|s'|)}$ with all fixed
+scaled derivatives. To verify this, expand
+$\dd_\tau(J_h v)=J_h v_\tau+(\dd_\tau J_h)v$ and integrate
+by parts in the mixed terms. In the normal derivative form
+one integrates by parts onto the factors of the rank-one
+projection. The bounds follow from \eqref{eq:Rphys},
+\eqref{eq:Bplus} and the derivative estimates in
+Section~\ref{sec:reference}. At each translated limit these
+equations, after dilation, give the frozen deformation with
+spectral parameter $\lim\lambda/b^2$.
+
+For a nonzero real mode put
+\[
+ q_h=(v,R_h)_h,\qquad
+ p_{h,\eta}=\dd_\tau q_h-2\eta(v,\dd_\tau R_h)_h,\qquad
+                 \mathcal P_{h,\eta}v=(q_h,p_{h,\eta}).
+\]
+Let $a_h=G_h R_h$, which is uniformly positive by
+\eqref{eq:Rphys}.
+
+\subsection{Propagation from a marked section}
+We now compare the two choices of projection. The following conclusions apply along
+arbitrary sequences $h\to0$, $\lambda\to0$. For all sufficiently
+late members,
+\begin{equation}\label{eq:physicalpair}
+ \begin{gathered}
+ \mathcal P_{h,\eta}v\ne0\quad\text{everywhere},\\
+ \text{at }\eta=1,\quad
+ \big(a_h q_h,a_h p_{h,1}+(\dd_\tau a_h)q_h\big)
+           \ \text{and }\ \mathcal G_h v
+ \quad\text{lie on a segment avoiding zero}.
+ \end{gathered}
+\end{equation}
+We prove this together with \eqref{eq:databound} and the
+spacing bound in \eqref{eq:ordinal}.
+
+\head{Local norms}
+For this argument $v$ may also be a difference of solutions
+at the same $h$, with the local potential $2B_h-w_1-w_2$
+and no deformation. To test spacing we also allow a combination
+of three orthonormal eigenfunctions at $\eta=1$ with levels
+tending to zero and spread at most $e^{-C_2/h}$ for $C_2$
+large. Use one of their levels in \eqref{eq:localdef}. The
+additional right side has scaled $L^2$ norm at most
+$C e^{-C_2/h}\|v\|_*$, where $\|v\|_*=h^{-1}\|v\|_{L^2(\Omega)}$.
+In all three cases the scaled norm on $|r|>r_0/2$, including the
+exterior of the tube, is bounded by
+$C e^{-c h^{-3/2}}\|v\|_*$. Indeed let $\Phi$ be
+$c_1 (|s|^{3/2}-(2h^{-1/2})^{3/2})_+$ truncated to a constant
+of order $h^{-3/2}$ before $|r|=r_0/2$ and extended by that
+constant outside. The multiplier $e^\Phi$ commutes with $J_h$,
+since it is one on the support of $R_h$. Testing with
+$e^{2\Phi}v$ in each of the two forms therefore costs at most
+$C c_1^2|s|$ in the potential where $\Phi$ varies. This cost
+is absorbed by \eqref{eq:Bplus} for small $c_1$. The negative
+part is confined to bounded $|s|$, where the weight is one.
+For differences the mean potential has the same lower bound
+on the tails. For a combination apply the estimate to
+each normalized vector.
+
+Take the limiting $H(y)$ of Theorem~\ref{thm:selection}, using
+$w_1$ for a difference. From a marked section $\tau_0$ use
+the shortest distance $d_h$ on the scaled circle with length
+element
+\[
+                  b(h\tau)\sigma(H(h\tau))\dif\tau .
+\]
+Denote by $N(t)$ the scaled $L^2$ norm in the tube on
+$|\tau-t|<1$. Choose $t_h$ maximizing $e^{-d_h(t,\tau_0)}N(t)$.
+By the exterior estimate and a covering with $O(1/h)$ strips,
+\begin{equation}\label{eq:marked}
+ N(t_h)\ge e^{-d_h(t_h,\tau_0)}N(t_h)
+       \ge e^{-C_3/h}\|v\|_*,\qquad
+ N(t_h+t)\le e^{d_h(t_h+t,t_h)}N(t_h) .
+\end{equation}
+Here $C_3$ can be fixed independently of the limiting function.
+Choose $C_2>C_3+1$.
+
+Translate to $t_h$ and divide by $N(t_h)$. The additional
+source and the exterior norm now tend to zero. On bounded
+translated intervals we have local compactness as in the
+frozen problem. More explicitly, the cutoff test in the
+forms bounds
+$\int (|v_s|^2+|v_\tau|^2+\br{s}|v|^2)$ for the normalized
+vectors in the inner tube, locally in the new tangential variable.
+Use a normal cutoff equal to one for $|r|\le r_0/2$ and
+commuting with $J_h$. The discarded outer mass tends to
+zero. Rellich compactness and the moment bound give a
+nonzero limiting field. For any smooth exponentially
+localized test section $\rho$ supported in the inner tube
+with uniformly bounded scaled derivatives and tails,
+$(v,\rho)_h$ is bounded locally in $H^2$ in the translated
+variable. This follows by pairing \eqref{eq:localdef} with
+$\rho$ and using the gradient bound. Thus the projected data
+converge in $C^1$ for the averages and in $C^0$ for their
+derivatives, including the data of \eqref{eq:physicalpair}.
+
+\head{The location of the maximum}
+After extraction, write $y=\lim ht_h$ on the curve. In the
+frozen variables the limiting field satisfies the growth
+bound of Lemma~\ref{lem:growing}, by \eqref{eq:marked} and
+continuity of $b,\sigma,H$. If $d_h(t_h,\tau_0)\to\infty$,
+orient the variable along a shortest arc from $\tau_0$ to
+$t_h$. For negative fixed $t$ the change of the distance is
+then $b(y)\sigma(H(y))t+o(1)$. For positive $t$ this is an
+upper bound on the change. Thus the one-sided bound of the
+lemma holds on the whole line. Changing the width in the
+definition of the local norms by a fixed factor costs only a
+constant, by covering with translates.
+
+For modes and the three-mode combinations this escape is impossible by Lemma~\ref{lem:growing}.
+For differences $N(t_h)$ is bounded by the uniform normal
+tails. If it tends to zero the two local limits coincide
+and we again have the linearized equation. If it has positive
+limit the field is a nonzero multiple of the difference of two
+frozen profiles. Two periodic or constant profiles whose
+difference tends to zero at one end are identical, by taking
+simultaneous approximate periods tending to that end. Such
+periods follow by taking differences in a convergent sequence
+of pairs of phases. A positive periodic or positive constant
+profile cannot tend to zero there. For pulses and zero, the
+one-sided bound has exponent $\nu>m_+$ since $H(y)=0$.
+By \eqref{eq:direction} it determines the same leading tail
+coefficient in both profiles, hence they coincide, including
+the translation of a pulse. This excludes escape in every case.
+
+\head{At the marked point}
+The marked section therefore remains at bounded distance.
+For modes, a failure of \eqref{eq:physicalpair} there would
+pass to the limit and contradict Lemma~\ref{lem:growing}.
+Indeed in \eqref{eq:orient} the two coordinates acquire the
+same respective positive factors for both maps, namely
+$\|e^{-3x^2/5}\|_2/b$ and $\|e^{-3x^2/5}\|_2$.
+For differences, vanishing limiting Gaussian data contradict
+either that lemma or Proposition~\ref{prop:twodata} for a
+difference of profiles. By \eqref{eq:marked} this proves
+\eqref{eq:databound}, taking $C>C_3+1$ and arguing by
+contradiction along a violating sequence. For three modes
+as above choose a nonzero real combination with both Gaussian
+data zero at the marked section. The same contradiction proves
+the spacing bound. All the estimates hold for some fixed
+$\delta,h_0>0$, since otherwise we could take sequences with
+both tending to zero.
+
+For \eqref{eq:spacing} we can take $C_3$ arbitrarily close
+from above to
+\[
+             \tfrac12\int_\Sigma b(y)\sigma(H(y))\dif y ,
+\]
+since this is $h$ times the diameter for $d_h$.
+Any $C_2>C_3$ suffices in the contradiction for three modes.
+In Lemma~\ref{lem:growing} we can let $\nu\downarrow m_+$,
+decrease $H_c$ to zero and take the small exponent on
+$[H_c,H_*]$ tending to zero. Bounded convergence and
+$b m_+=\mu\kappa^{1/3}$ give \eqref{eq:spacing}.
+
+\subsection{Preservation of the eigenvalue number}
+We can now count turns of $\mathcal P_{h,\eta}v$ along the
+curve. It remains to justify that a given eigenvalue number
+stays within the range of \eqref{eq:physicalpair}. Write
+$\lambda_i(\eta)$ for the ordered levels of the deformed
+forms with mass $\mathfrak m_{h,\eta}$. They are continuous by min--max.
+
+\begin{lemma}\label{lem:samelevel}
+If $h\to0$ and $\lambda_i(1)\to0$, allowing $i$ to vary, then
+$\sup_{0\le\eta\le1}|\lambda_i(\eta)|\to0$.
+\end{lemma}
+
+\begin{proof}
+We use the index density for negative thresholds and the
+gap of the frozen problems for positive thresholds.
+
+\step{1}{Density at zero}
+Pass to a subsequence as in Theorem~\ref{thm:selection}.
+For any $\eta_h\to\eta$ and any thresholds tending to zero,
+the number of levels below the threshold, times $h$, tends
+to $\pi^{-1}\int_\Sigma\mathcal K$. The same holds with
+equality included. This is the bracketing proof of
+\eqref{eq:indlaw} with Lemma~\ref{lem:deform}. Indeed the
+reflection $J_h$ respects tangential cuts and acts by $-1$
+near the normal cuts. On strips of fixed scaled length
+$\mathfrak b_{h,\eta}\ge \tfrac12 \mathfrak b_{h,1}-C \mathfrak m_{h,1}$, so the same
+compactness and $C(1+T)$ bound on counts apply. For the
+upper bound one can use lower semicontinuity of the two
+forms on each limiting nonpositive space, with strong mass
+convergence by confinement. For the lower bound compact
+tests converge in both forms by \eqref{eq:Rphys}. The frozen
+reflections in $z$ about the extrema commute with $J$. Thus
+the full-period argument by even and odd extension still
+applies. For the pulse the counts on strips are bounded
+independently of length and position by positivity off a
+fixed interval in $z$. The line operators are unchanged.
+In particular
+\[
+                h\,i\longrightarrow \pi^{-1}\int_\Sigma\mathcal K .
+\]
+
+\step{2}{An arc of positive stress}
+If $H>0$ on an arc, the limiting upper bound for the count
+at any fixed threshold $-\epsilon<0$ is strictly smaller.
+On a closed subarc of positive length with $H>0$ and
+$H<H_*$, the second twisted level is above $-\epsilon$
+for an open interval of twists around zero of uniform
+positive length. This follows from continuity on the compact
+range of profiles, including the dilation by $b(y)$. Thus
+in the reflected problems on $2m$ periods a positive fraction
+of the $2m$ twists contributes at most one nonpositive mode
+at this threshold instead of two. Bracketing as in
+\eqref{eq:indlaw}, with the nonpositive count relative to
+$-\epsilon$ for the upper bound, gives the strict decrease.
+At $H\equiv H_*$ the same decrease follows by separation
+in the line operator. In this case the limiting lower bound
+at any small fixed $\epsilon>0$ is also strictly larger by
+the first normal mode. These arguments exclude convergence
+of $\lambda_i(\eta_h)$ to the respective thresholds, using
+$\pm\epsilon/2$ for the comparisons if necessary.
+
+\step{3}{Profiles away from the lower line}
+If $\max H<H_*$, no levels can tend to a sufficiently small
+fixed positive $\epsilon$. In fact translate a unit mode
+to a strip of maximal $N(t)$, with no distance weight.
+The compactness proof for \eqref{eq:marked} gives a nonzero
+field with uniformly bounded local norms at frozen level
+$\epsilon/b^2$. This is impossible by the common gap in
+Lemma~\ref{lem:deform}. Indeed we multiply a limiting field
+by $\chi(z/T)$, where $\chi$ is smooth, is one near zero and
+has compact support. The commutator has $L^2$ norm $O(T^{-1/2})$,
+since local form norms are bounded, $J$ commutes with this
+cutoff and the additional terms have at most one derivative.
+The cutoff field has norm bounded away from zero. For waves apply the twisted gaps
+on an integer multiple of the period containing the support,
+and for a pulse or zero apply the gap on the plane directly.
+If $H\equiv0$ this proof excludes convergence to any
+sufficiently small fixed negative threshold as well, by
+the simple negative pulse level uniformly separated from
+zero. Its separation follows by a fixed negative scalar
+test in $\mathfrak b(qR)$.
+
+These alternatives exhaust all cases since $H$ takes the
+value $H_*$ only if constant at that value. If the claimed
+uniform convergence failed, continuity in $\eta$ would
+give a sequence at one of the excluded thresholds.
+\end{proof}
+
+\begin{proof}[Conclusion of the proof of Theorem~\ref{thm:osc}]
+We identify the scalar levels at $\eta=0$ and transport their
+winding numbers to $\eta=1$.
+
+\step{1}{The scalar operator}
+At $\eta=0$ the forms and masses split on $v=qR_h+r$,
+where $(r,R_h)_h=0$ and $r$ includes the exterior. The
+$r$ block has a uniform positive gap. To prove this, localize
+by a smooth normal partition of squares on the fixed tube
+and exterior, constant on the support of $R_h$, at cost
+$O(h^2)$ in the original form on $r$. The exterior is
+positive. In the tube localize in $\tau$ on intervals of
+length $T$, at cost $O(T^{-2})$. On such intervals with
+Dirichlet ends the gap for each fixed $T$ is at least half
+the uniform frozen gap in Lemma~\ref{lem:deform}, with the
+minimum dilation factor included, for all small $h$.
+Otherwise form compactness as in the proof of
+Lemma~\ref{lem:samelevel} gives a violating vector on a
+frozen interval, which extends by zero and is orthogonal
+to $R$ at every section. Taking $T$ large proves the claim.
+
+The $q$ block is a scalar periodic Sturm--Liouville form
+with smooth positive mass and leading coefficient one.
+The mixed term $q q'$ can be integrated by parts.
+Its $i$th eigenfunction has $2\lfloor i/2\rfloor$ simple
+zeros. Indeed one can deform its potential and mass to zero
+and one, respectively. The count is constant along each
+ordered level since the pair of value and derivative never
+vanishes, by ODE uniqueness. At a multiple eigenvalue the
+count is constant on the unit sphere of real eigenfunctions
+by connectedness. Continuity of the count along ordered
+levels follows by compactness of normalized eigenvectors
+at every parameter. At constant coefficients the count
+follows by Fourier series.
+
+\step{2}{Winding numbers}
+Take any sequence $\lambda_i(1)\to0$. By
+Lemma~\ref{lem:samelevel} the level starts in the scalar
+block at $\eta=0$ and \eqref{eq:physicalpair} applies along
+the entire deformation. The winding number about zero of
+$\mathcal P_{h,\eta}v$ is constant along the ordered level.
+Indeed at fixed $h$ the same unit-sphere argument applies,
+using compactness in the projected data from the equation,
+and the two signs of a simple mode have the same winding.
+At $\eta=0$ the pair is $(q,\dd_\tau q)$. At $\eta=1$ the
+triangular change with positive diagonal in
+\eqref{eq:physicalpair} preserves winding, which is therefore
+also the winding of $\mathcal G_h v$. For any real periodic
+function $f$ with only simple zeros, the winding of
+$(f,f')$ equals minus half their number, by counting
+crossings of the positive vertical ray. This proves the zero
+count along every such sequence and hence for a fixed
+sufficiently small window.
+
+\step{3}{A level in the window}
+Along any sequence of nonzero deficits, Lemma~\ref{lem:box}
+gives a nonzero local limit after extraction, by centering at
+the sections nearest their maxima. Its linearization $P$ has a
+nonzero bounded null solution, the tangential derivative for
+a wave or pulse, or a first normal eigenfunction times a
+harmonic of frequency $k_*$ at $w_0$ in the original cell units.
+Cut off first on long tangential intervals as in
+Lemma~\ref{lem:samelevel}, then on the normal tails. Thus, for
+each $\epsilon>0$, there is a nonzero smooth compactly supported
+$\phi$ with $\|P\phi\|_2<\epsilon\|\phi\|_2$.
+Transplant this test at the same moving sections. If their
+slopes tend to $\kappa$, then local convergence gives
+\[
+ \limsup_{h\to0}\dist(0,\operatorname{spec}P_h(w))
+       \le \kappa^{2/3}\epsilon
+\]
+on the extracted subsequence. Since $\epsilon$ is arbitrary,
+no sequence with $w\ne0$ can miss the window.
+\end{proof}

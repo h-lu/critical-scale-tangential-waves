@@ -1,0 +1,172 @@
+\subsection{Exclusion of intermediate amplitudes}
+We next remove the assumed bound on the scaled deficit. If a
+solution leaves a sufficiently large fixed bound in the scaled
+variable, it must differ from $m$ by order one away from $\Sigma$.
+
+\begin{theorem}\label{thm:automatic}
+Let $B>B_2\max_\Sigma\kappa^{2/3}$.
+There exist $c,C,h_0>0$ such that every solution of
+\eqref{eq:pde} for $0<h<h_0$ satisfies either
+$\|w\|_\infty<B$ or all of
+\begin{equation}\label{eq:far}
+ \begin{gathered}
+ c\le \|u^+-u\|_\infty\le C,\qquad
+ \dist(x_h,\Sigma)\ge c,\qquad u(x_h)\le p(x_h)-c,\\
+ h\lambda_1(P_h(w))\le-c,\qquad
+ \int_{\dist(x,\Sigma)\ge c}(u^+-u)^3\dif x
+                                      \ge c h^3,
+ \end{gathered}
+\end{equation}
+where $x_h$ is any point maximizing the deficit.
+In particular, for some $\epsilon_0>0$, $\|u-m\|_\infty\le
+\epsilon_0$ implies $\|w\|_\infty<B$ and \eqref{eq:class} at $\theta=1$ for every fixed $M$,
+with a suitable constant. The same holds if $u\ge p$ off a
+sufficiently small fixed tube. Along a sequence $h\to0$ it
+also holds eventually if the first eigenvalue of the original
+linearization has nonnegative lower limit.
+\end{theorem}
+
+\begin{proof}
+We analyze the maximum and then a possible intermediate
+distance from the interface. For the latter we use reflection
+after a local inversion. For a related use of inversion to
+obtain a cap for moving planes at a Dirichlet boundary see
+Castro and Pardo \cite[Theorems~2.6--2.8]{CP}. Here the cap
+is interior and we must account for nonzero data on its sides.
+
+\step{1}{The maximum}
+Take $h\to0$ and suppose $M_h=\max w\ge B$. Then $M_h\to\infty$.
+Indeed along any bounded subsequence the argument at a maximum
+in Lemma~\ref{lem:box} gives $\limsup M_h\le B_2\max\kappa^{2/3}$.
+At $x_h$ use length $h/\sqrt{M_h}$ and divide $w$ by $M_h$.
+The rescaled solutions $0<v\le1$ satisfy
+\[
+                   -\Delta v+(2B_h/M_h)v=v^2 .
+\]
+Here $2B_h(x_h)/M_h\le1$ and $B_h=|q|/h+O(1)$ by
+\eqref{eq:Bapp} and its error estimate. Over any fixed rescaled
+ball $2B_h/M_h$ varies by $O(M_h^{-1})$ since $q$ is Lipschitz.
+Thus after extraction
+the coefficient tends locally uniformly to a constant
+$0\le a\le1$. We obtain a limit with value one at the origin
+on the entire space, or on a half-space with Neumann data,
+by local elliptic estimates including boundary flattening.
+Reflect evenly in the latter case. The limit cannot have
+$a=0$ by the proof of Proposition~\ref{prop:bound}.
+In particular $hM_h$ stays bounded.
+
+\step{2}{An outermost point}
+Suppose $hM_h\to0$ along a subsequence. Define
+\[
+ D=\max\{\dist(x,\Sigma):w(x)\ge B_h(x)\}.
+\]
+This set contains $x_h$, and $D\to0$ by \eqref{eq:Bplus}.
+Since $a>0$, $M_h\le C(1+D/h)$, so $D/h\to\infty$.
+At a point $x_*$ realizing $D$ we have $w=B_h$ since the
+distance increases in the outward normal direction there.
+
+Use coordinates $x=x_*+DX$, $X=(X',t)$, with last direction
+$e$ pointing away from the nearest point on $\Sigma$.
+Thus $t$ increases toward the exterior of the distance tube,
+on either side of $\Sigma$. Put
+$W=(h/D)w$, $A=(h/D)B_h$ in these coordinates, and
+$\epsilon=(h/D)^{3/2}$. On $|X'|\le2,\ |t|\le1/2$,
+\begin{equation}\label{eq:capscale}
+ -\epsilon^2\Delta W+2AW=W^2,\qquad 0<W\le C,\qquad
+                   A\longrightarrow\kappa_*(1+t)\quad\text{in } C^1 ,
+\end{equation}
+where $\kappa_*$ is a limiting slope at the nearest points.
+Indeed $\dist(x,\Sigma)/D=1+t+O(D)$ in $C^1$, so the limit
+holds for $|q|/D$. The profile correction in \eqref{eq:Bapp}
+and its scaled derivatives decay exponentially here. For the
+error $E=O(h)$ in that construction, interior estimates on
+balls of radius $h/\sqrt{1+D/h}$ give
+$h|\nabla E|\le Ch\sqrt{1+D/h}=o(1)$ using \eqref{eq:residualB}.
+This proves \eqref{eq:capscale}.
+
+On compact subsets of the open box with $t>0$ we have
+$W\le A$ eventually, by the definition of $D$. Hence $W$
+tends to zero there together with its first derivatives.
+In fact $2A-W$ is bounded below by a positive constant.
+Comparison on small cubes with sums of exponentials decreasing
+from the faces on scale $\epsilon$ gives exponential smallness,
+then interior estimates give the derivative bound.
+
+\step{3}{Reflection}
+For a small fixed $\alpha>0$ set
+\[
+ \rho=(1+2\alpha t+\alpha^2|X|^2)^{-1},\qquad
+ F(X)=\rho(X+\alpha e|X|^2),\qquad v=W\circ F .
+\]
+An inversion, translation by $\alpha e$ and a second inversion
+give $F$. The map is conformal with length factor $\rho$, so
+\[
+ -\epsilon^2\Delta v+a_1v=b_1 v^2,\qquad
+ a_1=2\rho^2(A\circ F),\qquad b_1=\rho^2.
+\]
+On $|X'|\le1,\ -3\alpha\le t\le\alpha$ we have
+$a_1,\dd_t a_1\ge c_1>0$ and $\dd_t b_1<0$, by
+\eqref{eq:capscale} and smallness of $\alpha$. Since
+$F_2=t+\alpha|X'|^2+O(\alpha^2)$ there, $v$ tends to zero
+in $C^1$ on a fixed neighborhood of the top and lateral
+sides of the smaller box $|X'|\le1,\ -\alpha/4\le t\le\alpha$.
+
+For $-\alpha/4\le\lambda<\alpha$ and $\lambda<t\le\alpha$
+denote reflection to $2\lambda-t$ by a superscript $\lambda$.
+Write $d=t-\lambda$ and $Z=v^\lambda-v+\eta d$ with a small
+fixed $\eta>0$. Direct subtraction gives
+\begin{align*}
+ &\big(-\epsilon^2\Delta+a_1^\lambda
+                  -b_1^\lambda(v^\lambda+v-\eta d)\big) Z\\
+ &\qquad=(a_1-a_1^\lambda)v+(b_1^\lambda-b_1)v^2
+            +\eta d(a_1^\lambda-2b_1^\lambda v+\eta d b_1^\lambda)>0 .
+\end{align*}
+Indeed $a_1-a_1^\lambda\ge2c_1d$ and we take
+$\eta\sup b_1<c_1$. On the top and sides $Z/d\ge\eta/2$
+for all late members, uniformly in $\lambda$. For small $d$
+use the derivative bound there, and for $d$ bounded below
+use smallness of $v$ and $v^\lambda\ge0$. The same positivity
+holds throughout the cap for $\lambda$ close to the top.
+As $\lambda$ decreases, a first zero of the continuously
+extended quotient $Z/d$ is impossible. At an interior zero
+of $Z$ the strict equation contradicts minimality, and at
+$t=\lambda$ the boundary point lemma gives $\dd_t Z>0$.
+Letting $t\downarrow\lambda$ gives $\dd_t v\le\eta/2$
+throughout the smaller open box.
+
+\step{4}{The limiting monotone solution}
+The functions $v(\epsilon X)$ have a locally convergent
+subsequence with bounded limit $U$ on $\R^2$ satisfying
+\[
+ -\Delta U+2\kappa_* U=U^2,\qquad U(0)=\kappa_*,
+ \qquad U_t\le0,\qquad U\le\kappa_*\quad(t>0).
+\]
+For the last bound, at fixed $t>0$ the distance divided by
+$D$ at $F(\epsilon X)$ is $1+\epsilon t+O(\epsilon^2)$
+by $F'(0)=\mathrm{Id}$ and the uniform second derivative bound for the
+scaled distance. Thus $W\le A$ there. If $-U_t$ is nonzero,
+it is a strictly positive solution of the linearized equation.
+Division of tests by this solution gives stability, impossible by
+\eqref{eq:cutW} and the cutoff iteration with constant
+potential $2\kappa_*$. Otherwise $U\le\kappa_*$ everywhere
+with equality at zero, contradicting its equation at a
+maximum. This excludes $hM_h\to0$.
+
+\step{5}{Consequences at fixed distance}
+We have $0<c_2\le hM_h\le C$. At any maximizing sequence
+the constant $a$ in the first rescaling is positive, so the
+points stay away from $\Sigma$ and $u-p\le-hM_h/2$ there.
+The limit has positive cubic mass on a ball and has a compactly
+supported negative test by the same stability argument.
+For a half-space one can use a radial cutoff about the
+reflected boundary point times the evenly extended solution,
+then restrict to the half-space. The cutoff iteration gives
+a negative test of this form. Transplanting to the original
+scale $h/\sqrt{M_h}\asymp h^{3/2}$ gives the cubic lower
+bound and a Rayleigh quotient for $P_h(w)$ at most
+$-c_3 M_h$. These bounds are uniform by the subsequence
+argument. This proves \eqref{eq:far}. Since $u^+=m+O(h)$, a sufficiently
+small fixed sup neighborhood excludes \eqref{eq:far}. The same
+exclusion follows from either of the other two criteria.
+Lemma~\ref{lem:box} gives \eqref{eq:class}.
+\end{proof}

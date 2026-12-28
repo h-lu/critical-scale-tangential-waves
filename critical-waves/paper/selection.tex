@@ -1,0 +1,192 @@
+\section{Limiting stress and index on an arbitrary closed curve}
+\label{sec:selection}
+We now drop the proximity assumption \eqref{eq:sectube}
+and assume only a uniform bound on $w$. The classification on the plane determines the possible
+local limits. An exact derivative along the curve restricts
+where each type can occur and gives a criterion for the
+approximation in Proposition~\ref{prop:capture}.
+
+For the scalar one-dimensional Schr\"odinger equation on a
+bounded interval, Felmer, Mart\'inez and Tanaka
+\cite[Definition~2.1 and Theorems~2.1--2.2]{FMT} describe
+limiting actions constant off the homoclinic action curve.
+They also realize prescribed action profiles for that Neumann
+problem. Here the frozen equation has an unbounded normal
+direction. We derive the necessary law for all bounded sequences
+and a simultaneous asymptotic count of the full Neumann spectrum.
+
+Extend $j=j(H)$ of \eqref{eq:globalflux} continuously to
+$[0,H_*]$ by $j(0)=j_{\max}$, $j(H_*)=0$, and put
+$k(j_{\max})=0$. Recall $J(y)=j_{\max}\kappa(y)^{4/3}$ from Proposition~\ref{prop:Dend}.
+By a local limit at $y$ we mean a limit centered
+at any $y_h\to y$ on $\Sigma$, using length $h\kappa(y_h)^{-1/3}$
+in both directions and dividing $w$ by $\kappa(y_h)^{2/3}$.
+We use locally smooth convergence, extracting subsequences.
+
+\begin{theorem}\label{thm:selection}
+Let $h\to0$ and $\|w\|_\infty\le B$ for solutions of
+\eqref{eq:trueW}. After extraction there is a $C^1$ function
+$H\colon\Sigma\to[0,H_*]$ such that every local limit at $y$
+has stress $H(y)$. For $0<H(y)<H_*$ the limits are translates
+of $W^{H(y)}$. At $H(y)=H_*$ the limit is $w_0$, and at zero the
+only possibilities are zero and translates of $Q$.
+
+Put
+\begin{equation}\label{eq:select}
+        \mathcal I(y)=\kappa(y)^{4/3}j(H(y)),\qquad
+        \mathcal K(y)=\kappa(y)^{1/3}k(j(H(y))).
+\end{equation}
+On each component of $\{H>0\}$, $\mathcal I$ is constant, say
+$I$. That component is a component of $\{J>I\}$. Everywhere else
+$\mathcal I=J$. In particular if $\mathcal I<I_{\max}$ at even
+one point, $\mathcal I$ is constant on the entire curve and
+Proposition~\ref{prop:capture} applies for all sufficiently
+late members, taking $\mathcal I<I_1<I_0<I_{\max}$.
+
+For the full Neumann problem, along the same subsequence,
+\begin{equation}\label{eq:indlaw}
+           h\,\ind P_h(w)\ \longrightarrow\
+                    \frac1\pi\int_\Sigma \mathcal K(y)\dif y ,
+       \qquad h\,\nul P_h(w)\ \longrightarrow\ 0 .
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+We differentiate a section integral, average over intervals
+of arclength $Th$ and then let $T$ grow. We use the same
+intervals for spectral bracketing.
+
+\step{1}{Stress on a section}
+With $\rho=1$ use $A,B$ from \eqref{eq:extension} and
+$u_1$ from \eqref{eq:section}, writing $v=\dd_\tau u_1$ and
+\[
+        L_1=\tfrac12|\dd_s u_1|^2+B u_1^2-\tfrac13 u_1^3,
+  \qquad S_h(y)=\int_\R (A L_1-\tfrac12 A^{-1}v^2)\dif s .
+\]
+Here $B$ in $L_1$ denotes the potential in \eqref{eq:extension}.
+Differentiating at $\tau=y/h$ and using the equation gives
+\begin{equation}\label{eq:slowstress}
+ S_h'(y)=\int_\R\left(A_y L_1+A B_y u_1^2+
+                    \tfrac12(A^{-1})_y v^2\right)\dif s+\fl .
+\end{equation}
+Indeed the terms with derivatives of $u_1$ in $A L_1$ give
+$v\dd_\tau(A^{-1}v)$ after integration by parts and use of
+the equation, up to the cutoff error. The error stays flat
+after division by $h$ by Lemma~\ref{lem:box}.
+All the integrals are uniformly bounded by \eqref{eq:Bjet}
+and the exponential tails. We may assume $S_h$ converges
+uniformly to a Lipschitz function $S$. At every sequence
+$y_h\to y$ a local limit exists after extraction by
+Lemma~\ref{lem:box}. Passing to the limit in $S_h$ shows that
+its stress is $H(y)=S(y)/\kappa(y)^{5/3}$, giving the stated
+alternatives by Theorem~\ref{thm:planar}.
+
+\step{2}{Averaging}
+At $0<H<H_*$ let $W_0$ be the wave in \eqref{eq:scaledF}
+at slope $\kappa$ and flux $I=\kappa^{4/3} j(H)$.
+Its averaged energy is
+\[
+   \int_\R\av_\alpha
+   \left(\tfrac12 W_{0,s}^2+\tfrac12 K_0^2 W_{0,\alpha}^2+
+                     B_0 W_0^2-\tfrac13 W_0^3\right)\dif s
+                              =\kappa^{5/3}H+K_0 I .
+\]
+Differentiating in $y$ at fixed $I$, the profile derivative
+pairs to zero by the equation. The frequency term is
+$I\dd_y K_0$ by \eqref{eq:scaledF}. Hence
+\begin{equation}\label{eq:stressavg}
+ \int_\R\av_\alpha (\dd_y B_0) W_0^2\dif s
+   =\kappa'\kappa^{2/3}
+       \left(\tfrac53 H+\tfrac43 j(H)k(j(H))\right)
+                     =:G(y,H)
+\end{equation}
+by $\dif H/\dif j=-k$. Here $\dd_y B_0$ is at fixed $s$.
+The formula holds for the line state by continuity.
+
+We claim that $S'=G(y,H(y))$. For fixed $T>0$ replace $S_h'$
+by its average from $y$ to $y+Th$, which has the same weak limit
+against smooth tests. At each $y$ every limit of these averages
+is the average of the frozen integrand in \eqref{eq:slowstress}
+over $0\le\tau\le T$ for one of the stated local limits,
+now in the $h$ units of \eqref{eq:scaledF}. Only the term with
+$\dd_y B_0$ survives. For fixed $y$ with $H>0$ the discrepancy
+from \eqref{eq:stressavg} tends to zero as $T\to\infty$,
+uniformly over the initial phase. At $H=0$ this holds uniformly
+over the position of a pulse by its integrability, and for
+zero identically. The averages have a common bound independent
+of $y,T$. Taking the limit superior of the absolute errors first
+in $h$, then using dominated convergence in $y$ as $T\to\infty$,
+proves the claim. In particular $S,H$ are $C^1$ since $G$ is
+continuous up to both endpoints.
+
+On $\{H>0\}$ this derivative identity gives
+$\mathcal I'=0$ by \eqref{eq:jH}, including at $H_*$ by
+one-sided differentiation. At any boundary point of such a
+component, $J=\mathcal I=I$. This proves the assertion about
+components and the criterion for global constancy. In the latter
+case every local limit belongs to the disk with flux at most
+$I_1$. Uniform convergence to that disk in the sense of
+\eqref{eq:sectube} follows by contradiction at an offending
+section using the exponential tails, proving applicability of
+Proposition~\ref{prop:capture}.
+
+\step{3}{The index}
+Partition the curve into equal arcs of length $hT_h$ with
+$T_h\to T$, $T\ge1$ fixed. Cut the domain into the corresponding
+pieces of a fixed tube and the exterior, first with Dirichlet
+and then with Neumann conditions at all cuts. The exterior has
+strictly positive potential. Let $d_h(y),n_h(y)$ be the counts
+on the piece over the arc containing $y$, respectively strictly
+negative with Dirichlet cuts and nonpositive with Neumann cuts.
+Bracketing gives
+\[
+ T_h^{-1}\int_\Sigma d_h\le h\,\ind P_h(w)
+ \le h(\ind+\nul)P_h(w)\le T_h^{-1}\int_\Sigma n_h .
+\]
+Both counts are at most $C(1+T)$ by comparison with a constant
+lower bound for the ellipticity and potential on a fixed scaled
+strip, using Neumann cuts to discard the positive outer strips.
+At fixed $y$, further subsequences give a frozen section on
+a strip of length $T$ in $h$ units. Strictly negative Dirichlet
+levels there give a lower bound on $\liminf d_h$ along the
+convergent subsequence, and the nonpositive Neumann count gives
+an upper bound on $\limsup n_h$. Indeed compactly supported
+normal approximations give the first assertion by min--max.
+For the second, the growing lower bound on the potential gives
+tightness and local form bounds for normalized eigenvectors.
+Rellich compactness on rectangles after identification of the
+lengths gives orthonormal limits satisfying the limiting equations
+with the Neumann cuts. These arguments apply also to subsequences
+realizing the extreme counts.
+
+For a frozen periodic wave of period $l=2\pi/\mathcal K(y)$
+in these units, both counts are
+$2T/l+O_y(1)$ uniformly in the initial phase. To see this take
+a subinterval of $m$ full periods from crest to crest leaving
+end pieces of length at most $l$. On this subinterval even and
+odd reflection give the Neumann and Dirichlet spaces in the
+problem on $2m$ periods. Each pair of opposite twists other
+than zero and $1/2$ contributes two negative levels in each
+space, since reflection interchanges them and
+Proposition~\ref{thm:alltwists} gives two in each twist.
+The two remaining twists contribute a bounded number even
+including zero levels. The end pieces cost $O_y(1)$ by the
+strip estimate and bracketing. For $w_0$ separation of
+variables gives $T\mathcal K(y)/\pi+O(1)$ by \eqref{eq:gap}.
+For zero or a translated pulse the nonpositive count is $O(1)$,
+by Neumann cuts outside a fixed rectangle about the pulse, where
+the potential is positive. The estimate is uniform even if a cut
+intersects the rectangle, by comparison with the Neumann
+Laplacian on rectangles of bounded side lengths.
+
+Thus the pointwise upper and lower bounds divided by $T$ both
+tend to $\mathcal K(y)/\pi$ as $T\to\infty$. The uniform bound
+on the divided counts allows the same two limit passages as
+in the averaging argument, proving \eqref{eq:indlaw}.
+\end{proof}
+
+In particular, if $H$ reaches $H_*$ anywhere it is identically
+$H_*$, since the corresponding flux is zero. If a sequence has
+index $o(1/h)$, only zero and pulse limits are possible.
+The component condition is necessary. It gives no existence
+assertion for a prescribed collection of arcs.

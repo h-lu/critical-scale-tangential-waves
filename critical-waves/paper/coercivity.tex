@@ -1,0 +1,267 @@
+\section{The normal quadratic form at a crest}\label{sec:coercive}
+To continue the local branch we vary the period and prescribe
+a conserved integral. Its first variation at a crest is the pairing
+with $W_{zz}$ there. We prove that the normal quadratic form is
+strictly positive on the kernel of this pairing.
+
+\begin{definition}\label{def:onecrest}
+A \emph{wave} is a bounded positive solution $W$ of \eqref{eq:W}
+on $\R^2$, even in $z$, of period $L$ in $z$, with $W_z<0$ for
+$0<z<L/2$. A \emph{pulse} is a bounded positive solution on $\R^2$
+with $\int(|\nabla W|^2+2V_+W^2)<\infty$.
+Centering a pulse means translating its maximum to $z=0$.
+\end{definition}
+
+Until we prove Theorem~\ref{thm:planar} we assume the
+tangential symmetry and monotonicity in the definition of a wave.
+They imply that $L$ is its least period.
+A pulse tends uniformly to zero at infinity. Indeed
+Lemma~\ref{lem:reduce} controls the normal tails and a sequence
+of nonvanishing values on a bounded normal strip would contradict
+integrability by interior estimates. Comparison with a small-rate
+radial exponential gives exponential decay, also of each derivative
+by local estimates. Moving planes in $z$ gives evenness and strict
+decrease for $z>0$ after a translation. Conversely a positive solution vanishing
+at infinity has finite energy by the same comparison and local
+estimates. For the symmetry argument we reflect across
+$z=t$, comparing the reflection with $W$ on $z>t$.
+At a negative minimum of the difference, $2W\ge v_0$, so the
+minimum must lie in a fixed compact set. This starts the comparison
+at large $t$ and confines all failures to that set. A last plane
+exists by decay on the left. Unless equality holds there, strict
+comparison and the boundary point lemma allow further motion as in
+Lemma~\ref{lem:reduce}. Strict decrease follows from the boundary
+point lemma at all earlier positions.
+
+We use the strategy of Wei and Yang
+\cite[\S\S4--6]{WY} for the planar cubic equation with constant
+linear coefficient. Here the quadratic nonlinearity and the
+growing potential change the estimate at the crest. We use a
+modified dilation of its trace, and bound the two required
+derivatives by moment inequalities. The proof includes a finite
+calculation with rational numbers in Appendix~\ref{app:signs}.
+
+\subsection{Monotonicity of the normal derivatives}
+In this section, Section~\ref{sec:classify} and
+Appendices~\ref{app:signs} and~\ref{app:sections}, rescale both
+coordinates by $\sqrt{v_0}$ and divide the wave or pulse and
+$2V_+$ by $v_0$. Denote the resulting functions by $w,V$.
+With the new coordinates still denoted by $s,z$,
+\begin{equation}\label{eq:rescalecrest}
+ -\Delta w+Vw=w^2,\qquad V(0)=1,\qquad
+ V''=V^2/2-2s^2/v_0^3 .
+\end{equation}
+In particular $V''>0$, $0<sV'\le V$ for $s>0$, since $V$ is
+strictly above its asymptote and $V'$ increases to the slope of
+that asymptote. Write $0<z<l$ for the interval of decrease,
+where $l=\infty$ for a pulse. Set
+\begin{equation}\label{eq:crestnotation}
+ \Gamma=-s^{-1}\dd_s,\qquad
+ f=w(\cdot,0),\quad k=-w_{zz}(\cdot,0),\quad g=\Gamma f,\quad
+ A_f=-\dd_s^2+V-2f .
+\end{equation}
+Here $g$ and $k$ are local notation, with $k>0$ by the
+boundary point lemma applied to $-w_z$ at the crest. We take
+Neumann data at $s=0$ for $A_f$. All $\Gamma$ derivatives at
+zero are defined by smooth even extension. We call a function
+completely monotone in $s^2/2$ if $\Gamma^j$ of it is nonnegative
+for every $j\ge0$.
+
+The following properties replace the derivative comparisons for
+the constant potential in \cite[Lemmas~4.2--4.4]{WY}.
+\begin{lemma}\label{lem:cm}
+The functions $-\Gamma V,f,k,g-k$ are completely monotone in
+$s^2/2$. The ratios $k/f$ and $q_c=-A_fk/k$ are nonincreasing
+on the half-line.
+\end{lemma}
+
+\begin{proof}
+We first lift the differentiated equations to higher radial
+dimensions, then compare pairs of sections.
+
+\step{1}{Radial equations}
+Write $\Delta_d=\dd_s^2+(d-1)s^{-1}\dd_s$ and
+$P_d=-\Delta_d-\dd_z^2+V-2w$. Since
+$\Gamma\Delta_d=\Delta_{d+2}\Gamma$, the equation for
+$U_1=-\Gamma V$ is $(-\Delta_3+V)U_1=4/v_0^3$.
+For $m\ge2$ the right side for $-\Gamma^m V$ in dimension
+$2m+1$ is
+$\frac12\sum_{j=1}^{m-1}\binom mj(\Gamma^j V)(\Gamma^{m-j}V)$.
+The derivatives tend to zero by the line asymptotics. The maximum
+principle on each lifted space therefore gives strict positivity.
+
+Put $G=\Gamma w$. We have $G\ge0$ and $P_3G=U_1w>0$.
+Thus $G>0$, including at the axis, by the strong minimum
+principle. Division by $G$ in the form of $P_3$ gives
+\[
+ \int (|\nabla u|^2+(V-2w)u^2)s^2\dif s\dif z
+ \ \ge\ \int (U_1w/G)u^2s^2\dif s\dif z .
+\]
+The condition in $z$ can be Neumann or Dirichlet since $G_z=0$
+at finite ends. The same strict positivity holds with $s^{d-1}$
+for $d\ge3$. Indeed substituting $s^{(d-3)/2}u$ on the left
+gives the $d$-dimensional form minus
+$\tfrac14(d-3)(d-1)\int u^2s^{d-3}\dif s\dif z$.
+These inequalities extend from compactly supported tests by cutoff
+and approximation.
+
+For $m\ge2$,
+\[
+ P_{2m+1}\Gamma^m w
+ =\sum_{j=1}^{m-1}\binom mj(\Gamma^j w)(\Gamma^{m-j}w)
+   -\sum_{j=1}^m\binom mj(\Gamma^j V)(\Gamma^{m-j}w).
+\]
+Induction and testing with the negative part give
+$\Gamma^m w>0$ by the strong minimum principle.
+
+\step{2}{The tangential derivative}
+Write $v=-w_z$ and $Z=zG-v$. Then
+\[
+             P_1v=0,\qquad P_3 Z=zU_1 w .
+\]
+Indeed $G_z=-\Gamma v$. We have $v>0$ in the strip and $Z\ge0$
+at finite ends. The same tests give $Z>0$ inside. Applying
+$\Gamma^m$ to these two equations gives positive right sides
+for $m\ge1$ by the product rule and the signs already proved.
+At the ends $\Gamma^m v=0$, $\Gamma^m Z=z\Gamma^m G\ge0$.
+All tests are justified by decay, including the factor $z$ for
+a pulse. Hence both derivatives are positive inside, and the
+boundary point lemma at $z=0$ gives
+$\Gamma^m k,\Gamma^m(g-k)>0$ for $m\ge0$.
+
+\step{3}{Comparison of two sections}
+For $u=w$ or $v$ we have $(-\Delta+C)u=0$ with $C=V-w$ or
+$V-2w$. In both cases $C_{sz}<0$ in the open quadrant of the
+strip, since $w_{sz}=s\Gamma v>0$. On
+$0<s_1<s_2$, $0<z_1<z_2<l$, put $u_{ij}=u(s_i,z_j)$ and
+$D=u_{11}u_{22}-u_{12}u_{21}$. Then
+\[
+ (-\Delta_{\R^4}+C_{11}+C_{22})D
+   =(C_{12}+C_{21}-C_{11}-C_{22})u_{12}u_{21}>0 .
+\]
+The sign follows by integrating $-C_{sz}$ over
+$[s_1,s_2]\times[z_1,z_2]$. The negative part of $D$ extends by zero through the two equality
+faces. On the other faces $D$ has the respective Neumann or
+Dirichlet conditions of $u$. The form of the displayed operator
+on the product strip is nonnegative by division by $u$ in each
+factor, first on tests away from any Dirichlet face and then
+by density. Testing gives $D\ge0$. Thus $(\log u)_{sz}\ge0$.
+At $z=0$ the expansions are
+\[
+ w=f\big(1-z^2 k/(2f)+O(z^4)\big),\qquad
+ v=zk\big(1-z^2 q_c/6+O(z^4)\big).
+\]
+They hold locally with derivatives by the equations. The two
+ratio assertions follow.
+\end{proof}
+
+\subsection{A constraint from the second tangential derivative}
+Write $\psi>0$ for the first Neumann eigenfunction of $A_f$
+and $\lambda_1<\lambda_2$ for its first two levels. Here
+$A_f f=-f^2-k$, so $\lambda_1<0$.
+The Wronskian $\psi k'-\psi'k$ vanishes at zero and infinity
+and its derivative is $(q_c+\lambda_1)\psi k$.
+By Lemma~\ref{lem:cm}, $k/\psi$ is nondecreasing and is strictly
+increasing unless constant. In particular,
+\begin{equation}\label{eq:b0}
+       \frac{\Gamma k(0)}{k(0)}\le 2f(0)-1+\lambda_1 .
+\end{equation}
+
+For the power three at constant potential, a dilation test at
+the radial solution appears in \cite[Proposition~5.5]{WY}.
+The constant term in the following test contributes
+$(V-2f)/4$ to $-A_f T$. This term is useful where $f$ is small.
+\begin{lemma}\label{lem:sign}
+For the crest of every wave or pulse in \eqref{eq:rescalecrest},
+\[
+ T=\tfrac34 f+sf'-\tfrac14
+ \quad\text{satisfies}\quad
+ \left(\frac{T}{k}\right)'<0,\qquad
+ \left(\frac{-A_f T}{k}\right)'>0
+                 \quad(s>0).
+\]
+\end{lemma}
+
+We give the pointwise proof of Lemma~\ref{lem:sign} in
+Appendix~\ref{app:signs}. We use it here to exclude an additional
+nonpositive direction, adapting the Sturm comparison in
+\cite[Lemma~5.2]{WY} to confinement.
+\begin{proposition}\label{prop:coercive}
+For some $c_f>0$ and every $\eta$ in the form domain on $s>0$,
+\begin{equation}\label{eq:coercive}
+ \int_0^\infty k\eta\dif s=0
+ \quad\Longrightarrow\quad
+ \int_0^\infty (|\eta'|^2+(V-2f)|\eta|^2)\dif s
+                          \ge c_f\|\eta\|_2^2 .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+We show first that a constrained minimizer has one sign change,
+then test its equation with $T$.
+
+\step{1}{The minimizer}
+Let the minimum on the constrained unit sphere be $\lambda$.
+It is attained by a real function since the resolvent is compact.
+We have $\lambda>\lambda_1$. If $k$ is proportional to $\psi$,
+a second eigenfunction $\eta$ can be chosen negative before its
+unique zero and positive afterwards. Then $(A_f-\lambda)\eta=0$.
+
+Otherwise $k/\psi$ is strictly increasing. The second eigenfunction
+has nonzero pairing with $k$, by subtracting from $k/\psi$ its
+value at the node and using orthogonality to $\psi$. A combination
+with $\psi$ gives $\lambda<\lambda_2$. The multiplier of the linear
+constraint is therefore nonzero and we can normalize the minimizer
+by $(A_f-\lambda)\eta=k$. We show that $\eta$ has the same change
+of sign as in the proportional case.
+
+Put $\beta=\psi\eta'-\psi'\eta$. Then $\beta(0)=0$ and
+\[
+ -(\beta'/\psi^2)'-(\lambda-\lambda_1)\beta/\psi^2
+                    =(k/\psi)'\ge0 .
+\]
+For $\zeta$ smooth of compact support in $(0,\infty)$, choose
+$\Phi'=\zeta/\psi^2$ and $\int\psi^2\Phi=0$. The variational
+bound for $\psi\Phi$ gives
+$(\lambda_2-\lambda_1)\int\psi^2\Phi^2\le\int\psi^2|\Phi'|^2$.
+Thus $\int\zeta^2/\psi^2=-\int\zeta'\Phi$ and Cauchy--Schwarz give
+\[
+          (\lambda_2-\lambda_1)\int\zeta^2/\psi^2
+                      \le\int|\zeta'|^2/\psi^2 .
+\]
+This holds also for $\beta^-=\max(-\beta,0)$ by cutoff and
+density. Indeed $\beta'/\psi=-(\lambda-\lambda_1)\eta-k$ and
+$\beta/\psi\in L^2$, since $|\psi'/\psi|\le C\sqrt{1+s}$ by
+Harnack and interior estimates on scale $(1+s)^{-1/2}$.
+Testing the differential inequality by the negative part with
+cutoffs now gives
+$(\lambda_2-\lambda)\int(\beta^-)^2/\psi^2\le0$.
+Consequently $\eta/\psi$ is nondecreasing. Orthogonality to $k$
+gives the claimed change of sign. An interval of zeros is
+impossible since $(A_f-\lambda)\eta=k>0$.
+
+\step{2}{The dilation test}
+Since $fk'\le k f'$, integration by parts gives
+$-\int k f=\int s(f k'+k f')\le2\int sk f'$. Also
+\[
+ \frac{\int kf}{\int k}\ge\frac{\int f^2}{\int f}\ge1.
+\]
+The first inequality is the nonnegative covariance of $k/f$ and
+$f$ for the measure $f\dif s$, and the second follows from
+$\int f^2=\int(Vf+k)$. Thus $\int kT\ge\frac14\int k(f-1)\ge0$.
+If $\lambda\le0$, then $-(A_f-\lambda)T/k$ is strictly increasing
+by Lemma~\ref{lem:sign}. Subtracting its value at a zero of $\eta$
+and integrating against $k\eta$ gives
+\[
+ 0<\int\eta\,[-(A_f-\lambda)T]
+           =-\int T(A_f-\lambda)\eta\le0 .
+\]
+Although $T$ tends to a constant, integration by parts is valid
+by exponential decay of $\eta,\eta'$ from their equation.
+This contradiction proves \eqref{eq:coercive}.
+\end{proof}
+
+The sign of the form and the orthogonality condition are invariant
+under undoing the dilation in \eqref{eq:rescalecrest}. In the
+original units the normal potential is $2V_+-2W(\cdot,0)$ and
+the constraint is orthogonality to $-W_{zz}(\cdot,0)$.

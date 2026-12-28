@@ -1,0 +1,146 @@
+\subsection{The direction of bifurcation}
+The first eigenvalue in \eqref{eq:gap} becomes neutral when the
+lowest nonconstant tangential frequency is $k_*$. This is the
+bifurcation mechanism of Dancer \cite[Theorem~1 and Remark~1]{Dancer}
+for a constant linear potential. Here the cubic coefficient of
+the reduced equation has a useful explicit lower bound.
+
+Let $\phi>0$ be the $L^2(\R)$-normalized first eigenfunction of $A_-$.
+For $t\ge0$, $t\ne1$ put
+\begin{equation}\label{eq:J}
+ q_0=\int_\R\phi^3,\qquad
+ J(t)=\ip{(A_-+t a_*)^{-1}\phi^2}{\phi^2},
+ \qquad g=-J(0)-\tfrac12 J(4).
+\end{equation}
+The estimate of \cite[Lemma~10.2]{slow} gives
+\begin{equation}\label{eq:g}
+ g\ge\frac{29q_0^2}{48a_*}>0 .
+\end{equation}
+We give the proof to fix the normalization.
+
+\begin{proof}[Proof of \eqref{eq:g}]
+Write $b=-V_-(0)/2$ and let $s(v)$ be the inverse of $V_-$ on
+$s>0$. Since $V_-''=V_-^2-s^2$,
+\[
+ \tfrac12 V_-'(s(v))^2=\int_{-2b}^v (x^2-s(x)^2)\dif x .
+\]
+At $v=b$ the average of $x^2$ is $b^2$, so the average of $s(x)^2$
+is strictly smaller than $b^2$ there and on every shorter initial
+interval. The increasing solution
+$Y=b-3b\operatorname{sech}^2(\sqrt{b/2}\,s)$ of $Y''=Y^2-b^2$
+starts at the same value with zero derivative. Integrating the
+reciprocal speeds up to each common height gives $V_->Y$ on $s>0$.
+In units of $b/2$ the comparison operator is
+$-\dd_x^2+4-12\operatorname{sech}^2x$. Its first two even levels
+are $-5,3$, as seen by applying it to
+$\operatorname{sech}^3x$ and
+$\operatorname{sech}x(5\tanh^2x-1)$ and counting their zeros.
+Min--max gives
+\begin{equation}\label{eq:egap}
+ a_*<5b/2,\qquad
+ A_-\big|_{\{\phi\}^\perp\cap L^2_{\rm even}}\ge3b/2>3a_*/5 .
+\end{equation}
+
+The logarithmic derivative $v=\phi'/\phi$ satisfies
+$v'=2V_-+a_*-v^2$, with $v'(0)<0$. At any zero of $v'$ on
+$s>0$, $v''=2V_-'>0$. Thereafter $v$ would increase, eventually
+becoming positive since $V_-\to\infty$, contrary to decay.
+Thus $\log\phi$ is concave. Set $f_i(x)=\phi(x/i)^i$ and
+$I_i=\int f_i$ for $i=2,3,4$. Then
+$f_3((x+y)/2)\ge\sqrt{f_2(x)f_4(y)}$.
+The increasing transport $y=T(x)$ between the probability densities
+$f_2/I_2$ and $f_4/I_4$ has
+$f_4(T)T'=I_4 f_2/I_2$. Integration using
+$(1+T')/2\ge\sqrt{T'}$ yields $I_3^2\ge I_2 I_4$.
+Hence $\|\phi^2\|_2^2\le9q_0^2/8$ and
+$\|\phi^2-q_0\phi\|_2^2\le q_0^2/8$.
+By \eqref{eq:egap} and $A_-+4a_*\ge3a_*$,
+\[
+ \frac{a_*}{q_0^2}\big(2J(0)+J(4)\big)
+ \le -2+\frac{2}{8}\frac53+\frac{9}{8}\frac13=-\frac{29}{24}.
+ \qedhere
+\]
+\end{proof}
+
+\subsection{The local branch}
+Write $\alpha=kz$ and take the mean in $\alpha$ in inner products
+on $\R\times\T$. In these coordinates a positive solution of
+\eqref{eq:W} solves
+\begin{equation}\label{eq:F}
+ -F_{ss}-k^2 F_{\alpha\alpha}+2V_+F-F^2=0 .
+\end{equation}
+The negative eigenvalue in \eqref{eq:gap} gives a simple kernel
+at $k_*$ in the even subspace in $\alpha$.
+
+\begin{proposition}\label{prop:wave}
+For $k<k_*$ sufficiently close to $k_*$ there is a positive
+solution $F_k$ of \eqref{eq:F}, even in $\alpha$ and strictly
+decreasing for $0<\alpha<\pi$.
+Write $j(k)$ for its flux in \eqref{eq:fluxintro}. With $a>0$
+the coefficient
+of $\phi\cos\alpha$ in $F_k-w_0$,
+\begin{equation}\label{eq:small}
+ \begin{split}
+ F_k&=w_0+a\phi\cos\alpha
+       +\frac{a^2}{2}\big(Z_0+Z_4\cos(2\alpha)\big)+O(a^3),\\
+ Z_t&=(A_-+ta_*)^{-1}\phi^2,\qquad
+ k^2=a_*-g a^2+O(a^4).
+ \end{split}
+\end{equation}
+In a neighborhood of $(w_0,k_*)$ these solutions and their
+half-period translates exhaust the nonconstant solutions even in
+$\alpha$. The periodic linearization $P=-\dd_s^2-k^2\dd_\alpha^2+2V_+-2F_k$
+has index one and kernel $\R\pa F_k$. The flux \eqref{eq:fluxintro}
+has $j(k_*)=0$ by continuation and $j'(k_*-)=-a_*/g$.
+\end{proposition}
+
+\begin{proof}
+We work on $\R\times\T$ in the space
+$H^2\cap\{v:sv\in L^2\}$ with the sum norm.
+This is the operator domain of $-\dd_s^2-k^2\dd_\alpha^2+2V_+$
+with a norm equivalent to the graph norm.
+Indeed, squaring the operator and integrating by parts bounds the mixed
+term from below by $-C\|v\|_2^2$ since $V_+''$ is bounded.
+Cutoff and local regularity give the estimate on the full domain.
+The embedding $H^2\hookrightarrow L^\infty$ implies analyticity
+of the quadratic map into $L^2$. For
+$F=w_0+a\phi\cos\alpha+v$, solve the equation perpendicular
+to $\phi\cos\alpha$ in the even subspace by the implicit function
+theorem. The inverse exists by separation and \eqref{eq:gap}.
+The complement starts in degree two. At $k=k_*$ its leading
+coefficient is the inverse applied to
+$\phi^2(1+\cos(2\alpha))/2$, as in \eqref{eq:small}.
+The coefficient of $\phi\cos\alpha$ in the remaining residual is
+\[
+ a\big(k^2-a_*+g a^2+
+    O(a^4+|k^2-a_*|a^2)\big).
+\]
+Indeed the cubic comes from $-2a\phi\cos\alpha\,v$.
+Translation by $\pi$ changes $a$ to $-a$, so this residual is odd.
+After division by $a$ the equation is regular in $k^2$.
+The two signs of $a$ give the two centerings. We obtain
+\eqref{eq:small} and $j(k)=ka^2/2+O(a^4)$,
+with differentiated expansions by analyticity. The solution is
+positive by \eqref{eq:F} and the positive inverse of the linear
+part at zero.
+
+On the even complement the index stays one. At the nontrivial
+solution the derivative of the scalar residual at fixed $k$ is
+$2g a^2+O(a^4)>0$. Differentiating the complementary equation gives
+the corresponding direction orthogonal to the complement in the
+quadratic form, so the even index is one with zero nullity.
+In the odd subspace the only eigenvalue near zero has eigenfunction
+$\pa F_k$. All others are positive by continuity from $k_*$.
+Odd reflection identifies this eigenvalue with the first Dirichlet
+level on $0<\alpha<\pi$. Its eigenfunction is strictly negative
+there by \eqref{eq:small} and simplicity. Thus the period is least,
+and the two extrema at each fixed $s$ are nondegenerate by the
+boundary point lemma.
+
+On compact parameter intervals all derivatives of $F_k$ decay faster
+than any fixed exponential in $s$. This follows for parameter
+derivatives by differentiating \eqref{eq:F} and comparing on the
+tails with exponential barriers, starting with Lemma~\ref{lem:reduce}.
+Local estimates give the spatial derivatives. The same argument
+applies at $a=0$ in the parameter $a$.
+\end{proof}

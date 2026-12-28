@@ -1,0 +1,269 @@
+\section{The least period and the Morse index}
+\label{sec:period}
+We know all waves at prescribed stress. To prove uniqueness
+at prescribed period, it suffices to construct \emph{one} smooth
+family over frequency from $k_*$ to zero. Its stress must cover
+the whole interval of Theorem~\ref{thm:cellglobal}. Thus we need
+quantitative estimates only near a family of trial functions.
+
+\begin{theorem}\label{thm:monotone}
+The least period is a real analytic diffeomorphism
+\[
+        L:(0,H_*)\longrightarrow (L_*,\infty),\qquad L'<0 .
+\]
+Consequently $k'(j)<0$ for $0\le j<j_{\max}$,
+with a strictly negative upper bound on each compact subinterval.
+\end{theorem}
+
+In \cite[Proposition~6.3]{WY} a continuous selection at prescribed
+period enters the analysis for the cubic equation. For the present
+potential we construct the family by a contraction on whole
+intervals of frequencies. Near the bifurcation we solve also for
+the frequency, with the square of an amplitude as parameter.
+A single compactly supported approximation suffices for all
+large periods. We give the finite arithmetic for the estimates in
+Appendix~\ref{app:period}.
+
+\subsection{Inverse bounds and trial functions}
+Use the original units of \eqref{eq:F}. Take Neumann conditions
+on $s\ge0$, $0\le\alpha\le\pi$, with measure
+$\dif s\dif\alpha/\pi$. We extend evenly in both variables.
+Write
+\[
+ K=-\dd_\alpha^2,\qquad D_\lambda=A_++\lambda K,\qquad
+                   \lambda=k^2 .
+\]
+Use the graph domain of Proposition~\ref{prop:wave}. Since
+$v_0^3>5$ by the bound $d<1/10$ in Appendix~\ref{app:signs},
+\begin{equation}\label{eq:resbounds}
+ \|D_\lambda^{-1}\|_{2\to2},\ \
+ \|\lambda K D_\lambda^{-1}\|_{2\to2}\le1,\qquad
+ \|D_\lambda^{-1}\|_{2\to\infty}\le (1/2+1/k)^{1/2}.
+\end{equation}
+Indeed the half-line inverse on cosine $j$ is dominated by the
+Neumann inverse with constant potential $1+\lambda j^2$, by
+comparison. For $b=\sqrt{1+\lambda j^2}$ the latter kernel
+$(e^{-b|s-x|}+e^{-b(s+x)})/(2b)$ has squared $L^2(\dif x)$ norm
+at most $1/(2b^3)$. Summing with the squared sup norms of the
+normalized cosines gives the bound since
+$\sum_{j\ge1}(1+k^2 j^2)^{-3/2}\le 1/k$.
+
+We need two sets of bounds. In the first, even and odd refer to
+the \emph{indices} of the cosines. All decimals in the bounds are
+rational numbers.
+
+\begin{lemma}\label{lem:trials}
+For $0\le t\le .2$ there are polynomial families $X,Y,\lambda$
+of degree at most six in $t$, with $X,Y$ in the graph domain
+and supported in $0\le s\le9$. The cosine indices of $X$ are
+even and those of $Y$ odd. At $t=0$, $X_0=X(0)$ is independent
+of $\alpha$ and $G=Y(0)$ has only the first harmonic. With
+primes here denoting $t$ derivatives,
+\begin{equation}\label{eq:smalltrials}
+ \begin{gathered}
+ 2.62<\lambda<2.75,\quad \lambda(0)>2.73,\quad
+ |\lambda-\lambda(0)|<.13,\quad -1<\lambda'<-.5,\\
+ \lambda(.193)>2.6249,\qquad \lambda(.195)<2.6239,\\
+ \|X_0\|_2>2,\qquad .99<\|G\|_2<1.01,\qquad
+ \|X-X_0\|_\infty<.13,\\
+ \|X\|_\infty<3.4,\quad\|Y\|_\infty<1.81,\quad
+ \|KX\|_2<.08,\quad\|KY-G\|_2<.02,\\
+ \max\{\|X'\|_\infty,\|Y'\|_\infty,\|KX'\|_2,\|KY'\|_2\}<1 .
+ \end{gathered}
+\end{equation}
+In the maximum of the component $L^2$ norms the pair
+\begin{equation}\label{eq:trialR}
+ R=(D_\lambda X-X^2-tY^2,\ D_\lambda Y-2XY)
+\end{equation}
+satisfies $\|R\|<10^{-6}$ and $\|R'\|<10^{-4}$. The first
+two Neumann levels of $A_+-2X_0$ on the half-line exceed
+$-2.8$ and $3.4$, respectively.
+
+On $[.32,1.62]$ there are 24 successive closed intervals in
+decreasing order of $k$, with disjoint interiors. Each carries
+a trial function $U$ in the graph domain, cubic in $k$, supported
+in $0\le s\le9$. Take $\delta=.1,.2,.4,.6$ on the successive
+groups of $4,4,4,12$ intervals. With $\lambda=k^2$,
+\begin{equation}\label{eq:midtrials}
+ \begin{gathered}
+ \|U\|_\infty<5.5,\qquad \|U\|_2>1/2,\qquad
+        r=\|D_\lambda U-U^2\|_2<\delta^2/400,\\
+             \lambda_2(D_\lambda-2U)>\delta .
+ \end{gathered}
+\end{equation}
+The jumps of the trials at shared endpoints are less than $.001$
+in sup norm. At $k=1.62$ the sup distance to
+$X(.194)+.44Y(.194)$ is less than $.005$. At $k=.32$ the
+trial vanishes at $\alpha=\pi$.
+\end{lemma}
+
+\subsection{The graph from the line state to frequency zero}
+We first solve the two equations in \eqref{eq:trialR} with
+corrections $u,v,\sigma$ to $X,Y,\lambda$. The corrections
+$u,v$ have the same parities as $X,Y$, with $v\perp G$.
+This last condition fixes the amplitude. Use the norm
+\[
+     N=\max\{\|D_\lambda u\|_2,\|D_\lambda v\|_2,|\sigma|\}
+\]
+at the trial value of $\lambda$. We check that the inverse of the
+derivative at the trial has norm at most $20$ into this norm.
+
+Put $P=D_\lambda-2X$ and $e=G/\|G\|_2$. At $t=0$ the second
+residual in \eqref{eq:trialR} gives
+$\|(A_+-2X_0+\lambda(0))e\|_2<10^{-6}/.99$. By the two
+level bounds of Lemma~\ref{lem:trials} the first normal level
+is less than $-2.7$ and $e$ is within $10^{-6}$ of a normalized
+first normal eigenfunction times the normalized first cosine,
+with the appropriate sign. Indeed the other levels after the
+shift exceed $6$. It follows that
+\[
+ \|Pu\|_2\ge2.4\|u\|_2,\qquad
+ \ip{Pv}{v}\ge5.5\|v\|_2^2,\qquad \|Pe\|_2<.4 .
+\]
+For the first estimate the unperturbed absolute gap on index
+zero exceeds $2.7$ and on indices at least two it exceeds
+$4(2.62)-2.8$. The perturbation costs at most $.26$.
+For the second, the squared projection onto the first product
+mode is at most $10^{-12}\|v\|_2^2$, and on its odd-index
+complement the lower bound before perturbation is
+$3.4+2.62$. The last estimate follows directly from
+\eqref{eq:smalltrials} and the residual at zero.
+
+The derivative in the three unknowns is
+\begin{equation}\label{eq:triallin}
+ \mathcal L(u,v,\sigma)
+    =(Pu-2tYv+\sigma KX,\ Pv-2Yu+\sigma KY).
+\end{equation}
+It has Fredholm index zero. Indeed the two diagonal elliptic
+operators have compact resolvent, the lower-order terms are
+compact from the graph domain and the constraint and scalar
+unknown cancel in the index. If both
+output norms are at most one, then
+$U_1=\|u\|_2$, $U_2=\|v\|_2$, $Z=|\sigma|$ satisfy
+\[
+ \begin{aligned}
+ 2.4 U_1&\le1+.73 U_2+.08 Z,\\
+ 5.5 U_2&\le1+3.62 U_1+.02 Z,\\
+ Z&\le1.04(1+3.62 U_1+.4 U_2).
+ \end{aligned}
+\]
+For the last two inequalities pair the second component with
+$v$ and $e$, using $\ip{KY}{e}>.97$. The vector
+$(1,1,5.5)$ strictly reverses all three inequalities.
+If $\max\{U_1,U_2,Z/5.5\}>1$, the inequality at a maximizing
+component fails by comparison with this vector. Therefore
+$U_1,U_2\le1$ and $Z\le5.5$.
+Returning to \eqref{eq:triallin} gives $N\le20$. This proves
+invertibility and the asserted inverse bound.
+
+The remaining terms are
+\[
+       \mathcal B=(-u^2-tv^2+\sigma Ku,\ -2uv+\sigma Kv).
+\]
+By \eqref{eq:resbounds} the symmetric bilinear map defining
+$\mathcal B$ has norm at most $3$, since $(1/2+1/k)^{1/2}<1.1$
+and $\|K D_\lambda^{-1}\|\le 1/2.62$.
+Thus $-\mathcal L^{-1}(R+\mathcal B)$ is a contraction into
+$N\le4\cdot10^{-5}$. The derivative in the unknowns of the
+corrected equations has inverse norm at most $21$. At fixed
+corrections, \eqref{eq:smalltrials} gives
+$\|\mathcal L'(u,v,\sigma)\|\le10N$ and
+$\|\dd_t\mathcal B\|\le3N^2$. Implicit differentiation therefore
+bounds the norm of the derivative of the corrections by
+\[
+            21(10^{-4}+10N+3N^2)<.02 .
+\]
+In particular $\lambda+\sigma$ is strictly decreasing.
+
+At zero the contraction preserves the subspace of indices zero
+and one in the respective components. Indeed \eqref{eq:triallin}
+is triangular there in the two function variables and the other
+harmonics solve homogeneous equations for data in that subspace.
+Thus $X_0+u(0)=w_0$ by nonvanishing and Lemma~\ref{lem:line}.
+Since $G+v(0)\ne0$, $\lambda(0)+\sigma(0)=a_*$ by
+\eqref{eq:gap}. For $t>0$ we have a solution
+\[
+       F=X+u+\sqrt t\,(Y+v),\qquad k=\sqrt{\lambda+\sigma}
+\]
+of \eqref{eq:F}. Its first harmonic is nonzero since
+$\|Y-G\|_2\le\|KY-G\|_2<.02$ and $v\perp G$.
+It is smooth in $k$ for $t>0$ and reaches $k=1.62$ at
+$.193<t<.195$ by \eqref{eq:smalltrials}.
+
+\head{The other frequencies}
+We extend the trial at $.32$ to $0<k<.32$ by retaining its
+values in the physical coordinate $z=\alpha/k$ up to
+$l_0=\pi/.32$ and setting it to zero for $l_0\le z\le\pi/k$.
+Both $U$ and $\dd_z U$ vanish at the join. Use measure
+$\dif s\dif z/l_0$ in this case. All bounds in \eqref{eq:midtrials}
+continue to hold with $\delta=.6$, by a Neumann cut at $l_0$
+for the second level. On the added strip the operator is bounded
+below by $v_0$. The last constant in \eqref{eq:resbounds} becomes
+$\sqrt{(k/2+1)/.32}$ by the change of measure. It is therefore
+less than $2$ throughout this construction, including the
+intervals of \eqref{eq:midtrials} in their original measure.
+
+Write $\bar P=D_\lambda-2U$ and $R_0=D_\lambda U-U^2$.
+Since
+\[
+  \ip{\bar P U}{U}=2\ip{R_0}{U}-\ip{D_\lambda U}{U}
+                  \le 2r\|U\|_2-v_0\|U\|_2^2<-\delta\|U\|_2^2,
+\]
+the absolute gap is at least $\delta$ by \eqref{eq:midtrials}.
+In the ball $\|\bar P b\|_2\le2r$,
+\[
+ \|b\|_2\le2r/\delta,\qquad
+ \|b\|_\infty\le2\|D_\lambda b\|_2
+              \le4r(1+11/\delta)<\delta/8 .
+\]
+Hence $b\mapsto\bar P^{-1}(-R_0+b^2)$ maps the ball into itself
+with Lipschitz constant at most $1/4$ in the indicated norm.
+The solution $F=U+b$ has absolute linearized gap at least
+$3\delta/4$ in our Neumann space. It varies smoothly with $k$
+by local inversion. Indeed in the fixed angle even the extended
+trial is continuous in the graph norm by continuity of dilation
+in $H^2$ on its zero extension. The fixed points are continuous
+by the contraction, using locally equivalent norms.
+
+\head{Joining and identifying the solutions}
+Two different solutions at the same $k$ must have sup distance
+at least the absolute linearized gap at either one. This follows
+by applying the operator there to the difference, obtaining its
+square. At shared endpoints the distance is at most
+$.001+(\delta_1+\delta_2)/8<3\max(\delta_1,\delta_2)/4$.
+At $1.62$ the small-amplitude family differs in sup norm from
+$X(.194)+.44Y(.194)$ by less than $.006$. Indeed
+$|\sqrt t-.44|<.002$, $|t-.194|<.001$, and the corrections
+contribute less than $.00007$. The distance to the corrected
+trial on the first interval is thus less than
+$.006+.005+.1/8<.075$. The solutions agree at each join,
+and local inversion there gives a smooth family on $(0,k_*)$.
+
+It cannot become constant in angle since $0,w_0$ persist at
+every frequency and the even linearization is invertible on
+the portion constructed using \eqref{eq:midtrials}. Positivity
+follows from \eqref{eq:F} with right side $F^2$ for $D_\lambda$.
+Near $k_*$ the solutions are waves by \eqref{eq:small}, up to
+translation by $\pi$ in angle. This persists throughout. In fact
+the angular derivative stays a nonzero Dirichlet eigenfunction
+at level zero on $0<\alpha<\pi$, and this level stays first by
+continuity and simplicity of the first level. In particular
+$2\pi/k$ is always the least period.
+
+\begin{proof}[Proof of Theorem~\ref{thm:monotone}]
+Let $H(k)$ be the stress of the graph just constructed. It is
+smooth, using the average as in \eqref{eq:Eperiod}. We have
+$H(k)\to H_*$ as $k\uparrow k_*$ and $H(k)\to0$ as
+$k\downarrow0$ by the long-period limit in
+Theorem~\ref{thm:cellglobal}. Since
+\[
+      L(H(k))=2\pi/k,\qquad L'(H(k))H'(k)=-2\pi/k^2 ,
+\]
+$L'$ never vanishes on $(0,H_*)$. Its endpoint sign proves
+the assertion. By \eqref{eq:jH},
+\begin{equation}\label{eq:twistsign}
+ k'(j)=4\pi^2L'(H)/L(H)^3<0\quad(0<j<j_{\max}),\qquad
+ k'(0)=-g/a_*<0
+\end{equation}
+where the last identity follows from Proposition~\ref{prop:wave}.
+\end{proof}
