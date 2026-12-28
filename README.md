@@ -2,19 +2,19 @@
 
 **Haibo Lu · Shanghai Institute of Technology**
 
-[Read the paper (53 pages)](critical-waves/pdf/critical-waves.pdf) · [Alternative verification (PDF)](critical-waves/pdf/Verification.pdf) · [Reproduction guide](critical-waves/README.md)
+[Read the paper (53 pages)](critical-waves/pdf/critical-waves.pdf) · [Zenodo DOI](https://doi.org/10.5281/zenodo.25721412) · [Alternative verification (PDF)](critical-waves/pdf/Verification.pdf) · [Reproduction guide](critical-waves/README.md)
 
 ## Problem and significance
 
 When two roots of a nonlinear reaction intersect transversely, a singularly perturbed solution may form a thin layer tracking their pointwise maximum. Existing methods for exchange of stabilities describe normal profiles, and earlier work on a disk finds local bifurcations of nonradial layers. Here the question is what happens when the tangential wavelength is as short as the thickness of the layer, on a general smooth closed curve.
 
-For a smooth bounded connected plane domain Ω, let smooth functions $p,q$ have a single smooth closed interface $\Sigma=\{q=0\}$ lying strictly inside Ω, with $\kappa=|\nabla q|>0$ there. The equation is
+For a smooth bounded connected plane domain Ω, let smooth functions $p,q$ have a single smooth closed interface $\Sigma=\lbrace q=0\rbrace$ lying strictly inside Ω, with $\kappa=\lVert\nabla q\rVert\gt0$ there. The equation is
 
 $$
 -h^3\Delta u+(u-p)^2-q^2=0,\qquad \partial_\nu u=0\text{ on }\partial\Omega,
 $$
 
-where $h=\varepsilon^{2/3}$ and $m=p+|q|$. If the tangential derivatives of the layer are slower than the critical scale, the limiting layer depends only on the normal coordinate. At the critical scale both coordinates matter: the local normal and tangential lengths are $h\kappa^{-1/3}$ and the amplitude unit is $h\kappa^{2/3}$.
+where $h=\varepsilon^{2/3}$ and $m=p+\lvert q\rvert$. If the tangential derivatives of the layer are slower than the critical scale, the limiting layer depends only on the normal coordinate. At the critical scale both coordinates matter: the local normal and tangential lengths are $h\kappa^{-1/3}$ and the amplitude unit is $h\kappa^{2/3}$.
 
 The original exchange-of-stabilities problem was studied by [Butuzov, Nefedov and Schneider (2001)](https://doi.org/10.1006/jdeq.2000.3904) and [Karali and Sourdis (2012)](https://doi.org/10.1016/j.anihpc.2011.09.005), among others. The new contribution connects a full two-dimensional profile classification to exact waves and spectral oscillation on a curved interface.
 
@@ -26,25 +26,25 @@ The inner equation, with normal variable $s$ and tangential variable $z$, is
 
 $$
 -U_{ss}-U_{zz}+U^2=s^2,
-\qquad \sup_{(s,z)\in\mathbb R^2}|U(s,z)-|s||<\infty.
+\qquad \sup_{(s,z)\in\mathbb R^2}\bigl\lvert U(s,z)-\lvert s\rvert\bigr\rvert\lt\infty.
 $$
 
-The paper proves that the complete list, up to tangential translation, consists of two line states $V_-$ and $V_+$, one localized pulse, and one periodic wave for each least period $L>L_*=2\pi/k_*$. Here the negative normal eigenvalue of $-\partial_s^2+2V_-$ is $-k_*^2$.
+The paper proves that the complete list, up to tangential translation, consists of two line states $V_-$ and $V_+$, one localized pulse, and one periodic wave for each least period $L\gt L_{\ast}=2\pi/k_{\ast}$. Here the negative normal eigenvalue of $-\partial_s^2+2V_-$ is $-k_{\ast}^2$.
 
 In terms of the deficit $W=V_+-U$, the complete list is
 
 $$
-0,\quad V_+-V_-,\quad Q,\quad W_L\ (L>L_*).
+0,\quad V_+-V_-,\quad Q,\quad W_L\ (L\gt L_{\ast}).
 $$
 
-The pulse has Morse index one. On a tangential cylinder of circumference $T$, a wave of least period $L=T/n$ exists exactly for positive integers $n<T/L_*$. It has Morse index $2n-1$ and one-dimensional translation kernel. This is a classification of all matched cells in the stated planar model, not merely a local bifurcation.
+The pulse has Morse index one. On a tangential cylinder of circumference $T$, a wave of least period $L=T/n$ exists exactly for positive integers $n\lt T/L_{\ast}$. It has Morse index $2n-1$ and one-dimensional translation kernel. This is a classification of all matched cells in the stated planar model, not merely a local bifurcation.
 
 ### 2. Exact Neumann waves on a general closed interface
 
-The frequency $k(j)$ is strictly decreasing with flux $j$. For the original bounded-domain Neumann problem, the paper constructs an effective frequency $K_h(y,I)$ and phase integral $D_h(I)=\int_\Sigma K_h(y,I)\,dy$. For fixed $P_*>0$, small $h$, and the stated flux range $0<I_0<I_{\max}$, each positive integer $n$ satisfying
+The frequency $k(j)$ is strictly decreasing with flux $j$. For the original bounded-domain Neumann problem, the paper constructs an effective frequency $K_h(y,I)$ and phase integral $D_h(I)=\int_\Sigma K_h(y,I)\,dy$. For fixed $P_{\ast}\gt0$, small $h$, and the stated flux range $0\lt I_0\lt I_{\max}$, each positive integer $n$ satisfying
 
 $$
-D_h(I_0)\leq 2\pi n h\leq D_h(h^{P_*})
+D_h(I_0)\leq 2\pi n h\leq D_h(h^{P_{\ast}})
 $$
 
 selects a unique flux $I$ with $D_h(I)=2\pi nh$. Critical phases give exact solutions with $n$ tangential crests. There are at least two distinct solutions for each such $n$. The Morse index is $2n-1$ or $2n$, determined by the sign of a simple, super-algebraically small phase eigenvalue. In particular, the construction yields order $h^{-1}$ admissible winding numbers on suitable fixed flux bands.
