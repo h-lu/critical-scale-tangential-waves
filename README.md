@@ -2,7 +2,7 @@
 
 **Haibo Lu · Shanghai Institute of Technology**
 
-[Read the paper (53 pages)](critical-waves/pdf/critical-waves.pdf) · [Zenodo DOI](https://doi.org/10.5281/zenodo.25721412) · [Alternative verification (PDF)](critical-waves/pdf/Verification.pdf) · [Reproduction guide](critical-waves/README.md)
+[Read the paper (53 pages)](critical-waves/pdf/critical-waves.pdf) · [Zenodo DOI](https://doi.org/10.5281/zenodo.25721412) · [Hexagon preprint](https://hexagonmath.org/2612.10488v1) · [Alternative verification (PDF)](critical-waves/pdf/Verification.pdf) · [Reproduction guide](critical-waves/README.md)
 
 ## Problem and significance
 
