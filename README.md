@@ -78,7 +78,7 @@ sh verify.sh note      # compile the alternative-computation note
 
 See the [detailed reproduction guide](critical-waves/README.md) for package versions, expected results and the distinction between data integrity, numerical inequalities and analytic proof.
 
-Paper and original scholarly material: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See [LICENSE](LICENSE) for the precise scope. The manuscript contains the author's AI-use disclosure.
+Paper and original scholarly material: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See [PAPER-LICENSE.md](PAPER-LICENSE.md) for the precise scope. The manuscript contains the author's AI-use disclosure.
 
 ## Lean formalization
 
