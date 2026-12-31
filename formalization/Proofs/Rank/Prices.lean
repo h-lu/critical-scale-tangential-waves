@@ -1,0 +1,110 @@
+module
+public import Proofs.Rank.Box
+
+/-! Rational budget and overlap tests for all bounded rate intervals. -/
+public section
+namespace Tangential.Rank
+set_option maxHeartbeats 0
+set_option maxRecDepth 10000
+
+theorem fits00 : Fits ⟨0,672838,2407⟩ ⟨2,4468537748,4545454546,9935524795⟩ := by decide +kernel
+
+theorem fits01 : Fits ⟨2,824703,2290⟩ ⟨4,4395397985,4468537749,9872280837⟩ := by decide +kernel
+
+theorem fits02 : Fits ⟨4,1000510,2152⟩ ⟨6,4325735922,4395397986,9810229431⟩ := by decide +kernel
+
+theorem fits03 : Fits ⟨6,1198752,1994⟩ ⟨8,4259284415,4325735923,9749333564⟩ := by decide +kernel
+
+theorem fits04 : Fits ⟨8,1415489,1816⟩ ⟨10,4195804195,4259284416,9689557810⟩ := by decide +kernel
+
+theorem fits05 : Fits ⟨10,1644255,1625⟩ ⟨12,4135080237,4195804196,9630868246⟩ := by decide +kernel
+
+theorem fits06 : Fits ⟨12,1760160,1419⟩ ⟨13,4105690524,4135080238,9601920576⟩ := by decide +kernel
+
+theorem fits07 : Fits ⟨13,1876117,1318⟩ ⟨14,4076918687,4105690525,9573232371⟩ := by decide +kernel
+
+theorem fits08 : Fits ⟨14,1990596,1217⟩ ⟨15,4048743376,4076918688,9544799780⟩ := by decide +kernel
+
+theorem fits09 : Fits ⟨15,2102434,1119⟩ ⟨16,4021144258,4048743377,9516619028⟩ := by decide +kernel
+
+theorem fits10 : Fits ⟨16,2210554,1023⟩ ⟨17,3994101959,4021144259,9488686420⟩ := by decide +kernel
+
+theorem fits11 : Fits ⟨17,2313997,931⟩ ⟨18,3967598004,3994101960,9460998335⟩ := by decide +kernel
+
+theorem fits12 : Fits ⟨18,2411960,844⟩ ⟨19,3941614764,3967598005,9433551227⟩ := by decide +kernel
+
+theorem fits13 : Fits ⟨19,2503818,763⟩ ⟨20,3916135410,3941614765,9406341620⟩ := by decide +kernel
+
+theorem fits14 : Fits ⟨20,2589127,687⟩ ⟨21,3891143863,3916135411,9379366108⟩ := by decide +kernel
+
+theorem fits15 : Fits ⟨21,2667631,617⟩ ⟨22,3866624754,3891143864,9352621354⟩ := by decide +kernel
+
+theorem fits16 : Fits ⟨22,2739246,554⟩ ⟨23,3842563383,3866624755,9326104086⟩ := by decide +kernel
+
+theorem fits17 : Fits ⟨23,2804040,498⟩ ⟨24,3818945683,3842563384,9299811099⟩ := by decide +kernel
+
+theorem fits18 : Fits ⟨24,2862214,447⟩ ⟨25,3795758185,3818945684,9273739248⟩ := by decide +kernel
+
+theorem fits19 : Fits ⟨25,2914073,403⟩ ⟨26,3772987984,3795758186,9247885450⟩ := by decide +kernel
+
+theorem fits20 : Fits ⟨26,3001561,372⟩ ⟨28,3728650511,3772987985,9196819982⟩ := by decide +kernel
+
+theorem fits21 : Fits ⟨28,3120380,327⟩ ⟨32,3644471480,3728650512,9097176522⟩ := by decide +kernel
+
+theorem fits22 : Fits ⟨32,3272704,400⟩ ⟨40,3491914907,3644471481,8907235428⟩ := by decide +kernel
+
+theorem fits23 : Fits ⟨40,3364357,550⟩ ⟨48,3357040663,3491914908,8728715609⟩ := by decide +kernel
+
+theorem fits24 : Fits ⟨48,3527780,700⟩ ⟨64,3128396370,3357040664,8401680504⟩ := by decide +kernel
+
+theorem fits25 : Fits ⟨64,3812347,1000⟩ ⟨96,2783511071,3128396371,7844645405⟩ := by decide +kernel
+
+theorem fits26 : Fits ⟨96,4047721,1500⟩ ⟨128,2532209156,2783511072,7385489458⟩ := by decide +kernel
+
+theorem fits27 : Fits ⟨128,4306250,1500⟩ ⟨160,2338617070,2532209157,6998542122⟩ := by decide +kernel
+
+theorem fits28 : Fits ⟨160,4529941,1500⟩ ⟨192,2183565733,2338617071,6666666666⟩ := by decide +kernel
+
+theorem fits29 : Fits ⟨192,4717531,1500⟩ ⟨224,2055759167,2183565734,6377928041⟩ := by decide +kernel
+
+theorem fits30 : Fits ⟨224,4873182,1500⟩ ⟨256,1948051948,2055759168,6123724356⟩ := by decide +kernel
+
+theorem fits31 : Fits ⟨256,4891945,1500⟩ ⟨272,1900180948,1948051949,6007514091⟩ := by decide +kernel
+
+theorem fits32 : Fits ⟨272,4951305,1500⟩ ⟨288,1855674047,1900180949,5897678246⟩ := by decide +kernel
+
+theorem fits33 : Fits ⟨288,5004628,1500⟩ ⟨304,1814154832,1855674048,5793654595⟩ := by decide +kernel
+
+theorem fits34 : Fits ⟨304,5052293,1500⟩ ⟨320,1775303331,1814154833,5694947974⟩ := by decide +kernel
+
+theorem fits35 : Fits ⟨320,5094655,1500⟩ ⟨336,1738845581,1775303332,5601120336⟩ := by decide +kernel
+
+theorem fits36 : Fits ⟨336,5132044,1500⟩ ⟨352,1704545454,1738845582,5511782546⟩ := by decide +kernel
+
+theorem fits37 : Fits ⟨352,5164771,1500⟩ ⟨368,1672198198,1704545455,5426587579⟩ := by decide +kernel
+
+theorem fits38 : Fits ⟨368,5193129,1500⟩ ⟨384,1641625269,1672198199,5345224838⟩ := by decide +kernel
+
+theorem fits39 : Fits ⟨384,5217392,1500⟩ ⟨400,1612670170,1641625270,5267415375⟩ := by decide +kernel
+
+theorem fits40 : Fits ⟨400,5237820,1500⟩ ⟨416,1585195073,1612670171,5192907868⟩ := by decide +kernel
+
+theorem fits41 : Fits ⟨416,5254656,1500⟩ ⟨432,1559078046,1585195074,5121475197⟩ := by decide +kernel
+
+theorem fits42 : Fits ⟨432,5268129,1500⟩ ⟨448,1534210773,1559078047,5052911526⟩ := by decide +kernel
+
+theorem fits43 : Fits ⟨448,5342321,1500⟩ ⟨480,1487849251,1534210774,4923659639⟩ := by decide +kernel
+
+theorem fits44 : Fits ⟨480,5349173,1500⟩ ⟨512,1445451654,1487849252,4803844614⟩ := by decide +kernel
+
+theorem fits45 : Fits ⟨512,5451069,1500⟩ ⟨576,1370506111,1445451655,4588314677⟩ := by decide +kernel
+
+theorem fits46 : Fits ⟨576,5405046,1500⟩ ⟨640,1306126752,1370506112,4399413450⟩ := by decide +kernel
+
+theorem fits47 : Fits ⟨640,5480619,1500⟩ ⟨768,1200614872,1306126753,4082482904⟩ := by decide +kernel
+
+theorem fits48 : Fits ⟨768,5455694,1500⟩ ⟨1024,1048951048,1200614873,3611575592⟩ := by decide +kernel
+
+theorem fits49 : Fits ⟨1024,5388531,2189⟩ ⟨2048,751797063,1048951049,2641352718⟩ := by decide +kernel
+
+end Tangential.Rank

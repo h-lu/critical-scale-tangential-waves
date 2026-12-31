@@ -1,0 +1,7 @@
+Original Lean formalization: Copyright 2026 Haibo Lu, Apache-2.0.
+Third-party material retains its original licenses and attribution. The
+vendored TauCeti source is from the pinned revision listed in
+licenses/thirdparty.tsv; the original license is in licenses/TauCeti-LICENSE.
+The original OpenAI Math and STLC3 license texts are preserved in licenses/.
+The precise upstream sources and hashes are listed in licenses/thirdparty.tsv
+and dependencies.tsv. Lean and Mathlib are pinned separately by lake-manifest.json.

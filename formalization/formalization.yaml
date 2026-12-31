@@ -1,0 +1,181 @@
+version: v0.4
+project:
+  name: Critical-scale tangential waves at an exchange of stabilities
+  description: Exact principal and supporting results in the frozen paper.
+  authors:
+    - Haibo Lu
+  responsible_maintainers:
+    - Haibo Lu
+  license: Apache-2.0
+classification:
+  arxiv:
+    - math.AP
+    - math.DS
+  msc2020:
+    - 35B25
+    - 35B32
+sources:
+  - title: Critical-scale tangential waves at an exchange of stabilities
+    authors:
+      - Haibo Lu
+    type: paper
+    relationship: formalizes
+    license: CC-BY-4.0
+    location: https://github.com/h-lu/critical-scale-tangential-waves/blob/ce1fbea18f94d36f838538824a323f83a7108434/critical-waves/pdf/critical-waves.pdf
+automation:
+  methods:
+    - method: agent
+      framework: OpenAI Codex
+      tool_setup: Lean 4.36.0 and pinned Mathlib
+  notes: AI-assisted formalization and verification.
+review:
+  status: Local proof verification completed
+  notes: All 36 exact targets passed local comparison, axiom audit and joint Con-Ron replay. Hosted CI is tracked separately.
+alignment:
+  statements:
+    - source: "Theorem 1.1 and the spectral consequences on p. 20."
+      lean: Tangential.planar_cells
+      module: Proofs.Complete
+      status: proved
+    - source: "Theorems 4.3 and 6.1 and Propositions 6.3–6.4 for the very same family."
+      lean: Tangential.stress_period_and_twists
+      module: Proofs.Complete
+      status: proved
+    - source: "Theorem 7.4 including its three small-layer criteria."
+      lean: Tangential.automatic_scale
+      module: Proofs.Complete
+      status: proved
+    - source: "Theorem 1.2 including the detuning-band consequences on p. 3."
+      lean: Tangential.neumann_waves
+      module: Proofs.Complete
+      status: proved
+    - source: "Theorem 1.3 for arbitrary bounded scaled deficits."
+      lean: Tangential.gaussian_oscillation
+      module: Proofs.Complete
+      status: proved
+    - source: "Proposition 10.1 and Theorem 10.2 on the very family of Theorem 1.2."
+      lean: Tangential.converse_near_waves
+      module: Proofs.Complete
+      status: proved
+    - source: "Theorem 11.1 and (12.1) with the same profile and capture data."
+      lean: Tangential.stress_selection
+      module: Proofs.Complete
+      status: proved
+    - source: "Joint statement. In particular neither the existence of the upper state nor the global family of all matched cells is a premise of any principal result."
+      lean: Tangential.critical_scale_tangential_waves
+      module: Proofs.Complete
+      status: proved
+    - source: "Choice of arclength and of a tube as in the introduction."
+      lean: Tangential.Support.arclength
+      module: Proofs.Complete
+      status: proved
+    - source: "(1.1) and (1.6), including the diffusion and spectral scales."
+      lean: Tangential.Support.scales
+      module: Proofs.Complete
+      status: proved
+    - source: "Lemmas 2.1–2.2."
+      lean: Tangential.Support.line_states_and_reduction
+      module: Proofs.Complete
+      status: proved
+    - source: "Propositions 2.3–2.4."
+      lean: Tangential.Support.uniform_cell_bounds
+      module: Proofs.Complete
+      status: proved
+    - source: "Proposition 2.5, (2.6)–(2.9)."
+      lean: Tangential.Support.local_branch
+      module: Proofs.Complete
+      status: proved
+    - source: "Lemma 3.2."
+      lean: Tangential.Support.normal_monotonicity
+      module: Proofs.Complete
+      status: proved
+    - source: "Lemma 3.3. Includes the obligation addressed by Appendix A."
+      lean: Tangential.Support.crest_signs
+      module: Proofs.Complete
+      status: proved
+    - source: "Proposition 3.4."
+      lean: Tangential.Support.crest_coercivity
+      module: Proofs.Complete
+      status: proved
+    - source: "Lemma 4.1 and Proposition 4.2."
+      lean: Tangential.Support.stress_linearization
+      module: Proofs.Complete
+      status: proved
+    - source: "Theorem 4.3, with stress as the independent variable."
+      lean: Tangential.Support.continuation
+      module: Proofs.Complete
+      status: proved
+    - source: "Lemma 4.4."
+      lean: Tangential.Support.end_constraints
+      module: Proofs.Complete
+      status: proved
+    - source: "Lemma 5.1."
+      lean: Tangential.Support.normal_mixtures
+      module: Proofs.Complete
+      status: proved
+    - source: "Lemma 5.2. Includes the uniform inequalities addressed by Appendix B."
+      lean: Tangential.Support.rank_one_inequalities
+      module: Proofs.Complete
+      status: proved
+    - source: "Proposition 5.3."
+      lean: Tangential.Support.two_scalar_data
+      module: Proofs.Complete
+      status: proved
+    - source: "Proposition 5.4, before changing parameters from stress to period."
+      lean: Tangential.Support.exhaustion
+      module: Proofs.Complete
+      status: proved
+    - source: "Lemma 6.2, including the closed intervals of Appendix C."
+      lean: Tangential.Support.trial_inequalities
+      module: Proofs.Complete
+      status: proved
+    - source: "Theorem 6.1 and the frequency coordinate (1.5)."
+      lean: Tangential.Support.period_law
+      module: Proofs.Complete
+      status: proved
+    - source: "Propositions 6.3 and 6.4, with the same constants in both limits."
+      lean: Tangential.Support.all_twists_and_tail
+      module: Proofs.Complete
+      status: proved
+    - source: "Proposition 7.1 and Lemmas 7.2–7.3."
+      lean: Tangential.Support.upper_and_localization
+      module: Proofs.Complete
+      status: proved
+    - source: "(8.1), (9.3) and the coefficient from (2.6)."
+      lean: Tangential.Support.initial_frequency
+      module: Proofs.Complete
+      status: proved
+    - source: "Proposition 8.1 and the section identity (8.13)."
+      lean: Tangential.Support.phase_realization
+      module: Proofs.Complete
+      status: proved
+    - source: "Lemma 8.2 including zero action along the entire slope path."
+      lean: Tangential.Support.frozen_kernel
+      module: Proofs.Complete
+      status: proved
+    - source: "(9.5)–(9.6) and Proposition 9.1."
+      lean: Tangential.Support.phase_integral
+      module: Proofs.Complete
+      status: proved
+    - source: "Proposition 9.2, Lemma 9.3 and the complementary equation (9.19)."
+      lean: Tangential.Support.separated_levels
+      module: Proofs.Complete
+      status: proved
+    - source: "Proposition 10.1 with the tube and the reference alternatives."
+      lean: Tangential.Support.capture
+      module: Proofs.Complete
+      status: proved
+    - source: "Lemma 12.1."
+      lean: Tangential.Support.frozen_deformation
+      module: Proofs.Complete
+      status: proved
+    - source: "Lemma 12.2."
+      lean: Tangential.Support.growing_fields
+      module: Proofs.Complete
+      status: proved
+    - source: "Lemma 12.3 and the marked-section assertions (12.7), (12.9)."
+      lean: Tangential.Support.physical_levels
+      module: Proofs.Complete
+      status: proved
+fidelity:
+  divergences: The 36 frozen theorem types and prior proof bodies are unchanged; resource optimization uses equivalent internal numeral rewrites. The challenge support module was renamed for independent imports, and all 36 elaborated types match the original byte for byte.

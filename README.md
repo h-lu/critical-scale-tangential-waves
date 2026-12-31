@@ -79,3 +79,9 @@ sh verify.sh note      # compile the alternative-computation note
 See the [detailed reproduction guide](critical-waves/README.md) for package versions, expected results and the distinction between data integrity, numerical inequalities and analytic proof.
 
 Paper and original scholarly material: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See [LICENSE](LICENSE) for the precise scope. The manuscript contains the author's AI-use disclosure.
+
+## Lean formalization
+
+[![Lean independent verification](https://github.com/h-lu/critical-scale-tangential-waves/actions/workflows/lean.yml/badge.svg)](https://github.com/h-lu/critical-scale-tangential-waves/actions/workflows/lean.yml)
+
+The [Lean project](formalization/) contains exact formal proofs of **8 principal results and 28 supporting results**, with a [paper-to-declaration map](formalization/CORRESPONDENCE.md). All 36 passed local exact comparison and a joint independent Con-Ron replay. The hosted CI badge reports the current official verification status. The original paper and its license remain unchanged; original Lean code is Apache-2.0.

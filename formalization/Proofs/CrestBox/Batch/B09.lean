@@ -1,0 +1,23 @@
+module
+public import Proofs.CrestBox.Tree
+
+/-! Bounded subdivisions for the dilation signs. Each conclusion is a check
+on an explicit closed subbox, with at most 128 terminal boxes. -/
+public section
+namespace Tangential.CrestBox
+set_option maxRecDepth 4000
+set_option maxHeartbeats 1300000
+
+theorem part069 : Box.check 12 1 ⟨884736000,1061683200,5701632000,5898240000,11757158400,12268339200⟩ = true :=
+  by decide +kernel
+
+theorem part070 : Box.check 11 2 ⟨1061683200,1238630400,5505024000,5603328000,11245977600,11757158400⟩ = true :=
+  by decide +kernel
+
+theorem part071 : Box.check 11 2 ⟨1061683200,1238630400,5603328000,5701632000,11245977600,11757158400⟩ = true :=
+  by decide +kernel
+
+theorem part072 : Box.check 11 2 ⟨1238630400,1415577600,5505024000,5603328000,11245977600,11757158400⟩ = true :=
+  by decide +kernel
+
+end Tangential.CrestBox
