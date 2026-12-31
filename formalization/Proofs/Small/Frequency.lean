@@ -17,7 +17,8 @@ lemma Solved.compare (ht : t ∈ seg) (hu : u ∈ seg)
     rw [linear_sub,hx.eqn,hy.eqn]
     abel
   have ho : (linear b t (x-y)).2.2 = 0 := by
-    have hh : (linear b t y).2.2 = (linear b u y).2.2 := rfl
+    have hh : (linear b t y).2.2 = (linear b u y).2.2 :=
+      Eq.refl (inner ℝ (b.R y.2.1) (b.R (G b)))
     rw [linear_sub,hx.eqn,Prod.snd_sub,Prod.snd_sub,hh,hy.eqn,rhs_zero,rhs_zero,sub_zero]
   have hn := inverse_bound ht ((good b).sub_mem hx.mem hy.mem) ho
   rw [he] at hn
