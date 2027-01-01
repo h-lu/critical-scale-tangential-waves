@@ -1,5 +1,9 @@
 # Critical-scale tangential waves at an exchange of stabilities
 
+[![Lean independent verification](https://github.com/h-lu/critical-scale-tangential-waves/actions/workflows/lean.yml/badge.svg?branch=main)](https://github.com/h-lu/critical-scale-tangential-waves/actions/runs/53000435448)
+
+**Formalization scope:** 8 principal and 28 supporting results (36/36 official pass). See [paper-to-declaration correspondence](formalization/CORRESPONDENCE.md); NanoDa timed out as a non-blocking advisory, so this is not a three-kernel acceptance claim.
+
 **Haibo Lu · Shanghai Institute of Technology**
 
 [Read the paper (53 pages)](critical-waves/pdf/critical-waves.pdf) · [Zenodo DOI](https://doi.org/10.5281/zenodo.25721412) · [Hexagon preprint](https://hexagonmath.org/2612.10488v1) · [Alternative verification (PDF)](critical-waves/pdf/Verification.pdf) · [Reproduction guide](critical-waves/README.md)
@@ -82,6 +86,5 @@ Paper and original scholarly material: [CC BY 4.0](https://creativecommons.org/l
 
 ## Lean formalization
 
-[![Lean independent verification](https://github.com/h-lu/critical-scale-tangential-waves/actions/workflows/lean.yml/badge.svg)](https://github.com/h-lu/critical-scale-tangential-waves/actions/workflows/lean.yml)
 
 The [Lean project](formalization/) contains exact formal proofs of **8 principal results and 28 supporting results**, with a [paper-to-declaration map](formalization/CORRESPONDENCE.md). All 36 passed local exact comparison and a joint independent Con-Ron replay. The [official verification run](https://github.com/h-lu/critical-scale-tangential-waves/actions/runs/53000435448) passed all 36 targets at the pinned proof commit. Lean's default kernel and Con-Ron accepted the solution (106,340 declarations); the advisory NanoDa check timed out at its resource limit, which the official report explicitly marks as non-blocking. This is an official pass, not a claim of three-kernel acceptance. The original paper and its license remain unchanged; original Lean code is Apache-2.0.
